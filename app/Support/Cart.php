@@ -389,6 +389,15 @@ class Cart
         }
 
         $here = self::raw();
+
+        /* Lines the owner has already turned into an order from the panel
+           (CartOrder). This telephone may still carry them; putting them back
+           would have him order and pay for the same box twice. */
+        $ordered = \Illuminate\Support\Facades\Cache::get(CartOrder::ORDERED . $id, []);
+        if ($ordered) {
+            $here = array_values(array_filter($here, fn ($line) => ! in_array($line['id'] ?? null, $ordered, true)));
+        }
+
         $seen = array_flip(array_column($here, 'id'));
 
         $out = $here;

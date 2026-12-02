@@ -138,6 +138,28 @@ class UserResource extends Resource
             ]);
     }
 
+    /** The customer's basket in a few lines, with what it comes to, before it is ordered. */
+    public static function basketSummary(User $u): \Illuminate\Support\HtmlString
+    {
+        $items = \App\Support\CartOrder::orderable($u);
+        if ($items === []) {
+            return new \Illuminate\Support\HtmlString('<span style="opacity:.7">Səbət boşdur.</span>');
+        }
+
+        $rows = '';
+        foreach ($items as $item) {
+            $rows .= '<div>' . e(CartHandoffResource::lineTitle($item)) . '</div>';
+        }
+        $skipped = count($u->savedCart?->lines() ?? []) - count($items);
+
+        return new \Illuminate\Support\HtmlString(
+            '<div style="font-size:.9rem;line-height:1.6">' . $rows
+            . '<div style="margin-top:.3rem">Məhsullar: <b>' . e(Price::format(\App\Support\CartOrder::goods($items))) . '</b>'
+            . ' <span style="opacity:.7">(+ çatdırılma, aşağıda yazsanız)</span></div>'
+            . ($skipped > 0 ? '<div style="opacity:.7">' . $skipped . ' sətir silinmiş dizayndır, sifarişə düşmür.</div>' : '')
+            . '</div>');
+    }
+
     public static function table(Table $table): Table
     {
         return $table
@@ -376,6 +398,79 @@ class UserResource extends Resource
                             ->body($product->name . ' · ' . $data['quantity'] . ' ədəd'
                                 . ($extras ? ' · ' . implode(' · ', $extras) : '')
                                 . '. O, sayta girəndə görəcək.')
+                            ->send();
+                    }),
+                /* The customer filled his basket on the site and paid the
+                   owner on WhatsApp — or would rather be sent a link. The
+                   basket becomes an ordinary order, and is emptied. */
+                Tables\Actions\Action::make('order_basket')
+                    ->label('Səbəti sifariş et')
+                    ->icon('heroicon-o-credit-card')
+                    ->color('warning')
+                    ->visible(fn (User $u) => count($u->savedCart?->lines() ?? []) > 0)
+                    ->modalHeading(fn (User $u) => $u->name . ' — səbəti sifarişə çevir')
+                    ->modalSubmitActionLabel('Sifarişi yarat')
+                    ->form([
+                        Forms\Components\Placeholder::make('basket')
+                            ->label('Səbətdə')
+                            ->content(fn (User $record) => self::basketSummary($record)),
+                        Forms\Components\Radio::make('status')
+                            ->label('Ödəniş')
+                            ->options([
+                                'confirmed' => 'Ödəniş alınıb — sifariş təsdiqlənsin',
+                                'awaiting_payment' => 'Hələ ödənməyib — ödəniş linki yaradılsın',
+                            ])
+                            ->default('confirmed')
+                            ->required()
+                            ->helperText('«Ödəniş alınıb» — sifariş dərhal «Təsdiqləndi» olur və Telegram-a gedir. '
+                                . '«Ödəniş linki» — müştəriyə WhatsApp-da göndərmək üçün link verilir.'),
+                        Forms\Components\TextInput::make('recipient_name')->label('Alan şəxs')->maxLength(120),
+                        Forms\Components\TextInput::make('delivery_address')->label('Ünvan')->maxLength(255),
+                        Forms\Components\DatePicker::make('delivery_date')->label('Nə vaxta')
+                            ->native(false)->minDate(today()),
+                        Forms\Components\Select::make('delivery_slot')->label('Saat')
+                            ->options(fn () => array_combine(\App\Support\DeliveryTime::slots(), \App\Support\DeliveryTime::slots())),
+                        Forms\Components\TextInput::make('delivery_price')
+                            ->label('Çatdırılma, ₼')->numeric()->step(0.01)->minValue(0),
+                        Forms\Components\Textarea::make('note')->label('Qeyd')->rows(2)->maxLength(500),
+                    ])
+                    ->action(function (User $u, array $data) {
+                        $order = \App\Support\CartOrder::create($u, $data);
+                        if (! $order) {
+                            Notification::make()->warning()->title('Səbətdə sifariş ediləcək məhsul yoxdur')->send();
+
+                            return;
+                        }
+
+                        $open = \Filament\Notifications\Actions\Action::make('open')->label('Sifarişə bax')
+                            ->url(OrderResource::getUrl('edit', ['record' => $order]));
+
+                        if (! $order->awaitsPayment()) {
+                            Notification::make()->success()
+                                ->title('Sifariş #' . $order->id . ' yaradıldı — ' . Price::format($order->total()))
+                                ->body('Ödənilib kimi qeyd olundu, Telegram-a göndərildi. Müştərinin səbəti boşaldıldı.')
+                                ->actions([$open])
+                                ->persistent()
+                                ->send();
+
+                            return;
+                        }
+
+                        $wa = \App\Support\PhoneOrder::payWhatsApp($order);
+                        Notification::make()->success()
+                            ->title('Sifariş #' . $order->id . ' — ödəniş linki hazırdır, ' . Price::format($order->total()))
+                            ->body(new \Illuminate\Support\HtmlString('<input type="text" readonly value="'
+                                . e(\App\Support\PhoneOrder::payLink($order))
+                                . '" onclick="this.select();navigator.clipboard&&navigator.clipboard.writeText(this.value)" '
+                                . 'style="width:100%;margin-top:.4rem;padding:.4rem;border:1px solid #888;border-radius:.4rem;font-size:.75rem">'
+                                . '<div style="margin-top:.3rem;font-size:.75rem">Toxunun — köçürülür. Link '
+                                . \App\Support\PhoneOrder::LINK_HOURS . ' saat işləyir.</div>'))
+                            ->actions(array_filter([
+                                $wa ? \Filament\Notifications\Actions\Action::make('wa')->label('WhatsApp-da göndər')
+                                    ->url($wa, shouldOpenInNewTab: true)->button() : null,
+                                $open,
+                            ]))
+                            ->persistent()
                             ->send();
                     }),
                 Tables\Actions\EditAction::make()->label('Bax'),
