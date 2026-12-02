@@ -44,7 +44,9 @@ class ExpireUnpaidOrders extends Command
             ->where('updated_at', '<', $quiet)
             ->get()
             // Not one whose payment is at the bank this minute.
-            ->reject(fn (Order $order) => $order->paymentInFlight());
+            ->reject(fn (Order $order) => $order->paymentInFlight())
+            // Nor one ePoint says was paid, its callback lost on the way.
+            ->reject(fn (Order $order) => \App\Support\CardPayments::confirm($order));
 
         foreach ($stale as $order) {
             $order->update(['status' => 'cancelled']);

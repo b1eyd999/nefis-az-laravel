@@ -24,6 +24,11 @@ Schedule::command('orders:remind-unpaid')->hourly();
 
 // An order that went to the bank and never came back: cancelled, and its
 // paper, ribbon and card go back to the stock figures the owner reorders from.
+/* Card payments whose signed callback has not arrived: ePoint is asked
+   directly, so a paid order is confirmed (and reaches Telegram) even when the
+   callback is lost, and is never cancelled as unpaid below. */
+Schedule::command('orders:check-card-payments')->everyMinute()->withoutOverlapping();
+
 Schedule::command('orders:expire-unpaid')->hourly();
 
 /* A day after the handover: thank you, how was it, and a code off the next

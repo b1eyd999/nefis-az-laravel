@@ -118,6 +118,17 @@ class EpointController extends Controller
 
         $body = Epoint::decode($data);
 
+        return $this->settle($body);
+    }
+
+    /**
+     * The bank's word about a payment, already known to be genuine: from the
+     * signed callback above, or from asking ePoint ourselves (CardPayments).
+     *
+     * @param  array<string, mixed>  $body
+     */
+    public function settle(array $body): Response
+    {
         /* Money owed over a change made after the order was paid for settles
            on its own row, not on the order.
 
@@ -290,6 +301,13 @@ class EpointController extends Controller
     public function done(Request $request, Order $order): RedirectResponse
     {
         self::letHimIn($request, $order);
+
+        /* The callback may be late, or not come at all (it went to a dead
+           address for weeks), so the bank is asked directly as well. */
+        if (! $order->payment_confirmed_at) {
+            \App\Support\CardPayments::confirm($order);
+            $order->refresh();
+        }
         // These two addresses carry no language of their own; the order remembers his.
         app()->setLocale(\App\Support\CustomerNotice::locale($order));
 
