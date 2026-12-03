@@ -271,9 +271,9 @@
     var r = 2 + Math.random() * 3.5;
     return {
       x: Math.random() * W,
-      y: top ? -10 - Math.random() * 40 : Math.random() * H * -1,
+      y: top ? -10 - Math.random() * 40 : Math.random() * H,
       r: r,
-      vy: 0.5 + r * 0.35 + Math.random() * 0.5,
+      vy: 0.8 + r * 0.4 + Math.random() * 0.6,
       sway: Math.random() * Math.PI * 2,
       swaySpeed: 0.01 + Math.random() * 0.02,
       a: 0.75 + Math.random() * 0.25
