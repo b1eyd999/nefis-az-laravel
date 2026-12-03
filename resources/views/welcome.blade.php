@@ -268,7 +268,7 @@
   var most = W < 700 ? 40 : 80;
   var flakes = [];
   function flake(top) {
-    var r = 1.2 + Math.random() * 3;
+    var r = 2 + Math.random() * 3.5;
     return {
       x: Math.random() * W,
       y: top ? -10 - Math.random() * 40 : Math.random() * H * -1,
@@ -276,7 +276,7 @@
       vy: 0.5 + r * 0.35 + Math.random() * 0.5,
       sway: Math.random() * Math.PI * 2,
       swaySpeed: 0.01 + Math.random() * 0.02,
-      a: 0.55 + Math.random() * 0.4
+      a: 0.75 + Math.random() * 0.25
     };
   }
   for (var i = 0; i < most; i++) flakes.push(flake(false));
@@ -297,8 +297,8 @@
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
       ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
-      ctx.shadowColor = 'rgba(160,190,230,.9)';
-      ctx.shadowBlur = 4;
+      ctx.shadowColor = 'rgba(70,100,140,.55)';
+      ctx.shadowBlur = 6;
       ctx.fill();
     }
     if (flakes.length) {
