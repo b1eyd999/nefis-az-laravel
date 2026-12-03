@@ -242,14 +242,13 @@
    banner is no longer only this page's. */
 </script>
 <script>
-/* Winter: snow falls over the home page for a few seconds when it opens,
-   then the last flakes land and the canvas goes away. Nothing to click
+/* Winter: snow falls over the home page for as long as it is open. Nothing to click
    through (pointer-events: none), and none at all for anyone who asked the
    system for less motion. */
 (function () {
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  var FALL_FOR = 15000;            // how long new flakes keep appearing, ms
+  var FALL_FOR = Infinity;         // how long new flakes keep appearing, ms (Infinity: all the time)
   var c = document.createElement('canvas');
   c.setAttribute('aria-hidden', 'true');
   c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45';
