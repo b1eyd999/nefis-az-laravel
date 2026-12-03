@@ -241,4 +241,74 @@
 /* The banner's own script now lives in public/js/hero.js, because the
    banner is no longer only this page's. */
 </script>
+<script>
+/* Winter: snow falls over the home page for a few seconds when it opens,
+   then the last flakes land and the canvas goes away. Nothing to click
+   through (pointer-events: none), and none at all for anyone who asked the
+   system for less motion. */
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var FALL_FOR = 15000;            // how long new flakes keep appearing, ms
+  var c = document.createElement('canvas');
+  c.setAttribute('aria-hidden', 'true');
+  c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45';
+  document.body.appendChild(c);
+  var ctx = c.getContext('2d');
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W, H;
+  function size() {
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = W * dpr; c.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  size();
+  window.addEventListener('resize', size);
+
+  var most = W < 700 ? 40 : 80;
+  var flakes = [];
+  function flake(top) {
+    var r = 1.2 + Math.random() * 3;
+    return {
+      x: Math.random() * W,
+      y: top ? -10 - Math.random() * 40 : Math.random() * H * -1,
+      r: r,
+      vy: 0.5 + r * 0.35 + Math.random() * 0.5,
+      sway: Math.random() * Math.PI * 2,
+      swaySpeed: 0.01 + Math.random() * 0.02,
+      a: 0.55 + Math.random() * 0.4
+    };
+  }
+  for (var i = 0; i < most; i++) flakes.push(flake(false));
+
+  var start = performance.now();
+  function tick(now) {
+    var falling = now - start < FALL_FOR;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = flakes.length - 1; i >= 0; i--) {
+      var f = flakes[i];
+      f.sway += f.swaySpeed;
+      f.y += f.vy;
+      f.x += Math.sin(f.sway) * 0.6;
+      if (f.y - f.r > H) {
+        if (falling) flakes[i] = flake(true); else flakes.splice(i, 1);
+        continue;
+      }
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
+      ctx.shadowColor = 'rgba(160,190,230,.9)';
+      ctx.shadowBlur = 4;
+      ctx.fill();
+    }
+    if (flakes.length) {
+      requestAnimationFrame(tick);
+    } else {
+      window.removeEventListener('resize', size);
+      c.remove();
+    }
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
 @endsection
