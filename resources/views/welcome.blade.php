@@ -242,72 +242,97 @@
    banner is no longer only this page's. */
 </script>
 <script>
-/* Winter: snow falls over the home page for as long as it is open. Nothing to click
-   through (pointer-events: none), and none at all for anyone who asked the
-   system for less motion. */
+/* Winter: snow falls over the home page for as long as it is open. Nothing to
+   click through (pointer-events: none), and none at all for anyone who asked
+   the system for less motion.
+
+   Kept light for telephones, where the first version made the page hang for
+   seconds on opening: it starts only after the page has loaded and the
+   browser is idle; each flake is a small picture drawn once and stamped,
+   not a blurred circle drawn afresh every frame; a phone gets fewer flakes on
+   a canvas at screen resolution rather than retina; and the canvas is not
+   rebuilt each time the address bar slides in or out while scrolling. */
 (function () {
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  var FALL_FOR = Infinity;         // how long new flakes keep appearing, ms (Infinity: all the time)
-  var c = document.createElement('canvas');
-  c.setAttribute('aria-hidden', 'true');
-  c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45';
-  document.body.appendChild(c);
-  var ctx = c.getContext('2d');
-  var dpr = Math.min(window.devicePixelRatio || 1, 2);
-  var W, H;
-  function size() {
-    W = window.innerWidth; H = window.innerHeight;
-    c.width = W * dpr; c.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  size();
-  window.addEventListener('resize', size);
+  function begin() {
+    var phone = window.innerWidth < 700 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    var dpr = phone ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    var c = document.createElement('canvas');
+    c.setAttribute('aria-hidden', 'true');
+    c.style.cssText = 'position:fixed;left:0;top:0;width:100%;pointer-events:none;z-index:45';
+    document.body.appendChild(c);
+    var ctx = c.getContext('2d');
+    var W = 0, H = 0;
+    function size() {
+      // Tall enough for the address bar to come and go without a resize.
+      var w = window.innerWidth, h = Math.max(window.innerHeight, (window.screen && window.screen.height) || 0);
+      if (w === W && h <= H) return;
+      W = w; H = h;
+      c.width = W * dpr; c.height = H * dpr;
+      c.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    size();
+    var later;
+    window.addEventListener('resize', function () { clearTimeout(later); later = setTimeout(size, 250); });
 
-  var most = W < 700 ? 40 : 80;
-  var flakes = [];
-  function flake(top) {
-    var r = 2 + Math.random() * 3.5;
-    return {
-      x: Math.random() * W,
-      y: top ? -10 - Math.random() * 40 : Math.random() * H,
-      r: r,
-      vy: 0.8 + r * 0.4 + Math.random() * 0.6,
-      sway: Math.random() * Math.PI * 2,
-      swaySpeed: 0.01 + Math.random() * 0.02,
-      a: 0.75 + Math.random() * 0.25
-    };
-  }
-  for (var i = 0; i < most; i++) flakes.push(flake(false));
+    // One flake, drawn once: white with a soft blue-grey rim so it shows on cream.
+    var S = 24, sprite = document.createElement('canvas');
+    sprite.width = sprite.height = S;
+    var g = sprite.getContext('2d');
+    var grad = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+    grad.addColorStop(0, 'rgba(255,255,255,1)');
+    grad.addColorStop(0.45, 'rgba(255,255,255,.95)');
+    grad.addColorStop(0.62, 'rgba(120,145,180,.45)');
+    grad.addColorStop(1, 'rgba(120,145,180,0)');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, S, S);
 
-  var start = performance.now();
-  function tick(now) {
-    var falling = now - start < FALL_FOR;
-    ctx.clearRect(0, 0, W, H);
-    for (var i = flakes.length - 1; i >= 0; i--) {
-      var f = flakes[i];
-      f.sway += f.swaySpeed;
-      f.y += f.vy;
-      f.x += Math.sin(f.sway) * 0.6;
-      if (f.y - f.r > H) {
-        if (falling) flakes[i] = flake(true); else flakes.splice(i, 1);
-        continue;
+    var most = phone ? 28 : 70;
+    var flakes = [];
+    function flake(top) {
+      var r = 2 + Math.random() * 3.5;
+      return {
+        x: Math.random() * W,
+        y: top ? -12 - Math.random() * 40 : Math.random() * window.innerHeight,
+        d: r * 3.2,                                   // drawn size, px
+        vy: (0.8 + r * 0.4 + Math.random() * 0.6) * 60,  // px per second
+        sway: Math.random() * Math.PI * 2,
+        swaySpeed: (0.01 + Math.random() * 0.02) * 60,
+        a: 0.75 + Math.random() * 0.25
+      };
+    }
+    for (var i = 0; i < most; i++) flakes.push(flake(false));
+
+    var last = performance.now();
+    function tick(now) {
+      var dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      var view = window.innerHeight;
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.sway += f.swaySpeed * dt;
+        f.y += f.vy * dt;
+        f.x += Math.sin(f.sway) * 36 * dt;
+        if (f.y - f.d > view) { flakes[i] = flake(true); continue; }
+        ctx.globalAlpha = f.a;
+        ctx.drawImage(sprite, f.x - f.d / 2, f.y - f.d / 2, f.d, f.d);
       }
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
-      ctx.shadowColor = 'rgba(70,100,140,.55)';
-      ctx.shadowBlur = 6;
-      ctx.fill();
-    }
-    if (flakes.length) {
+      ctx.globalAlpha = 1;
       requestAnimationFrame(tick);
-    } else {
-      window.removeEventListener('resize', size);
-      c.remove();
     }
+    requestAnimationFrame(tick);
   }
-  requestAnimationFrame(tick);
+
+  // Only once the page itself is up, and the browser has a moment to spare.
+  function soon() {
+    if (window.requestIdleCallback) requestIdleCallback(begin, { timeout: 2500 });
+    else setTimeout(begin, 600);
+  }
+  if (document.readyState === 'complete') soon();
+  else window.addEventListener('load', soon, { once: true });
 })();
 </script>
 @endsection
