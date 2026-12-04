@@ -140,21 +140,35 @@ class Product extends Model
            missing design stays a plain 404. */
         $route = request()->route()?->getName() ?? '';
         if (request()->isMethod('GET') && str_ends_with($route, 'products.customize')) {
-            $parts = explode('-', (string) $value);
-            while (count($parts) > 1) {
-                array_pop($parts);
-                $kin = static::where('slug', implode('-', $parts))->where('is_active', true)->first();
-                if ($kin) {
-                    abort(redirect($this->movedTo((string) $value, $kin->slug), 301));
-                }
-            }
-
-            // The catalogue in the address's own language (ru.products.customize → ru.designs.index).
-            $catalogue = substr($route, 0, -strlen('products.customize')) . 'designs.index';
-            abort(redirect(app('router')->has($catalogue) ? route($catalogue) : route('designs.index'), 301));
+            abort(static::elsewhere((string) $value));
         }
 
         return null;
+    }
+
+    /**
+     * Where a visitor asking for a design that is gone or switched off is
+     * sent: the live design whose address this one grew out of
+     * (lokasiya-home-green → lokasiya-home → lokasiya), or else the catalogue
+     * in the same language. Always permanent, so Google drops the old page.
+     */
+    public static function elsewhere(string $slug): \Illuminate\Http\RedirectResponse
+    {
+        $parts = explode('-', $slug);
+        while (count($parts) > 1) {
+            array_pop($parts);
+            $kin = static::where('slug', implode('-', $parts))->where('is_active', true)
+                ->where('business_only', false)->first();
+            if ($kin) {
+                return redirect((new static)->movedTo($slug, $kin->slug), 301);
+            }
+        }
+
+        // The catalogue in the address's own language (ru.products.customize → ru.designs.index).
+        $route = request()->route()?->getName() ?? 'products.customize';
+        $catalogue = substr($route, 0, -strlen('products.customize')) . 'designs.index';
+
+        return redirect(app('router')->has($catalogue) ? route($catalogue) : route('designs.index'), 301);
     }
 
     /**

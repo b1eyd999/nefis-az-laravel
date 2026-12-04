@@ -56,6 +56,12 @@ class ProductController extends Controller
 
     public function customize(Product $product)
     {
+        /* Switched off: the page had been indexed, and Google kept asking
+           for it and reporting a 404. The visitor goes on to the nearest
+           live design or the catalogue instead. */
+        if (! $product->is_active) {
+            return Product::elsewhere((string) request()->route()->originalParameter('product'));
+        }
         abort_unless($product->openTo(auth()->user()), 404);
 
         /* Switched on but nothing drawn on it yet. Rather than a bare 404 —
