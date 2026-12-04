@@ -127,13 +127,34 @@ class Product extends Model
 
         $moved = ProductSlug::with('product')->where('slug', $value)->first()?->product;
 
-        // A design that is switched off has no address to send anyone to:
-        // 404 is the honest answer, and the one Google wants.
-        if (! $moved || ! $moved->is_active) {
-            return null;
+        if ($moved && $moved->is_active) {
+            abort(redirect($this->movedTo((string) $value, $moved->slug), 301));
         }
 
-        abort(redirect($this->movedTo((string) $value, $moved->slug), 301));
+        /* A design that was deleted or switched off. Its public page had been
+           indexed, and Google kept asking for it and listing every one as a
+           404 error in Search Console. On that page only, the visitor is sent
+           on to the nearest design still on the shelf — the one whose address
+           the old one grew out of (lokasiya-home-green → lokasiya) — or else
+           to the catalogue. Everywhere else (the box editor, the admin) a
+           missing design stays a plain 404. */
+        $route = request()->route()?->getName() ?? '';
+        if (request()->isMethod('GET') && str_ends_with($route, 'products.customize')) {
+            $parts = explode('-', (string) $value);
+            while (count($parts) > 1) {
+                array_pop($parts);
+                $kin = static::where('slug', implode('-', $parts))->where('is_active', true)->first();
+                if ($kin) {
+                    abort(redirect($this->movedTo((string) $value, $kin->slug), 301));
+                }
+            }
+
+            // The catalogue in the address's own language (ru.products.customize → ru.designs.index).
+            $catalogue = substr($route, 0, -strlen('products.customize')) . 'designs.index';
+            abort(redirect(app('router')->has($catalogue) ? route($catalogue) : route('designs.index'), 301));
+        }
+
+        return null;
     }
 
     /**
