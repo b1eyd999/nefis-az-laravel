@@ -65,6 +65,8 @@ class Order extends Model
            what the customer is charged for it changes. */
         'free_delivery',
         'rush_fee',
+        // Urgent, but the owner gave the rush away: rush_fee stays 0.
+        'rush_free',
         'delivery_date',
         'delivery_slot',
         'recipient_name',
@@ -127,6 +129,7 @@ class Order extends Model
             'delivery_price' => 'float',
             'free_delivery' => 'boolean',
             'rush_fee' => 'float',
+            'rush_free' => 'boolean',
             'promo_percent' => 'float',
             'discount' => 'float',
             'delivery_date' => 'date',
@@ -499,7 +502,13 @@ class Order extends Model
     /** Whether the customer asked for his box to be made before the others. */
     public function isRush(): bool
     {
-        return (float) ($this->rush_fee ?? 0) > 0;
+        return (float) ($this->rush_fee ?? 0) > 0 || (bool) $this->rush_free;
+    }
+
+    /** What the rush costs on this order, as people read it: «3 ₼» or «pulsuz». */
+    public function rushLabel(): string
+    {
+        return (float) ($this->rush_fee ?? 0) > 0 ? \App\Support\Price::format((float) $this->rush_fee) : 'pulsuz';
     }
 
     /** Where it goes, in one line: the address, the post office or the station. */

@@ -116,7 +116,7 @@
               </p>
             @endif
             @if($order->isRush())
-              <p style="font-size:.875rem; color:var(--flame-2); font-weight:600; margin-top:.35rem;">⚡ {{ __('Təcili hazırlansın') }} · {{ \App\Support\Price::format($order->rush_fee) }}</p>
+              <p style="font-size:.875rem; color:var(--flame-2); font-weight:600; margin-top:.35rem;">⚡ {{ __('Təcili hazırlansın') }} · {{ $order->rush_free && ! ($order->rush_fee > 0) ? __('pulsuz') : \App\Support\Price::format($order->rush_fee) }}</p>
             @endif
             @if($order->hasDiscount())
               <p style="font-size:.875rem; color:#15803d; font-weight:600; margin-top:.35rem;">

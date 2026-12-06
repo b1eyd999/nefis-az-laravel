@@ -20,7 +20,7 @@
   <div class="ph-block">
     <div style="display:flex; align-items:center; gap:.5rem; margin-bottom:.7rem;">
       <span class="pill {{ $pills[$order->status] ?? 'pill-gray' }}">{{ $order->statusLabel() }}</span>
-      @if($order->isRush())<span class="rush">Təcili · {{ \App\Support\Price::format($order->rush_fee ?? 0) }}</span>@endif
+      @if($order->isRush())<span class="rush">Təcili · {{ $order->rushLabel() }}</span>@endif
     </div>
 
     @if($order->awaitsPayment())
@@ -138,7 +138,7 @@
     <div class="ph-line"><span>Məhsullar</span><b>{{ \App\Support\Price::format($order->itemsTotal()) }}</b></div>
     <div class="ph-line"><span>Çatdırılma</span><b>{{ \App\Support\Price::format($order->deliveryCharged()) }}</b></div>
     @if($order->isRush())
-      <div class="ph-line"><span>Təcili</span><b>{{ \App\Support\Price::format($order->rush_fee ?? 0) }}</b></div>
+      <div class="ph-line"><span>Təcili</span><b>{{ $order->rushLabel() }}</b></div>
     @endif
     @if($order->hasDiscount())
       <div class="ph-line"><span>Promokod {{ $order->promo_code }}</span><b>−{{ \App\Support\Price::format($order->discountOff()) }}</b></div>

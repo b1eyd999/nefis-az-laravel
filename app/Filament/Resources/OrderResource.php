@@ -214,7 +214,7 @@ class OrderResource extends Resource
                                     ? 'Təcili ləğv olunsun?'
                                     : 'Sifariş təcili olsun?')
                                 ->modalDescription(fn (?Order $record) => ($record?->isRush()
-                                        ? 'Sifarişin məbləğindən '.Price::format($record->rush_fee).' düşəcək.'
+                                        ? ((float) $record->rush_fee > 0 ? 'Sifarişin məbləğindən '.Price::format($record->rush_fee).' düşəcək.' : 'Pulsuz təcili ləğv olunur, məbləğ dəyişmir.')
                                         : 'Sifarişə '.Price::format(DeliveryTime::rushFee()).' təcili haqqı əlavə olunacaq.')
                                     .($record?->isPaidFor()
                                         ? ' Sifariş artıq ödənilib, fərq «Sonradan edilən dəyişikliklər»də yazılacaq.'
@@ -226,13 +226,50 @@ class OrderResource extends Resource
                                     $money = OrderEditor::change(
                                         $record,
                                         $on ? 'Sifariş təcili edildi' : 'Təcili ləğv edildi',
-                                        fn () => $record->forceFill(['rush_fee' => $fee])->save(),
+                                        fn () => $record->forceFill(['rush_fee' => $fee, 'rush_free' => false])->save(),
                                     );
 
                                     $note = Notification::make()
                                         ->success()
                                         ->title($on ? 'Sifariş təcilidir' : 'Təcili ləğv edildi');
 
+                                    if ($money) {
+                                        $note->warning()
+                                            ->title($money->isCharge()
+                                                ? 'Müştəri '.Price::format((float) $money->amount).' əlavə ödəməlidir'
+                                                : 'Müştəriyə '.Price::format((float) $money->amount).' qaytarılmalıdır')
+                                            ->body('Aşağıdakı «Sonradan edilən dəyişikliklər» cədvəlinə baxın.')
+                                            ->persistent();
+                                    }
+
+                                    $note->send();
+                                    $livewire->redirect(OrderResource::getUrl('edit', ['record' => $record]));
+                                }),
+                            // The same rush, given away: urgent, nothing added.
+                            // On a paid rush it takes the fee back off.
+                            Forms\Components\Actions\Action::make('rush_free')
+                                ->label(fn (?Order $record) => $record?->isRush() ? 'Təcilini pulsuz et' : 'Pulsuz təcili et')
+                                ->icon('heroicon-o-gift')
+                                ->color('success')
+                                ->visible(fn (?Order $record) => $record !== null
+                                    && (bool) auth()->user()?->isAdmin()
+                                    && ! $record->rush_free)
+                                ->requiresConfirmation()
+                                ->modalHeading('Sifariş pulsuz təcili olsun?')
+                                ->modalDescription(fn (?Order $record) => ((float) ($record?->rush_fee ?? 0) > 0
+                                        ? 'Təcili haqqı '.Price::format($record->rush_fee).' məbləğdən düşəcək.'
+                                        : 'Sifariş təcili olacaq, məbləğ dəyişmir.')
+                                    .($record?->isPaidFor() && (float) ($record->rush_fee ?? 0) > 0
+                                        ? ' Sifariş artıq ödənilib, fərq «Sonradan edilən dəyişikliklər»də yazılacaq.'
+                                        : ''))
+                                ->action(function (Order $record, $livewire) {
+                                    $money = OrderEditor::change(
+                                        $record,
+                                        'Sifariş pulsuz təcili edildi',
+                                        fn () => $record->forceFill(['rush_fee' => 0, 'rush_free' => true])->save(),
+                                    );
+
+                                    $note = Notification::make()->success()->title('Sifariş pulsuz təcilidir');
                                     if ($money) {
                                         $note->warning()
                                             ->title($money->isCharge()
@@ -266,7 +303,7 @@ class OrderResource extends Resource
                             ->visible(fn (?Order $record) => (bool) $record?->mapUrl()),
                         Forms\Components\Placeholder::make('rush')
                             ->label('Təcili')
-                            ->content(fn (?Order $record) => 'Bəli, növbədənkənar, '.Price::format($record?->rush_fee ?? 0))
+                            ->content(fn (?Order $record) => 'Bəli, növbədənkənar, '.$record?->rushLabel())
                             ->visible(fn (?Order $record) => (bool) $record?->isRush()),
                         Forms\Components\Placeholder::make('totals')
                             ->label('Məbləğ')
@@ -277,7 +314,7 @@ class OrderResource extends Resource
                                             .' ('.$record->promo_code.', '.rtrim(rtrim(number_format((float) $record->promo_percent, 2, '.', ''), '0'), '.').'%)'
                                         : '')
                                     .' + çatdırılma '.Price::format($record->delivery_price ?? 0)
-                                    .($record->isRush() ? ' + təcili '.Price::format($record->rush_fee) : '')
+                                    .($record->isRush() ? ' + təcili '.$record->rushLabel() : '')
                                     .' = '.Price::format($record->total())
                                 : '—')
                             ->columnSpanFull(),
@@ -443,7 +480,7 @@ class OrderResource extends Resource
                     // A rush order wears a red «⚡ Təcili» under the name, so it is
                     // seen in the list at once, on a phone as well.
                     ->description(fn (Order $r) => $r->isRush()
-                        ? new HtmlString('#'.$r->id.' <span style="display:inline-block;margin-left:.35rem;padding:.05rem .5rem;border-radius:999px;background:#dc2626;color:#fff;font-size:.72rem;font-weight:700;white-space:nowrap">⚡ Təcili</span>')
+                        ? new HtmlString('#'.$r->id.' <span style="display:inline-block;margin-left:.35rem;padding:.05rem .5rem;border-radius:999px;background:#dc2626;color:#fff;font-size:.72rem;font-weight:700;white-space:nowrap">⚡ Təcili'.($r->rush_free && ! ((float) $r->rush_fee > 0) ? ' · pulsuz' : '').'</span>')
                         : '#'.$r->id)
                     ->wrap(),   // two lines on a phone rather than pushing the status off the screen
                 // On a phone: customer, amount with the day, status — the rest from a tablet up.
@@ -512,7 +549,7 @@ class OrderResource extends Resource
                 Tables\Filters\Filter::make('rush')
                     ->label('Yalnız təcili')
                     ->toggle()
-                    ->query(fn ($query) => $query->where('rush_fee', '>', 0)),
+                    ->query(fn ($query) => $query->where(fn ($q) => $q->where('rush_fee', '>', 0)->orWhere('rush_free', true))),
             ])
             ->actions([
                 // Behind one ⋮ button: two buttons side by side pushed the
