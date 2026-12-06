@@ -14,6 +14,8 @@ class Seo
 {
     public const INSTAGRAM = 'https://www.instagram.com/nefis.az/';
 
+    public const TIKTOK = 'https://www.tiktok.com/@nefis.az';
+
     /** Setting key => the meta tag name each search engine checks. */
     public const VERIFICATION = [
         Setting::SEO_GOOGLE => 'google-site-verification',
@@ -83,7 +85,7 @@ class Seo
                     'telephone' => $phone,
                     'availableLanguage' => \App\Support\Locale::published(),
                 ] : null,
-                'sameAs' => [self::INSTAGRAM],
+                'sameAs' => [self::INSTAGRAM, self::TIKTOK],
             ]),
             [
                 '@type' => 'WebSite',

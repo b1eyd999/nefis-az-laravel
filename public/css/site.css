@@ -1355,7 +1355,8 @@
   .float-cta:hover{ transform:translateY(-3px); box-shadow:0 16px 34px -10px var(--shadow-strong); }
   .float-cta .ico{ font-size:1.125rem; line-height:1; display:grid; place-items:center; }
   .ig-ico{ width:1.3rem; height:1.3rem; display:block; }
-  .footer-social .ig-ico, .footer-social .wa-ico{ width:1.15rem; height:1.15rem; }
+  .tt-ico{ width:1.3rem; height:1.3rem; display:block; }
+  .footer-social .ig-ico, .footer-social .wa-ico, .footer-social .tt-ico{ width:1.15rem; height:1.15rem; }
   .wa-ico{ width:1.3rem; height:1.3rem; display:block; }
   /* On a phone just the round icon: the words covered the forms' last fields. */
   .float-cta span.txt{ display:none; }

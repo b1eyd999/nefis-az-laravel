@@ -312,6 +312,7 @@
         <p>{{ __('Şokoladın ən nəfis halı, hər qutu sizin xatirəniz üçün fərdi hazırlanır.') }}</p>
         <div class="footer-social">
           <a href="https://www.instagram.com/nefis.az/" target="_blank" rel="noopener" aria-label="Instagram">@include('partials.instagram-icon')</a>
+          <a href="{{ \App\Support\Seo::TIKTOK }}" target="_blank" rel="noopener" aria-label="TikTok">@include('partials.tiktok-icon')</a>
           @if(\App\Support\Contact::has())
             <a href="{{ \App\Support\Contact::whatsapp() }}" target="_blank" rel="noopener" aria-label="WhatsApp">@include('partials.whatsapp-icon')</a>
           @endif
@@ -347,6 +348,7 @@
           <a href="{{ \App\Support\Contact::whatsapp() }}" target="_blank" rel="noopener">WhatsApp</a>
         @endif
         <a href="https://www.instagram.com/nefis.az/" target="_blank" rel="noopener">Instagram</a>
+        <a href="{{ \App\Support\Seo::TIKTOK }}" target="_blank" rel="noopener">TikTok</a>
         <a href="{{ lroute('info.contact') }}">{{ __('Əlaqə səhifəsi') }}</a>
         @if(\App\Support\Contact::hours())
           <span class="f-hours">{{ __(\App\Support\Contact::hours()) }}</span>

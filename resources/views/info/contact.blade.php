@@ -47,6 +47,10 @@
         <span class="way-ico">@include('partials.instagram-icon')</span>
         <span class="way-text"><b>Instagram</b><small>@nefis.az</small></span>
       </a>
+      <a class="way" href="{{ \App\Support\Seo::TIKTOK }}" target="_blank" rel="noopener">
+        <span class="way-ico">@include('partials.tiktok-icon')</span>
+        <span class="way-text"><b>TikTok</b><small>@nefis.az</small></span>
+      </a>
       <a class="way" href="mailto:{{ $d['email'] }}">
         <span class="way-ico">✉️</span>
         <span class="way-text"><b>{{ $d['email'] }}</b><small>{{ __('Sifariş və hesab-faktura üçün') }}</small></span>
