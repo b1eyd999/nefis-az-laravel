@@ -38,7 +38,17 @@ class ListOrders extends ListRecords
         $live = fn (Builder $query) => $query
             ->whereNotIn('status', [...Order::OFF_THE_BOOKS, 'completed']);
 
+        // Rush orders still to be made, paid or given away, whatever their day.
+        $rush = fn (Builder $query) => $live($query)
+            ->where(fn (Builder $q) => $q->where('rush_fee', '>', 0)->orWhere('rush_free', true));
+
         return [
+            'rush' => Tab::make('Təcili')
+                ->icon('heroicon-o-bolt')
+                ->modifyQueryUsing(fn (Builder $query) => $rush($query))
+                ->badge(Order::query()->tap($rush)->count())
+                ->badgeColor('danger'),
+
             'today' => Tab::make('Bu gün')
                 ->icon('heroicon-o-sun')
                 ->modifyQueryUsing(fn (Builder $query) => $live($query)->whereDate('delivery_date', today()))
