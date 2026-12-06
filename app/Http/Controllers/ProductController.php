@@ -36,7 +36,7 @@ class ProductController extends Controller
             ->get()
             ->groupBy('category');
 
-        $gifts = GiftPage::shown()->inLocale(\App\Support\Locale::current())->get();
+        $gifts = GiftPage::listed(\App\Support\Locale::current());
 
         /* One block per shelf the owner put up, in his order, and then one
            for everything filed under a shelf that is not there any more — so

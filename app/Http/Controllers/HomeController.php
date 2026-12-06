@@ -38,7 +38,7 @@ class HomeController extends Controller
         $autoplay = Setting::get(Setting::HERO_AUTOPLAY) === '1';
         $interval = max(2, (int) Setting::get(Setting::HERO_INTERVAL));
 
-        $gifts = GiftPage::shown()->inLocale(\App\Support\Locale::current())->get();
+        $gifts = GiftPage::listed(\App\Support\Locale::current());
 
         return view('welcome', compact('products', 'designCount', 'slides', 'autoplay', 'interval', 'gifts'));
     }

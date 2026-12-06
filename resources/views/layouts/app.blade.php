@@ -95,7 +95,7 @@
      he has pulled out of the list to stand on the bar itself. --}}
 @php $navMenu = \App\Support\Menu::shown(); @endphp
 @php ['drop' => $navDrop, 'top' => $navTop] = \App\Support\Menu::split($navMenu); @endphp
-@php $navGifts = \App\Models\GiftPage::shown()->inLocale(\App\Support\Locale::current())->get(); @endphp
+@php $navGifts = \App\Models\GiftPage::listed(\App\Support\Locale::current()); @endphp
 
 
 <a href="#main" class="skip-link">{{ __('Əsas məzmuna keç') }}</a>

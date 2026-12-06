@@ -22,6 +22,15 @@ class GiftPage extends Model
 {
     public const LOCALES = ['az' => 'Azərbaycanca', 'ru' => 'Rusca', 'en' => 'İngiliscə'];
 
+    /** The New Year pages in every language, the one for people before the one for companies. */
+    private const NEW_YEAR = [
+        'yeni-il', 'na-novyy-god', 'new-year-gift',
+        'korporativ-yeni-il', 'korporativnye-na-novyy-god', 'corporate-new-year-gifts',
+    ];
+
+    /** How the slugs of the New Year designs begin. */
+    private const NEW_YEAR_DESIGNS = ['kinder-yeni-il', 'alyonka-yn', 'alyonka-qar-qiz'];
+
     protected $fillable = [
         'slug', 'locale', 'alt_of', 'menu_label', 'link_text', 'emoji', 'title',
         'meta_title', 'meta_description', 'eyebrow', 'intro', 'body', 'faq',
@@ -61,6 +70,27 @@ class GiftPage extends Model
     public function scopeInLocale(Builder $query, string $locale): Builder
     {
         return $query->where('locale', $locale);
+    }
+
+    /**
+     * The pages of one language as the site lists them: the owner's order,
+     * except that from mid-November to the end of December the New Year ones
+     * lead. The front page and the footer show only the first few, so in his
+     * order the season's own page was linked from neither.
+     *
+     * @return Collection<int, GiftPage>
+     */
+    public static function listed(string $locale): Collection
+    {
+        $pages = static::shown()->inLocale($locale)->get();
+
+        if (now()->format('md') < '1115') {
+            return $pages;
+        }
+
+        $first = array_flip(self::NEW_YEAR);
+
+        return $pages->sortBy(fn (GiftPage $page) => $first[$page->slug] ?? PHP_INT_MAX)->values();
     }
 
     public function url(): string
@@ -142,6 +172,11 @@ class GiftPage extends Model
         $products = $picked->isNotEmpty()
             ? $picked
             : Product::where('is_active', true)->orderBy('sort_order')->orderBy('name')->get();
+
+        // On a New Year page the New Year designs come before the all-year ones.
+        if (in_array($this->slug, self::NEW_YEAR, true)) {
+            $products = $products->sortBy(fn (Product $p) => Str::startsWith($p->slug, self::NEW_YEAR_DESIGNS) ? 0 : 1);
+        }
 
         return $products->filter->isCustomizable()->values();
     }

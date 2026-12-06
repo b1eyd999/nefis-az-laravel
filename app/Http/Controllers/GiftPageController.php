@@ -21,7 +21,7 @@ class GiftPageController extends Controller
     public function index(): View
     {
         $locale = Locale::current();
-        $pages = GiftPage::shown()->inLocale($locale)->get();
+        $pages = GiftPage::listed($locale);
 
         // The hub exists in all three languages at a fixed address each, so the
         // layout's own hreflang loop is right for this page and it keeps none.
