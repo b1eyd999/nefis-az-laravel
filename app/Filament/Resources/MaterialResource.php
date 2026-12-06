@@ -39,7 +39,35 @@ class MaterialResource extends Resource
 
     protected static ?int $navigationSort = 2;
 
-    private static function qty(float $v): string
+    /**
+     * What was bought, asked the way it is on the receipt: how many packs, how
+     * many in each, and what was paid for all of it. It used to ask the price
+     * of one pack and take the size of the last one for granted, and 80 sheets
+     * for 20 ₼ went into the books as 450 for 180.
+     *
+     * @return array<int, Forms\Components\Component>
+     */
+    public static function purchaseForm(string $unit): array
+    {
+        return [
+            Forms\Components\TextInput::make('packs')->label('Neçə paçka')->numeric()->minValue(0.001)->required()->live(onBlur: true),
+            Forms\Components\TextInput::make('size')->label('Bir paçkada neçə ' . $unit)->numeric()->minValue(0.001)->required()->live(onBlur: true),
+            Forms\Components\TextInput::make('total')->label('Cəmi ödənilən məbləğ')->numeric()->minValue(0)->step(0.01)->suffix('₼')->required()->live(onBlur: true)
+                ->helperText('Bir paçkanın yox, bütün alışın məbləği'),
+            Forms\Components\Placeholder::make('sum')->label('Yazılacaq')
+                ->content(function (Get $get) use ($unit) {
+                    $qty = (float) $get('packs') * (float) $get('size');
+
+                    return $qty > 0
+                        ? '+' . self::qty($qty) . ' ' . $unit . ' · ' . Price::format((float) $get('total'))
+                            . ' (1 ' . $unit . ' = ' . Price::format(round((float) $get('total') / $qty, 4)) . ')'
+                        : '—';
+                }),
+            Forms\Components\TextInput::make('note')->label('Qeyd')->placeholder('Məs. harada alındı')->maxLength(255),
+        ];
+    }
+
+    public static function qty(float $v): string
     {
         return rtrim(rtrim(number_format($v, 3, '.', ' '), '0'), '.');
     }
@@ -154,15 +182,11 @@ class MaterialResource extends Resource
                     ->label('Alış')
                     ->icon('heroicon-o-shopping-cart')
                     ->color('success')
-                    ->fillForm(fn (Material $m) => ['packs' => 1, 'price' => $m->pack_price])
-                    ->form(fn (Material $m) => [
-                        Forms\Components\TextInput::make('packs')->label('Neçə paçka')->numeric()->minValue(0.001)->required()
-                            ->helperText('Bir paçkada ' . self::qty($m->pack_size) . ' ' . $m->unit),
-                        Forms\Components\TextInput::make('price')->label('Bir paçkanın qiyməti')->numeric()->minValue(0)->step(0.01)->suffix('₼')->required(),
-                        Forms\Components\TextInput::make('note')->label('Qeyd')->placeholder('Məs. harada alındı'),
-                    ])
+                    ->fillForm(fn (Material $m) => ['packs' => 1, 'size' => $m->pack_size])
+                    ->form(fn (Material $m) => self::purchaseForm($m->unit))
                     ->action(function (Material $m, array $data) {
-                        $move = Accounting::purchase($m, (float) $data['packs'], (float) $data['price'], $data['note'] ?? null);
+                        $move = Accounting::purchase($m, (float) $data['packs'],
+                            (float) $data['total'] / (float) $data['packs'], $data['note'] ?? null, (float) $data['size']);
                         Notification::make()->success()
                             ->title($m->name . ': +' . self::qty($move->quantity) . ' ' . $m->unit)
                             ->body('Xərc: ' . Price::format($move->amount))->send();

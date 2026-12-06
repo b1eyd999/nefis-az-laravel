@@ -226,10 +226,17 @@ class Accounting
         });
     }
 
-    /** Buys stock: packs × pack size go in, the pack price is remembered. */
-    public static function purchase(Material $m, float $packs, float $packPrice, ?string $note = null): StockMovement
+    /**
+     * Buys stock: packs × pack size go in, the pack price is remembered. The
+     * next pack is not always the size of the last one, so a new size may be
+     * given and is remembered with the price.
+     */
+    public static function purchase(Material $m, float $packs, float $packPrice, ?string $note = null, ?float $packSize = null): StockMovement
     {
-        return DB::transaction(function () use ($m, $packs, $packPrice, $note) {
+        return DB::transaction(function () use ($m, $packs, $packPrice, $note, $packSize) {
+            if ($packSize !== null && $packSize > 0) {
+                $m->pack_size = $packSize;
+            }
             $qty = round($packs * $m->pack_size, 3);
             // Buying is also saying what is there: the warehouse stops calling
             // this one «sayılmayıb» from here on.
@@ -242,6 +249,67 @@ class Accounting
                 'note' => $note ?: rtrim(rtrim(number_format($packs, 2, '.', ''), '0'), '.') . ' paçka',
                 'user_id' => auth()->id(),
             ]);
+        });
+    }
+
+    /**
+     * Puts right a purchase that was written down wrong: how much came in and
+     * what was paid for all of it. Everything that followed from the mistake
+     * follows the correction too — the stock, the price a unit is counted at,
+     * and the cost of the orders made at the wrong price since.
+     */
+    public static function correctPurchase(StockMovement $move, float $packs, float $packSize, float $total, ?string $note = null): void
+    {
+        if ($move->type !== StockMovement::PURCHASE || $packs <= 0 || $packSize <= 0) {
+            throw new \InvalidArgumentException('Only a purchase can be corrected, and only to something bought.');
+        }
+
+        DB::transaction(function () use ($move, $packs, $packSize, $total, $note) {
+            $m = Material::whereKey($move->material_id)->lockForUpdate()->firstOrFail();
+            $move = StockMovement::whereKey($move->id)->lockForUpdate()->firstOrFail();
+
+            $qty = round($packs * $packSize, 3);
+            $was = (float) $move->unit_cost;
+            $unit = round($total / $qty, 4);
+            $diff = round($qty - $move->quantity, 3);
+
+            $later = fn () => StockMovement::where('material_id', $m->id)->where('id', '>', $move->id);
+            $count = $later()->where('type', StockMovement::ADJUST)->orderBy('id')->first();
+            $next = $later()->where('type', StockMovement::PURCHASE)->min('id');
+
+            $move->update(['quantity' => $qty, 'unit_cost' => $unit, 'amount' => round($total, 2), 'note' => $note ?: $move->note]);
+
+            if ($count) {
+                // The shelf was counted since, and the count is the truth:
+                // the stock stands, only the gap it closed was another one.
+                $gap = round($count->quantity - $diff, 3);
+                $count->update(['quantity' => $gap, 'amount' => round($gap * $count->unit_cost, 2)]);
+            } else {
+                $m->increment('stock', $diff);
+            }
+
+            // A later purchase has set its own price, and that one stands.
+            if (! $next) {
+                $m->forceFill(['pack_size' => $packSize, 'pack_price' => round($total / $packs, 2)])->save();
+            }
+
+            $orders = $later()->where('type', StockMovement::USAGE)
+                ->when($next, fn ($q) => $q->where('id', '<', $next))
+                ->whereBetween('unit_cost', [$was - 0.00005, $was + 0.00005])
+                ->pluck('order_id')->filter()->unique();
+
+            foreach ($orders as $orderId) {
+                $change = 0.0;
+                $lines = $later()->where('order_id', $orderId)
+                    ->whereBetween('unit_cost', [$was - 0.00005, $was + 0.00005])->get();
+                foreach ($lines as $line) {
+                    $change += -$line->quantity * ($unit - $was);
+                    $line->update(['unit_cost' => $unit, 'amount' => round(abs($line->quantity) * $unit, 2)]);
+                }
+
+                $order = Order::find($orderId);
+                $order?->forceFill(['materials_cost' => round(max(0, (float) $order->materials_cost + $change), 2)])->saveQuietly();
+            }
         });
     }
 

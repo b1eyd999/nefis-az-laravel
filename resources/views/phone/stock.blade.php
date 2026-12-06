@@ -76,6 +76,11 @@
             <input type="number" name="packs" inputmode="decimal" step="0.001" min="0.001" placeholder="1" required>
           </label>
           <label class="ph-field">
+            <span>Bir paçkada neçə {{ $m->unit }}</span>
+            <input type="number" name="pack_size" inputmode="decimal" step="0.001" min="0.001"
+                   value="{{ $m->pack_size }}" required>
+          </label>
+          <label class="ph-field">
             <span>Bir paçkanın qiyməti, ₼</span>
             <input type="number" name="pack_price" inputmode="decimal" step="0.01" min="0"
                    value="{{ $m->pack_price }}" required>

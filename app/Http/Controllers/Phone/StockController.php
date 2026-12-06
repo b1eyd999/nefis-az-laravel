@@ -16,9 +16,9 @@ use Illuminate\View\View;
  *
  * Buying and counting go through Accounting, never straight into the stock
  * column: a purchase is also an expense, and a stocktake is a movement the
- * books have to see. What a pack costs and how much of it a box eats is set
- * once, on the computer, and is read-only here — a wrong number there quietly
- * spoils every cost figure afterwards.
+ * books have to see. A purchase says what the pack cost and how much was in
+ * it, since both change from one shop to the next; how much a box eats is set
+ * once, on the computer, and is read-only here.
  */
 class StockController extends Controller
 {
@@ -45,6 +45,7 @@ class StockController extends Controller
         $data = $request->validate([
             'packs' => ['required', 'numeric', 'min:0.001'],
             'pack_price' => ['required', 'numeric', 'min:0'],
+            'pack_size' => ['nullable', 'numeric', 'min:0.001'],
             'note' => ['nullable', 'string', 'max:500'],
         ], [
             'packs.required' => 'Neçə paçka aldığınızı yazın.',
@@ -52,11 +53,12 @@ class StockController extends Controller
             'pack_price.required' => 'Bir paçkanın qiymətini yazın.',
         ]);
 
-        $movement = Accounting::purchase($material, (float) $data['packs'], (float) $data['pack_price'], $data['note'] ?? null);
+        $movement = Accounting::purchase($material, (float) $data['packs'], (float) $data['pack_price'], $data['note'] ?? null,
+            isset($data['pack_size']) ? (float) $data['pack_size'] : null);
 
         return back()->with('phone.flash', [
             'title' => $material->name,
-            'body' => '+' . self::qty((float) $data['packs'] * $material->pack_size) . ' ' . $material->unit
+            'body' => '+' . self::qty((float) $movement->quantity) . ' ' . $material->unit
                 . ' · xərc ' . Price::format((float) $movement->amount),
         ]);
     }
