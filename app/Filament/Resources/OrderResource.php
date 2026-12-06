@@ -194,6 +194,57 @@ class OrderResource extends Resource
                                     $note->send();
                                     $livewire->redirect(OrderResource::getUrl('edit', ['record' => $record]));
                                 }),
+                            /* Rush, switched on or off by hand: the customer asks
+                               on WhatsApp after ordering, or changes his mind.
+                               The fee is today's one from the settings; taking it
+                               off gives back what the order was charged. Like
+                               free delivery it goes through OrderEditor, so a
+                               paid order shows what is owed either way. */
+                            Forms\Components\Actions\Action::make('rush_toggle')
+                                ->label(fn (?Order $record) => $record?->isRush()
+                                    ? 'Təcilini ləğv et'
+                                    : 'Təcili et (+'.Price::format(DeliveryTime::rushFee()).')')
+                                ->icon('heroicon-o-bolt')
+                                ->color(fn (?Order $record) => $record?->isRush() ? 'gray' : 'danger')
+                                ->visible(fn (?Order $record) => $record !== null
+                                    && (bool) auth()->user()?->isAdmin()
+                                    && ($record->isRush() || DeliveryTime::rushFee() > 0))
+                                ->requiresConfirmation()
+                                ->modalHeading(fn (?Order $record) => $record?->isRush()
+                                    ? 'Təcili ləğv olunsun?'
+                                    : 'Sifariş təcili olsun?')
+                                ->modalDescription(fn (?Order $record) => ($record?->isRush()
+                                        ? 'Sifarişin məbləğindən '.Price::format($record->rush_fee).' düşəcək.'
+                                        : 'Sifarişə '.Price::format(DeliveryTime::rushFee()).' təcili haqqı əlavə olunacaq.')
+                                    .($record?->isPaidFor()
+                                        ? ' Sifariş artıq ödənilib, fərq «Sonradan edilən dəyişikliklər»də yazılacaq.'
+                                        : ''))
+                                ->action(function (Order $record, $livewire) {
+                                    $on = ! $record->isRush();
+                                    $fee = $on ? DeliveryTime::rushFee() : 0;
+
+                                    $money = OrderEditor::change(
+                                        $record,
+                                        $on ? 'Sifariş təcili edildi' : 'Təcili ləğv edildi',
+                                        fn () => $record->forceFill(['rush_fee' => $fee])->save(),
+                                    );
+
+                                    $note = Notification::make()
+                                        ->success()
+                                        ->title($on ? 'Sifariş təcilidir' : 'Təcili ləğv edildi');
+
+                                    if ($money) {
+                                        $note->warning()
+                                            ->title($money->isCharge()
+                                                ? 'Müştəri '.Price::format((float) $money->amount).' əlavə ödəməlidir'
+                                                : 'Müştəriyə '.Price::format((float) $money->amount).' qaytarılmalıdır')
+                                            ->body('Aşağıdakı «Sonradan edilən dəyişikliklər» cədvəlinə baxın.')
+                                            ->persistent();
+                                    }
+
+                                    $note->send();
+                                    $livewire->redirect(OrderResource::getUrl('edit', ['record' => $record]));
+                                }),
                         ])->columnSpanFull(),
                         Forms\Components\TextInput::make('recipient_name')
                             ->label('Ad və soyad')
