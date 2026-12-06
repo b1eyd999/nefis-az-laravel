@@ -389,7 +389,11 @@ class OrderResource extends Resource
                     ->label('Müştəri')
                     ->searchable()
                     ->weight('bold')
-                    ->description(fn (Order $r) => '#'.$r->id)
+                    // A rush order wears a red «⚡ Təcili» under the name, so it is
+                    // seen in the list at once, on a phone as well.
+                    ->description(fn (Order $r) => $r->isRush()
+                        ? new HtmlString('#'.$r->id.' <span style="display:inline-block;margin-left:.35rem;padding:.05rem .5rem;border-radius:999px;background:#dc2626;color:#fff;font-size:.72rem;font-weight:700;white-space:nowrap">⚡ Təcili</span>')
+                        : '#'.$r->id)
                     ->wrap(),   // two lines on a phone rather than pushing the status off the screen
                 // On a phone: customer, amount with the day, status — the rest from a tablet up.
                 Tables\Columns\TextColumn::make('contact_phone')
@@ -454,6 +458,10 @@ class OrderResource extends Resource
                 Tables\Filters\SelectFilter::make('status')
                     ->label('Status')
                     ->options(self::STATUSES),
+                Tables\Filters\Filter::make('rush')
+                    ->label('Yalnız təcili')
+                    ->toggle()
+                    ->query(fn ($query) => $query->where('rush_fee', '>', 0)),
             ])
             ->actions([
                 // Behind one ⋮ button: two buttons side by side pushed the
