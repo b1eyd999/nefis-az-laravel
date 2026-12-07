@@ -25,6 +25,7 @@
   .wr-card:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
   .wr-360{ position:absolute; top:.6rem; right:.6rem; z-index:2; background:var(--glass); color:var(--cocoa); font-size:.68rem; font-weight:800;
     letter-spacing:.04em; padding:.25rem .55rem; border-radius:999px; }
+  .wr-new{ position:absolute; top:.6rem; left:.6rem; z-index:2; margin:0; font-size:.68rem; padding:.25rem .55rem; }
   .wr-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-sm); }
   .wr-card .gift{ background:radial-gradient(ellipse at 50% 35%, var(--cream-2), transparent 72%); }
   .wr-body{ padding:.8rem 1rem 1rem; display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; border-top:1px solid var(--line); }
@@ -55,7 +56,8 @@
             @foreach($wraps as $w)
               <button type="button" class="wr-card" data-gift-open data-name="{{ $w['name'] }}"
                       data-price="{{ \App\Support\Price::format($w['price']) }}" data-ribbon-label="{{ __(\App\Models\Wrapping::RIBBONS[$w['ribbon']] ?? '') }}"
-                      aria-label="{{ $w['name'] }}, {{ __('hər tərəfdən bax') }}">
+                      aria-label="{{ $w['name'] }}{{ $w['new'] ? ', ' . __('Yeni') : '' }}, {{ __('hər tərəfdən bax') }}">
+                @if($w['new'])<span class="ni-badge wr-new">{{ __('Yeni') }}</span>@endif
                 <span class="wr-360">360°</span>
                 @include('partials.gift-box', ['wrap' => $w])
                 <span class="wr-body">

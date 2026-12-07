@@ -31,7 +31,7 @@ class Wrapping extends Model
 
     protected $fillable = [
         'i18n','name', 'pattern', 'price', 'ribbon', 'ribbon_color', 'ribbon_material_id',
-        'pattern_scale', 'is_active', 'sort_order'];
+        'pattern_scale', 'is_active', 'is_new', 'sort_order'];
 
     protected function casts(): array
     {
@@ -40,6 +40,7 @@ class Wrapping extends Model
             'price' => 'float',
             'pattern_scale' => 'float',
             'is_active' => 'boolean',
+            'is_new' => 'boolean',
         ];
     }
 
@@ -105,6 +106,7 @@ class Wrapping extends Model
             'ribbon' => $this->ribbon,
             'color' => $this->ribbon_color,
             'scale' => $this->pattern_scale,
+            'new' => (bool) $this->is_new,
         ];
     }
 }

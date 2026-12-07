@@ -112,6 +112,8 @@ class WrappingResource extends Resource
                             ->helperText('Bir naxış parçasının eni, qutunun eninə nisbətən: 0.5 — yarısı, 1 — tam eni.'),
                         Forms\Components\TextInput::make('sort_order')->label('Sıra nömrəsi')->numeric()->default(0),
                         Forms\Components\Toggle::make('is_active')->label('Saytda görünsün')->default(true),
+                        Forms\Components\Toggle::make('is_new')->label('«Yeni» nişanı')->default(false)
+                            ->helperText('Saytda bu qablaşdırmanın üstündə «Yeni» yazılır.'),
                     ])->columns(2),
                 Forms\Components\Section::make('Qutunun üstündə')
                     ->schema([
@@ -143,6 +145,7 @@ class WrappingResource extends Resource
                     ->label('Qiymət')
                     ->formatStateUsing(fn ($state) => Price::format((float) $state))
                     ->sortable(),
+                Tables\Columns\ToggleColumn::make('is_new')->label('Yeni'),
                 Tables\Columns\IconColumn::make('is_active')->label('Saytda')->boolean(),
             ])
             ->defaultSort('price')

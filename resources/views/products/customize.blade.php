@@ -11,7 +11,7 @@
   $seoText = $seoIntro !== ''
       ? $seoIntro . $seoTail
       : '«' . $product->tr('name') . '» ' . __('dizaynında fərdi şokolad qutusu: şəklinizi və sözlərinizi əlavə edin, önizləməni dərhal görün')
-        . ($product->price ? ', ' . \App\Support\Price::format($product->price) . '-dan' : '')
+        . ($product->price ? ', ' . \App\Support\Price::format($product->priceFrom()) . '-dan' : '')
         . '. ' . __('Ad günü və sevdiklərinizə hədiyyə, Bakıda çatdırılma.');
 
   // What a box actually costs: the box plus the cheapest bar that has to go
@@ -252,6 +252,7 @@
   .wrap-swatches{ display:grid; grid-template-columns:repeat(auto-fill, minmax(5.4rem, 1fr)); gap:.9rem .8rem; padding-top:.2rem; }
   .wrap-swatch{ position:relative; display:flex; flex-direction:column; align-items:center; gap:.45rem; margin:0; cursor:pointer; font-weight:400;
     perspective:600px; }
+  .wrap-new{ position:absolute; top:-.35rem; left:-.3rem; z-index:4; margin:0; pointer-events:none; }
   .wrap-swatch .sw{ position:relative; width:100%; aspect-ratio:3/4; border-radius:.55rem; background-size:60px auto; background-repeat:repeat;
     border:2px solid transparent; overflow:hidden; transform:rotate(-2.5deg);
     box-shadow:0 10px 18px -12px rgba(58,38,23,.55), 0 2px 4px rgba(58,38,23,.12);
@@ -972,6 +973,7 @@
                       <span class="sw" style="background-image:url('{{ $w['swatch'] ?? $w['pattern'] }}')">
                         @if($w['ribbon'] !== 'none')<i style="--rb: {{ $w['color'] }}"></i>@endif
                       </span>
+                      @if($w['new'])<span class="ni-badge wrap-new">{{ __('Yeni') }}</span>@endif
                       <span class="nm">{{ $w['name'] }}</span>
                     </label>
                   @endforeach
