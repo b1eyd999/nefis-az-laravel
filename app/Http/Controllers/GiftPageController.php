@@ -55,7 +55,8 @@ class GiftPageController extends Controller
         }
 
         $products = $giftPage->shownProducts();
-        $from = $products->pluck('price')->filter(fn ($p) => $p > 0)->min();
+        // The same figure the cards under it show: the box with its cheapest bar.
+        $from = $products->map(fn ($p) => $p->priceFrom())->filter(fn ($p) => $p > 0)->min();
         $others = GiftPage::shown()->inLocale($locale)->whereKeyNot($giftPage->id)->get();
 
         // The same page in the other language, for readers and for search engines.
