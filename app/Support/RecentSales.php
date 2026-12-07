@@ -47,7 +47,9 @@ class RecentSales
                 ->map(fn (OrderItem $item) => [
                     // The buyer's own name where there is one; a parcel sent to
                     // someone else falls back to the name on the parcel.
-                    'who' => self::shortName($item->order?->user?->name ?: $item->order?->recipient_name),
+                    'who' => self::shortName($item->order?->user?->name)
+                        ?? self::shortName($item->order?->recipient_name)
+                        ?? __('Müştəri'),
                     // The design's name in the reader's language when the design
                     // is still here; the name frozen on the order otherwise.
                     'what' => $item->product?->tr('name') ?: $item->product_name,
@@ -60,13 +62,25 @@ class RecentSales
         });
     }
 
-    /** "İlkin Kazımlı" -> "İlkin K." — enough to feel real, not enough to name someone. */
-    public static function shortName(?string $name): string
+    /** Where an order came from, written by the owner in place of a name. */
+    private const CHANNELS = '/^(whats?app?|wh?ats?app?|vats?app?|wp|в[ао]тс?ап|insta(gram)?|tik-?tok)$/iu';
+
+    /**
+     * "İlkin Kazımlı" -> "İlkin K." — enough to feel real, not enough to name someone.
+     *
+     * An order the owner writes down himself often has a number or "WhatsApp"
+     * where the name goes. Neither is a name, and a telephone number has no
+     * business on the front page, so those words are passed over; null when
+     * nothing is left.
+     */
+    public static function shortName(?string $name): ?string
     {
         $parts = preg_split('/\s+/u', trim((string) $name), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        $parts = array_values(array_filter($parts, fn (string $word) => preg_match('/^\P{N}*\p{L}\P{N}*$/u', $word)
+            && ! preg_match(self::CHANNELS, trim($word, '.,:;-()'))));
 
         if ($parts === []) {
-            return __('Müştəri');
+            return null;
         }
 
         $first = $parts[0];
