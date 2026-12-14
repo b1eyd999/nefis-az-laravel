@@ -23,15 +23,16 @@
   .mb-banner::before{ content:''; position:absolute; inset:0; pointer-events:none; opacity:.08;
     background-image:radial-gradient(#fff 1px, transparent 1.2px); background-size:18px 18px; }
   .mb-banner-text{ position:relative; z-index:2; display:flex; flex-direction:column; gap:.8rem; align-items:flex-start; }
-  /* «Yeni»: a big round sticker slapped on the banner's top corner. Drawn
-     flat and still: no animation, no filter, nothing to repaint. */
-  .mb-new{ position:absolute; z-index:6; top:1.1rem; right:1.2rem; width:6.2rem; height:6.2rem; border-radius:50%;
-    display:grid; place-items:center; transform:rotate(12deg);
-    background:radial-gradient(circle at 35% 30%, #FFB347, #FF7A00 55%, #E8402A);
-    color:#fff; font-size:1.25rem; font-weight:900; letter-spacing:.08em; text-transform:uppercase;
-    border:3px dashed rgba(255,255,255,.65); box-shadow:0 10px 24px -8px rgba(0,0,0,.55); pointer-events:none; }
-  @media (max-width:640px){ .mb-new{ top:.7rem; right:.7rem; width:4.4rem; height:4.4rem; font-size:.9rem; border-width:2px; } }
-  @media (min-width:900px){ .mb-new{ top:1.4rem; right:1.6rem; width:7rem; height:7rem; font-size:1.45rem; } }
+  /* «Yeni»: a large, clean pill in the banner's top corner, with a spark
+     before the word. Drawn flat and still: no animation, no filter. */
+  .mb-new{ position:absolute; z-index:6; top:1.25rem; right:1.25rem; display:inline-flex; align-items:center; gap:.5rem;
+    padding:.6rem 1.15rem .6rem .95rem; border-radius:999px; pointer-events:none;
+    background:linear-gradient(135deg, #FFD36E 0%, #FF8A3D 45%, #FF4D6D 100%);
+    color:#fff; font-size:1rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; line-height:1;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 0 0 1px rgba(255,255,255,.25), 0 12px 28px -10px rgba(255,90,60,.75); }
+  .mb-new svg{ width:1.05em; height:1.05em; flex:none; }
+  @media (max-width:640px){ .mb-new{ top:.8rem; right:.8rem; padding:.42rem .8rem .42rem .65rem; font-size:.72rem; gap:.35rem; } }
+  @media (min-width:900px){ .mb-new{ top:1.5rem; right:1.75rem; font-size:1.15rem; padding:.7rem 1.35rem .7rem 1.1rem; } }
   .mb-kicker{ font-size:.75rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#FFC772; }
   .mb-banner .mb-title{ color:#fff; margin:0; font-size:clamp(2.4rem, 6vw, 4rem); line-height:1; }
   .mb-banner p{ margin:0; max-width:30rem; font-size:1rem; line-height:1.65; color:rgba(255,246,234,.85); }
@@ -111,7 +112,7 @@
 </style>
 @endonce
 <{{ $tag }} class="mb-banner"@if($home) href="{{ lroute('minibox.index') }}" aria-label="Mini box"@endif>
-      <span class="mb-new">{{ __('Yeni') }}</span>
+      <span class="mb-new"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" opacity=".8"/></svg>{{ __('Yeni') }}</span>
       <div class="mb-banner-text">
         <span class="mb-kicker">{{ $t('eyebrow') }}</span>
         <{{ $home ? 'h2' : 'h1' }} class="mb-title">{{ $t('title') }}</{{ $home ? 'h2' : 'h1' }}>
