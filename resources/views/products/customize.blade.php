@@ -467,7 +467,7 @@
       <a href="{{ lroute('designs.index') }}">{{ __('Dizaynlar') }}</a><span aria-hidden="true">›</span>
       <span aria-current="page">{{ $product->tr('name') }}</span>
     </nav>
-    <span class="eyebrow" style="justify-content:center;">{{ __('Fərdiləşdirmə') }}</span>
+    @unless($mini)<span class="eyebrow" style="justify-content:center;">{{ __('Fərdiləşdirmə') }}</span>@endunless
     <h1>{{ $product->tr('name') }}</h1>
     @if($priceFrom)
       <p class="price-from">{{ __(':price-dan', ['price' => \App\Support\Price::format($priceFrom)]) }}</p>
