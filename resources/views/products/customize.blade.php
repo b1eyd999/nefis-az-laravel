@@ -181,6 +181,12 @@
   .ptools .fix-bg{ margin-top:.6rem; }
   /* Scrolled to, never behind the bar at the top of the page. */
   .stage{ scroll-margin-top:5rem; }
+  /* A mini box on a tablet: its narrow picture and the short form side by
+     side, rather than the picture alone filling the first screen. */
+  @media (min-width:640px) and (max-width:959px){
+    .customizer.is-tall{ grid-template-columns:minmax(0, .8fr) minmax(0, 1.2fr); gap:1.75rem; align-items:start; }
+    .customizer.is-tall > :first-child{ position:sticky; top:6rem; align-self:start; }
+  }
   .spotify-pick{ border-top:1px solid var(--line); padding-top:1.25rem; }
   .spotify-pick .opt{ font-weight:400; opacity:.6; font-size:.85em; }
   .spotify-pick input{ width:100%; }
@@ -504,7 +510,7 @@
       </div>
     @endif
 
-    <div class="customizer">
+    <div class="customizer{{ $mini ? ' is-tall' : '' }}">
       <div>
         @php $firstScene = $viewData[0]['scene'] ?? null; @endphp
         {{-- A very tall picture (a mini box is nearly twice as tall as wide)

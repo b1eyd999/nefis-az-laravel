@@ -91,6 +91,8 @@
     .mb-banner{ padding:2.25rem 2rem 0; }
     .mb-banner-text{ z-index:5; transform:translateZ(0); max-width:58%; text-shadow:0 2px 12px rgba(40,15,8,.8); }
     .mb-stage{ isolation:isolate; z-index:0; height:25rem; margin:-12.5rem -2rem 0; }
+    /* The boxes rise behind the facts here, so the facts get a solid ground. */
+    .mb-chips span{ background:rgba(52,24,16,.9); border-color:rgba(255,255,255,.28); }
     .mb-box{ width:11rem; }
     .mb-box-1{ left:auto; right:45%; bottom:2.6rem; --ry:18deg;  transform:scale(.84); z-index:1; }
     .mb-box-2{ left:auto; right:31%; bottom:1.6rem; --ry:10deg;  transform:scale(.94); z-index:2; }
