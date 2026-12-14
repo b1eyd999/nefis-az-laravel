@@ -38,6 +38,16 @@
   @include('partials.hero')
 
   <!-- COLLECTIONS -->
+  {{-- The Mini box, shown as it stands on its own page; the whole banner
+       is a link there. Only while there are designs on that shelf. --}}
+  @if(\App\Support\MiniBox::ready())
+    <section class="mb-home" style="padding:1rem 0 0;">
+      <div class="wrap">
+        @include('partials.minibox-banner', ['designs' => \App\Support\MiniBox::designs(), 'home' => true])
+      </div>
+    </section>
+  @endif
+
   <section id="collections">
     <div class="wrap">
       {{-- The page's one heading, whatever the banner above is doing. It is
