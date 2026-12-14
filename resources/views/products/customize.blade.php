@@ -1425,6 +1425,14 @@
        nothing looked wrong here. Matching the frame to the view leaves
        neither browser anything to decide. */
     if (stageBox) stageBox.style.aspectRatio = w + ' / ' + h;
+    /* A very tall view (a mini box is nearly twice as tall as wide) would
+       fill the whole screen at the column's width: keep it to about one
+       screen's height, centred. */
+    if (stageBox) {
+      var tall = h / w > 1.5;
+      stageBox.style.maxWidth = tall ? 'calc(min(70vh, 38rem) * ' + w + ' / ' + h + ')' : '';
+      stageBox.style.marginInline = tall ? 'auto' : '';
+    }
   }
   var addBtn = document.getElementById('add-to-cart-btn');
   var addHint = document.getElementById('add-hint');
