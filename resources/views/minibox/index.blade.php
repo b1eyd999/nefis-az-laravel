@@ -12,7 +12,10 @@
   .mb-grid{ display:grid; gap:1rem; grid-template-columns:repeat(2, minmax(0, 1fr)); }
   @media (min-width:700px){ .mb-grid{ grid-template-columns:repeat(3, minmax(0, 1fr)); } }
   @media (min-width:1000px){ .mb-grid{ grid-template-columns:repeat(4, minmax(0, 1fr)); } }
-  .mb-grid .p-card-media img{ aspect-ratio:923 / 1704; height:auto; object-fit:cover; }
+  /* The whole picture is the product, so the card shows all of it rather
+     than the catalogue's usual 4:3 window onto the middle. */
+  .mb-grid .p-card-media{ aspect-ratio:923 / 1704; }
+  .mb-grid .p-card-media img{ width:100%; height:100%; object-fit:cover; }
   .mb-steps{ display:grid; gap:.7rem; margin-top:1rem; }
   .mb-step{ display:flex; gap:.8rem; align-items:flex-start; }
   .mb-step b{ flex:none; width:1.7rem; height:1.7rem; border-radius:50%; display:grid; place-items:center;
