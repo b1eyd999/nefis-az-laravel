@@ -12,6 +12,9 @@
      than the catalogue's usual 4:3 window onto the middle. */
   .mb-grid .p-card-media{ aspect-ratio:923 / 1704; }
   .mb-grid .p-card-media img{ width:100%; height:100%; object-fit:cover; }
+  /* On a phone every card would repeat the same «Hazır şəkilli mini şokolad»
+     under its picture: the page says it once, at the top. */
+  @media (max-width:640px){ .mb-grid .pc-desc, .mb-grid .pc-more{ display:none; } }
   .mb-steps{ display:grid; gap:.7rem; margin-top:1rem; }
   .mb-step{ display:flex; gap:.8rem; align-items:flex-start; }
   .mb-step b{ flex:none; width:1.7rem; height:1.7rem; border-radius:50%; display:grid; place-items:center;
