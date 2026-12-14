@@ -50,10 +50,24 @@
   .mb-box-3{ left:calc(50% - 3.6rem); bottom:1.6rem; --ry:-4deg; transform:scale(1.08); z-index:3; }
   .mb-box-4{ right:19%; bottom:2.5rem; --ry:-14deg; transform:scale(.9); z-index:2; }
   .mb-box-5{ right:1%;  bottom:3.4rem; --ry:-24deg; transform:scale(.8); }
-  @media (max-width:520px){
-    .mb-stage{ height:15rem; }
-    .mb-box{ width:5.2rem; }
-    .mb-box-3{ left:calc(50% - 2.6rem); }
+  /* On a phone the banner stays about one screen-third: smaller words, the
+     two facts on one line, and a lower row of boxes. */
+  @media (max-width:640px){
+    .mb-hero-wrap{ padding-top:1rem; }
+    .mb-hero-wrap .crumbs{ margin-bottom:.6rem; }
+    .mb-banner{ padding:1.25rem 1.1rem 0; gap:.25rem; border-radius:1.25rem; }
+    .mb-banner-text{ gap:.5rem; }
+    .mb-kicker{ font-size:.625rem; }
+    .mb-banner h1{ font-size:2rem; }
+    .mb-banner p{ font-size:.875rem; line-height:1.5; }
+    .mb-chips{ flex-wrap:nowrap; gap:.35rem; }
+    .mb-chips span{ padding:.3rem .6rem; font-size:.75rem; white-space:nowrap; }
+    .mb-banner .btn{ margin-top:.15rem; padding:.55rem 1rem; font-size:.8125rem; }
+    .mb-stage{ height:10.5rem; margin:0 -1.1rem; }
+    .mb-box{ width:4.3rem; }
+    .mb-box-1, .mb-box-5{ bottom:2.1rem; }
+    .mb-box-2, .mb-box-4{ bottom:1.6rem; }
+    .mb-box-3{ left:calc(50% - 2.15rem); bottom:1rem; }
   }
   @media (min-width:900px){
     .mb-banner{ grid-template-columns:minmax(0, .95fr) minmax(0, 1.25fr); align-items:center; padding:3rem 0 0 3.25rem; min-height:26rem; }
