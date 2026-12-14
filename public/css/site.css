@@ -663,6 +663,17 @@
   .cards-grid{ display:grid; gap:.75rem; grid-template-columns:repeat(2,1fr); }
   @media (min-width:640px){ .cards-grid{ gap:1.5rem; } }
   @media (min-width:1100px){ .cards-grid{ grid-template-columns:repeat(4,1fr); } }
+  /* A tablet: three to a row. Two left each card 600px tall and the front
+     page's catalogue some 34,000px long. */
+  @media (min-width:640px) and (max-width:1099px){
+    .cards-grid{ grid-template-columns:repeat(3,1fr); gap:1.1rem; }
+    .cards-grid .p-card-body{ padding:.9rem 1rem 1.1rem; gap:.45rem; }
+    .cards-grid .p-card-body h3{ font-size:1rem; line-height:1.3; }
+    .cards-grid .p-card-body p{ font-size:.8125rem; }
+    .cards-grid .p-card-foot{ flex-direction:column; align-items:flex-start; gap:.35rem; }
+    .cards-grid .p-card-price{ font-size:1rem; }
+    .cards-grid .p-card-link{ font-size:.8125rem; }
+  }
   @media (max-width:639px){
     .cards-grid .p-card-body{ padding:.75rem .85rem 1rem; gap:.4rem; }
     .cards-grid .p-card-body h3{ font-size:.9375rem; line-height:1.3; }
