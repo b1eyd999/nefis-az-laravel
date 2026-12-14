@@ -23,40 +23,37 @@
   .mb-banner::before{ content:''; position:absolute; inset:0; pointer-events:none; opacity:.08;
     background-image:radial-gradient(#fff 1px, transparent 1.2px); background-size:18px 18px; }
   .mb-banner-text{ position:relative; z-index:2; display:flex; flex-direction:column; gap:.8rem; align-items:flex-start; }
-  .mb-top-row{ display:flex; flex-wrap:wrap; align-items:center; gap:.6rem .8rem; }
-  .mb-new{ display:inline-flex; align-items:center; gap:.4rem; padding:.32rem .75rem .32rem .6rem; border-radius:999px;
-    background:linear-gradient(135deg,#FF8A00,#F0442E); color:#fff; font-size:.72rem; font-weight:800; letter-spacing:.12em;
-    text-transform:uppercase; box-shadow:0 6px 18px -6px rgba(255,110,30,.8); animation:mb-new-pulse 2.4s ease-in-out infinite; }
-  .mb-new::before{ content:''; width:.45rem; height:.45rem; border-radius:50%; background:#fff; box-shadow:0 0 0 3px rgba(255,255,255,.3); }
-  @keyframes mb-new-pulse{ 0%,100%{ box-shadow:0 6px 18px -6px rgba(255,110,30,.8), 0 0 0 0 rgba(255,138,0,.55); }
-    50%{ box-shadow:0 6px 18px -6px rgba(255,110,30,.8), 0 0 0 8px rgba(255,138,0,0); } }
-  @media (prefers-reduced-motion: reduce){ .mb-new{ animation:none; } }
+  /* «Yeni»: a big round sticker slapped on the banner's top corner. Drawn
+     flat and still: no animation, no filter, nothing to repaint. */
+  .mb-new{ position:absolute; z-index:6; top:1.1rem; right:1.2rem; width:6.2rem; height:6.2rem; border-radius:50%;
+    display:grid; place-items:center; transform:rotate(12deg);
+    background:radial-gradient(circle at 35% 30%, #FFB347, #FF7A00 55%, #E8402A);
+    color:#fff; font-size:1.25rem; font-weight:900; letter-spacing:.08em; text-transform:uppercase;
+    border:3px dashed rgba(255,255,255,.65); box-shadow:0 10px 24px -8px rgba(0,0,0,.55); pointer-events:none; }
+  @media (max-width:640px){ .mb-new{ top:.7rem; right:.7rem; width:4.4rem; height:4.4rem; font-size:.9rem; border-width:2px; } }
+  @media (min-width:900px){ .mb-new{ top:1.4rem; right:1.6rem; width:7rem; height:7rem; font-size:1.45rem; } }
   .mb-kicker{ font-size:.75rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#FFC772; }
   .mb-banner .mb-title{ color:#fff; margin:0; font-size:clamp(2.4rem, 6vw, 4rem); line-height:1; }
   .mb-banner p{ margin:0; max-width:30rem; font-size:1rem; line-height:1.65; color:rgba(255,246,234,.85); }
   .mb-chips{ display:flex; flex-wrap:wrap; gap:.5rem; }
   .mb-chips span{ border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.08); border-radius:999px;
-    padding:.4rem .85rem; font-size:.85rem; backdrop-filter:blur(6px); }
+    padding:.4rem .85rem; font-size:.85rem; }
   .mb-chips b{ color:#FFC772; }
   .mb-banner .btn{ margin-top:.4rem; }
 
-  .mb-stage{ position:relative; z-index:1; height:20rem; perspective:1400px; margin:0 -1.5rem; }
-  .mb-box{ position:absolute; bottom:1.6rem; width:7.2rem; transform-style:preserve-3d; }
-  .mb-3d{ display:block; position:relative; aspect-ratio:923/1704; transform-style:preserve-3d;
-    transform:rotateX(-8deg) rotateY(var(--ry, -24deg)); transition:transform .6s cubic-bezier(.2,.8,.2,1); }
-  .mb-box:hover .mb-3d{ transform:rotateX(-6deg) rotateY(calc(var(--ry, -24deg) * .4)) translateY(-.6rem); }
+  .mb-stage{ position:relative; z-index:1; height:20rem; margin:0 -1.5rem; contain:layout paint; }
+  .mb-box{ position:absolute; bottom:1.6rem; width:7.2rem; }
+  /* Each box is one flat picture turned in perspective, with its side drawn
+     as a dark edge. An earlier version built real 3D boxes (front, side and
+     top faces in preserve-3d): fifteen GPU layers that froze phones for
+     seconds while the page opened. */
+  .mb-3d{ display:block; position:relative; aspect-ratio:923/1704;
+    transform:perspective(1100px) rotateX(-6deg) rotateY(var(--ry, -24deg)); transition:transform .6s cubic-bezier(.2,.8,.2,1); }
+  .mb-box:hover .mb-3d{ transform:perspective(1100px) rotateX(-4deg) rotateY(calc(var(--ry, -24deg) * .4)) translateY(-.6rem); }
   .mb-front{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:3px;
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.15); backface-visibility:hidden; }
-  .mb-side, .mb-top{ position:absolute; background-image:var(--img); background-size:cover; }
-  .mb-side{ top:0; left:100%; width:17%; height:100%; transform-origin:left center; transform:rotateY(90deg);
-    background-position:right center; }
-  .mb-top{ left:0; bottom:100%; width:100%; height:9.2%; transform-origin:center bottom; transform:rotateX(90deg);
-    background-position:center top; }
-  .mb-side::after, .mb-top::after{ content:''; position:absolute; inset:0; }
-  .mb-side::after{ background:linear-gradient(90deg, rgba(0,0,0,.45), rgba(0,0,0,.62)); }
-  .mb-top::after{ background:rgba(255,255,255,.18); }
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.15), 5px 0 0 #3a1a10, 0 14px 22px -10px rgba(0,0,0,.6); }
   .mb-shadow{ position:absolute; left:-8%; right:-20%; bottom:-.9rem; height:1.4rem; border-radius:50%;
-    background:radial-gradient(closest-side, rgba(0,0,0,.55), transparent); filter:blur(3px); }
+    background:radial-gradient(closest-side, rgba(0,0,0,.45), transparent); }
   /* The fan: the middle one forward and tallest, the others smaller, set
      back up the table and turned outwards — far enough apart that every
      picture can still be read. */
@@ -109,13 +106,14 @@
   }
   @media (prefers-reduced-motion: reduce){ .mb-3d{ transition:none; } }
   a.mb-banner{ text-decoration:none; }
-  a.mb-banner:hover .mb-3d{ transform:rotateX(-6deg) rotateY(calc(var(--ry, -24deg) * .4)) translateY(-.6rem); }
+  a.mb-banner:hover .mb-3d{ transform:perspective(1100px) rotateX(-4deg) rotateY(calc(var(--ry, -24deg) * .4)) translateY(-.6rem); }
   a.mb-banner:focus-visible{ outline:3px solid #FFC772; outline-offset:3px; }
 </style>
 @endonce
 <{{ $tag }} class="mb-banner"@if($home) href="{{ lroute('minibox.index') }}" aria-label="Mini box"@endif>
+      <span class="mb-new">{{ __('Yeni') }}</span>
       <div class="mb-banner-text">
-        <span class="mb-top-row"><span class="mb-new">{{ __('Yeni') }}</span><span class="mb-kicker">{{ $t('eyebrow') }}</span></span>
+        <span class="mb-kicker">{{ $t('eyebrow') }}</span>
         <{{ $home ? 'h2' : 'h1' }} class="mb-title">{{ $t('title') }}</{{ $home ? 'h2' : 'h1' }}>
         <p>{{ $t('lede') }}</p>
         <div class="mb-chips">
@@ -132,11 +130,9 @@
       <div class="mb-stage" aria-hidden="true">
         @foreach($show as $i => $d)
           @php $img = \App\Support\Media::url($d->catalogImage()); @endphp
-          <span class="mb-box mb-box-{{ $i + 1 }}" style="--img:url('{{ $img }}')">
+          <span class="mb-box mb-box-{{ $i + 1 }}">
             <span class="mb-3d">
               <img src="{{ $img }}" alt="" class="mb-front" @if($i < 3 && ! $home) fetchpriority="high" @else loading="lazy" @endif decoding="async">
-              <span class="mb-side"></span>
-              <span class="mb-top"></span>
             </span>
             <span class="mb-shadow"></span>
           </span>
