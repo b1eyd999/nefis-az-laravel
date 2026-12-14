@@ -504,7 +504,11 @@
     <div class="customizer">
       <div>
         @php $firstScene = $viewData[0]['scene'] ?? null; @endphp
-        <div class="stage" id="stage" @if($firstScene) style="aspect-ratio: {{ $firstScene['w'] }} / {{ $firstScene['h'] }};" @endif>
+        {{-- A very tall picture (a mini box is nearly twice as tall as wide)
+             would fill the whole screen at the column's width, so it is kept
+             to about one screen's height and centred instead. --}}
+        @php $tall = $firstScene && $firstScene['w'] > 0 && $firstScene['h'] / $firstScene['w'] > 1.5; @endphp
+        <div class="stage" id="stage" @if($firstScene) style="aspect-ratio: {{ $firstScene['w'] }} / {{ $firstScene['h'] }};@if($tall) max-width:calc(min(70vh, 38rem) * {{ $firstScene['w'] }} / {{ $firstScene['h'] }}); margin-inline:auto;@endif" @endif>
           <canvas id="preview-canvas"></canvas>
           @if(count($viewData) > 1)
             <button type="button" class="angle-arrow prev" id="angle-prev" aria-label="{{ __('Əvvəlki görünüş') }}">‹</button>
