@@ -111,7 +111,11 @@ class Menu
                 'on' => true,
                 /* Until the designs are drawn the line says so itself —
                    and stops saying it the day they are on the shelf. */
-                'badge' => $key === 'xonca' && ! Xonca::ready() ? 'Tezliklə' : '',
+                'badge' => match (true) {
+                    $key === 'xonca' && ! Xonca::ready() => 'Tezliklə',
+                    $key === 'minibox' => 'Yeni',
+                    default => '',
+                },
                 /* Xonça stands on the bar. A tray is ordered for a date that
                    is already fixed, and the family buying one is not browsing
                    a list of products — they are looking for that word. */

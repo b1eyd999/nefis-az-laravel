@@ -83,9 +83,10 @@
     .mb-box-5{ right:0;   bottom:8.6rem; --ry:-24deg; transform:scale(.74); z-index:1; }
   }
   @media (min-width:900px){
-    .mb-banner{ grid-template-columns:minmax(0, .95fr) minmax(0, 1.25fr); align-items:center; padding:3rem 0 0 3.25rem; min-height:26rem; }
-    .mb-banner-text{ padding-bottom:3rem; }
-    .mb-stage{ height:26rem; margin:0; }
+    .mb-banner{ grid-template-columns:minmax(0, .95fr) minmax(0, 1.25fr); align-items:end; padding:2.5rem 0 0 3.25rem; }
+    .mb-banner-text{ padding-bottom:2.75rem; align-self:center; }
+    /* Just tall enough for the middle box, so no empty band sits over the fan. */
+    .mb-stage{ height:21rem; margin:0; }
     .mb-box{ width:8.8rem; }
     .mb-box-1, .mb-box-5{ bottom:4.4rem; }
     .mb-box-2, .mb-box-4{ bottom:3.2rem; }
@@ -108,14 +109,9 @@
 
 @section('content')
 @php
-  /* Five to stand in the banner: the owner's favourites where they are on
-     the shelf, else simply the first five. */
-  $pick = ['mini-bir-opus-borclusan', 'mini-telefonu-qoy-gorusek', 'mini-bir-jest-ele', 'mini-cox-naz-eleme-sokolad-eriyir', 'mini-bir-sans-ver-de'];
-  $show = $designs->whereIn('slug', $pick)->sortBy(fn ($d) => array_search($d->slug, $pick))->values();
-  if ($show->count() < 5) {
-    $show = $show->concat($designs->whereNotIn('slug', $pick))->take(5)->values();
-  }
+  $show = \App\Support\MiniBox::banner($designs);
   $from = (float) $designs->map->priceFrom()->filter()->min();
+  $t = fn ($k) => \App\Support\MiniBox::text($k);
 @endphp
 <section class="mb-hero-wrap">
   <div class="wrap">
@@ -126,14 +122,14 @@
 
     <div class="mb-banner">
       <div class="mb-banner-text">
-        <span class="mb-kicker">{{ __('Kiçik şokolad, böyük söz') }}</span>
-        <h1>Mini box</h1>
-        <p>{{ __('Şəkli və yazısı hazır kiçik şokoladlar. Demək istədiyinizi deyən dizaynı seçin, qalanını biz edək.') }}</p>
+        <span class="mb-kicker">{{ $t('eyebrow') }}</span>
+        <h1>{{ $t('title') }}</h1>
+        <p>{{ $t('lede') }}</p>
         <div class="mb-chips">
-          <span><b>{{ \App\Support\Price::format($from) }}</b> {{ __('bir ədəddən sifariş') }}</span>
-          <span><b>{{ $designs->count() }}</b> {{ __('hazır dizayn') }}</span>
+          <span><b>{{ \App\Support\Price::format($from) }}</b> {{ $t('price_note') }}</span>
+          <span><b>{{ $designs->count() }}</b> {{ $t('count_note') }}</span>
         </div>
-        <a href="#mini-designs" class="btn btn-primary">{{ __('Dizaynlara bax') }}
+        <a href="#mini-designs" class="btn btn-primary">{{ $t('button') }}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
         </a>
       </div>
@@ -169,11 +165,11 @@
 
 <section class="tinted">
   <div class="wrap wrap-narrow">
-    <h2>{{ __('Necə sifariş olunur') }}</h2>
+    <h2>{{ $t('how_title') }}</h2>
     <div class="mb-steps">
-      <div class="mb-step"><b>1</b><span>{{ __('Bəyəndiyiniz dizaynı seçin.') }}</span></div>
-      <div class="mb-step"><b>2</b><span>{{ __('Neçə ədəd lazım olduğunu yazın və səbətə əlavə edin.') }}</span></div>
-      <div class="mb-step"><b>3</b><span>{{ __('Sifarişi verin; Bakıda ünvana çatdırırıq, bölgələrə poçtla göndəririk.') }}</span></div>
+      <div class="mb-step"><b>1</b><span>{{ $t('how_1') }}</span></div>
+      <div class="mb-step"><b>2</b><span>{{ $t('how_2') }}</span></div>
+      <div class="mb-step"><b>3</b><span>{{ $t('how_3') }}</span></div>
     </div>
   </div>
 </section>

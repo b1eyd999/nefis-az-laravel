@@ -74,6 +74,15 @@ class Product extends Model
 
     protected static function booted(): void
     {
+        /* A mini box is sold as it is: no bar chosen, nothing typed. Set here
+           so one added or refiled in the products editor behaves like the rest. */
+        static::saving(function (Product $product) {
+            if ($product->category === \App\Support\MiniBox::CATEGORY) {
+                $product->needs_chocolate = false;
+                $product->allow_text = false;
+            }
+        });
+
         // A box's uploads live in their own folder; nothing else uses them.
         static::deleted(fn (Product $product) => Storage::disk('public')->deleteDirectory($product->assetDirectory()));
 

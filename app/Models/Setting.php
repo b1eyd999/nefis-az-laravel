@@ -167,6 +167,9 @@ class Setting extends Model
     /** JSON: the wording of the xonça page (see App\Support\Xonca::DEFAULTS). */
     public const XONCA = 'xonca_page';
 
+    /** JSON: the mini box page's wording and its banner (see App\Support\MiniBox::DEFAULTS). */
+    public const MINI_BOX = 'mini_box_page';
+
     /** JSON: the live photo page's wording (see App\Support\LivePage::DEFAULTS). */
     public const LIVE_PAGE = 'live_page';
 
