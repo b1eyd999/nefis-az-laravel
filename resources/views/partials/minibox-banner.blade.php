@@ -23,6 +23,14 @@
   .mb-banner::before{ content:''; position:absolute; inset:0; pointer-events:none; opacity:.08;
     background-image:radial-gradient(#fff 1px, transparent 1.2px); background-size:18px 18px; }
   .mb-banner-text{ position:relative; z-index:2; display:flex; flex-direction:column; gap:.8rem; align-items:flex-start; }
+  .mb-top-row{ display:flex; flex-wrap:wrap; align-items:center; gap:.6rem .8rem; }
+  .mb-new{ display:inline-flex; align-items:center; gap:.4rem; padding:.32rem .75rem .32rem .6rem; border-radius:999px;
+    background:linear-gradient(135deg,#FF8A00,#F0442E); color:#fff; font-size:.72rem; font-weight:800; letter-spacing:.12em;
+    text-transform:uppercase; box-shadow:0 6px 18px -6px rgba(255,110,30,.8); animation:mb-new-pulse 2.4s ease-in-out infinite; }
+  .mb-new::before{ content:''; width:.45rem; height:.45rem; border-radius:50%; background:#fff; box-shadow:0 0 0 3px rgba(255,255,255,.3); }
+  @keyframes mb-new-pulse{ 0%,100%{ box-shadow:0 6px 18px -6px rgba(255,110,30,.8), 0 0 0 0 rgba(255,138,0,.55); }
+    50%{ box-shadow:0 6px 18px -6px rgba(255,110,30,.8), 0 0 0 8px rgba(255,138,0,0); } }
+  @media (prefers-reduced-motion: reduce){ .mb-new{ animation:none; } }
   .mb-kicker{ font-size:.75rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#FFC772; }
   .mb-banner .mb-title{ color:#fff; margin:0; font-size:clamp(2.4rem, 6vw, 4rem); line-height:1; }
   .mb-banner p{ margin:0; max-width:30rem; font-size:1rem; line-height:1.65; color:rgba(255,246,234,.85); }
@@ -107,7 +115,7 @@
 @endonce
 <{{ $tag }} class="mb-banner"@if($home) href="{{ lroute('minibox.index') }}" aria-label="Mini box"@endif>
       <div class="mb-banner-text">
-        <span class="mb-kicker">{{ $t('eyebrow') }}</span>
+        <span class="mb-top-row"><span class="mb-new">{{ __('Yeni') }}</span><span class="mb-kicker">{{ $t('eyebrow') }}</span></span>
         <{{ $home ? 'h2' : 'h1' }} class="mb-title">{{ $t('title') }}</{{ $home ? 'h2' : 'h1' }}>
         <p>{{ $t('lede') }}</p>
         <div class="mb-chips">
