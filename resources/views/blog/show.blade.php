@@ -140,6 +140,14 @@
     </section>
   @endif
 
+  @if(\App\Support\MiniBox::ready())
+    <section class="mb-home" style="padding:1rem 0 3rem;">
+      <div class="wrap">
+        @include('partials.minibox-banner', ['designs' => \App\Support\MiniBox::designs(), 'home' => true])
+      </div>
+    </section>
+  @endif
+
   <section class="{{ $post->questions() ? '' : 'tinted' }} bl-end">
     <div class="wrap">
       @if($others->isNotEmpty())

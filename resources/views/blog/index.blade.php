@@ -91,4 +91,12 @@
     </div>
   </section>
 
+  @if(\App\Support\MiniBox::ready())
+    <section class="mb-home" style="padding:0 0 3rem;">
+      <div class="wrap">
+        @include('partials.minibox-banner', ['designs' => \App\Support\MiniBox::designs(), 'home' => true])
+      </div>
+    </section>
+  @endif
+
 @endsection

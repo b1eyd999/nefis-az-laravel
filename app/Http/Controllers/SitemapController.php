@@ -34,7 +34,10 @@ class SitemapController extends Controller
     public function index(): Response
     {
         $products = $this->guard(fn () => Product::onTheShelf()
-            ->orderBy('sort_order')->orderBy('name')->get()->filter->isCustomizable()) ?? collect();
+            ->orderBy('sort_order')->orderBy('name')->get()
+            /* A mini box is ordered as it is, with nothing to fill in, yet it
+               has its own page and picture worth finding in search. */
+            ->filter(fn (Product $p) => $p->isCustomizable() || $p->category === \App\Support\MiniBox::CATEGORY)) ?? collect();
         $allGifts = $this->guard(fn () => GiftPage::shown()->get()) ?? collect();
         $allPosts = $this->guard(fn () => Post::shown()->get()) ?? collect();
         $azGifts = $allGifts->where('locale', 'az');
