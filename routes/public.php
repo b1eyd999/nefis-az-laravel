@@ -27,6 +27,7 @@ use App\Http\Controllers\PwaController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\WrappingController;
 use App\Http\Controllers\XoncaController;
+use App\Http\Controllers\MiniBoxController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -61,6 +62,9 @@ Route::get('/canli-sekil', [LivePhotoController::class, 'create'])->name('live.c
 /* The small chocolates a xonça is piled with, for an engagement, a henna
    night or a wedding: their own designs, their own page. */
 Route::get('/xonca', [XoncaController::class, 'index'])->name('xonca.index');
+/* Small chocolates with a ready picture and a line on them, bought as they
+   are, one at a time. */
+Route::get('/mini-box', [MiniBoxController::class, 'index'])->name('minibox.index');
 /* Anybody at all may post an 18 MB video here. Ten an hour from one address
    is far more than a customer needs and keeps the disk out of a stranger's
    hands. */

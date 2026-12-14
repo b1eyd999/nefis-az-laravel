@@ -6,6 +6,7 @@ use App\Models\GiftPage;
 use App\Models\Post;
 use App\Models\Setting;
 use App\Models\Wrapping;
+use App\Support\MiniBox;
 use App\Support\Xonca;
 
 /**
@@ -46,6 +47,12 @@ class Menu
             'icon' => '💍',
             'label' => 'Xonça və nişan',
             'note' => 'Xonçaya kiçik şokoladlar',
+        ],
+        'minibox' => [
+            'route' => 'minibox.index',
+            'icon' => '🍬',
+            'label' => 'Mini box',
+            'note' => 'Hazır şəkilli kiçik şokolad',
         ],
         'wrappings' => [
             'route' => 'wrappings.index',
@@ -108,7 +115,7 @@ class Menu
                 /* Xonça stands on the bar. A tray is ordered for a date that
                    is already fixed, and the family buying one is not browsing
                    a list of products — they are looking for that word. */
-                'place' => $key === 'xonca' ? 'top' : 'drop',
+                'place' => in_array($key, ['xonca', 'minibox'], true) ? 'top' : 'drop',
                 /* And while nothing is behind it, it is a word rather than
                    a door. It becomes a door by itself once a design is
                    filed under «Xonça»; the owner can still close it. */
@@ -194,6 +201,8 @@ class Menu
                drawn, and the «Tezliklə» beside the line says so in the menu.
                A promise is worth more here than an absence. */
             'xonca' => true,
+            /* Nothing to buy, nothing to link: it appears with its first design. */
+            'minibox' => MiniBox::ready(),
             'wrappings' => Wrapping::where('is_active', true)->exists(),
             'letters' => Letter::enabled(),
             'live' => LiveMaterials::enabled(),
@@ -217,6 +226,7 @@ class Menu
             'live' => 'Canlı şəkil satışı bağlıdır.',
             'corporate' => 'Şirkətlər səhifəsi bağlıdır.',
             'blog' => 'Göstəriləcək bloq yazısı yoxdur.',
+            'minibox' => 'Mini box kateqoriyasında aktiv dizayn yoxdur.',
             default => 'Hazır deyil.',
         };
     }

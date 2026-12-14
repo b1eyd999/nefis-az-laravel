@@ -107,6 +107,9 @@ class SitemapController extends Controller
             if (\App\Support\Xonca::ready()) {
                 $this->add(fn () => [route($name('xonca.index'))]);
             }
+            if (\App\Support\MiniBox::ready()) {
+                $this->add(fn () => [route($name('minibox.index'))]);
+            }
             foreach ($products as $product) {
                 $this->add(fn () => [
                     route($name('products.customize'), $product->slug),
