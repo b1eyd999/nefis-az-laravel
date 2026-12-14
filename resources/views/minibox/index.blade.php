@@ -69,6 +69,19 @@
     .mb-box-2, .mb-box-4{ bottom:1.6rem; }
     .mb-box-3{ left:calc(50% - 2.15rem); bottom:1rem; }
   }
+  /* A tablet: the boxes large, standing to the right and rising up behind
+     the lower lines of the words, which stay on top and readable. */
+  @media (min-width:641px) and (max-width:899px){
+    .mb-banner{ padding:2.25rem 2rem 0; }
+    .mb-banner-text{ z-index:5; transform:translateZ(0); max-width:58%; text-shadow:0 2px 12px rgba(40,15,8,.8); }
+    .mb-stage{ isolation:isolate; z-index:0; height:25rem; margin:-12.5rem -2rem 0; }
+    .mb-box{ width:11rem; }
+    .mb-box-1{ left:auto; right:45%; bottom:2.6rem; --ry:18deg;  transform:scale(.84); z-index:1; }
+    .mb-box-2{ left:auto; right:31%; bottom:1.6rem; --ry:10deg;  transform:scale(.94); z-index:2; }
+    .mb-box-3{ left:auto; right:15%; bottom:.8rem;  --ry:-6deg;  transform:scale(1.04); z-index:3; }
+    .mb-box-4{ right:4%;  bottom:3.2rem; --ry:-16deg; transform:scale(.86); z-index:2; }
+    .mb-box-5{ right:0;   bottom:8.6rem; --ry:-24deg; transform:scale(.74); z-index:1; }
+  }
   @media (min-width:900px){
     .mb-banner{ grid-template-columns:minmax(0, .95fr) minmax(0, 1.25fr); align-items:center; padding:3rem 0 0 3.25rem; min-height:26rem; }
     .mb-banner-text{ padding-bottom:3rem; }
