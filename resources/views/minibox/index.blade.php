@@ -42,24 +42,27 @@
   .mb-top::after{ background:rgba(255,255,255,.18); }
   .mb-shadow{ position:absolute; left:-8%; right:-20%; bottom:-.9rem; height:1.4rem; border-radius:50%;
     background:radial-gradient(closest-side, rgba(0,0,0,.55), transparent); filter:blur(3px); }
-  /* The fan: the middle one forward and tallest, the others turned outwards. */
-  .mb-box-1{ left:4%;  --ry:28deg;  transform:translateZ(-60px) scale(.82); }
-  .mb-box-2{ left:22%; --ry:16deg;  transform:translateZ(-20px) scale(.92); z-index:2; }
-  .mb-box-3{ left:calc(50% - 3.6rem); --ry:-6deg; transform:scale(1.06); z-index:3; }
-  .mb-box-4{ right:22%; --ry:-20deg; transform:translateZ(-20px) scale(.92); z-index:2; }
-  .mb-box-5{ right:6%;  --ry:-30deg; transform:translateZ(-60px) scale(.82); }
+  /* The fan: the middle one forward and tallest, the others smaller, set
+     back up the table and turned outwards — far enough apart that every
+     picture can still be read. */
+  .mb-box-1{ left:1%;  bottom:3.4rem; --ry:22deg;  transform:scale(.8); }
+  .mb-box-2{ left:19%; bottom:2.5rem; --ry:12deg;  transform:scale(.9); z-index:2; }
+  .mb-box-3{ left:calc(50% - 3.6rem); bottom:1.6rem; --ry:-4deg; transform:scale(1.08); z-index:3; }
+  .mb-box-4{ right:19%; bottom:2.5rem; --ry:-14deg; transform:scale(.9); z-index:2; }
+  .mb-box-5{ right:1%;  bottom:3.4rem; --ry:-24deg; transform:scale(.8); }
   @media (max-width:520px){
-    .mb-stage{ height:16rem; }
-    .mb-box{ width:5.6rem; }
-    .mb-box-3{ left:calc(50% - 2.8rem); }
-    .mb-box-1{ left:0; } .mb-box-5{ right:2%; }
+    .mb-stage{ height:15rem; }
+    .mb-box{ width:5.2rem; }
+    .mb-box-3{ left:calc(50% - 2.6rem); }
   }
   @media (min-width:900px){
     .mb-banner{ grid-template-columns:minmax(0, .95fr) minmax(0, 1.25fr); align-items:center; padding:3rem 0 0 3.25rem; min-height:26rem; }
     .mb-banner-text{ padding-bottom:3rem; }
     .mb-stage{ height:26rem; margin:0; }
-    .mb-box{ width:9.5rem; bottom:2.2rem; }
-    .mb-box-3{ left:calc(50% - 4.75rem); }
+    .mb-box{ width:8.8rem; }
+    .mb-box-1, .mb-box-5{ bottom:4.4rem; }
+    .mb-box-2, .mb-box-4{ bottom:3.2rem; }
+    .mb-box-3{ left:calc(50% - 4.4rem); bottom:2rem; }
   }
   @media (prefers-reduced-motion: reduce){ .mb-3d{ transition:none; } }
   /* Tall, narrow pictures: more of them to a row than the usual box. */
