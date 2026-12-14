@@ -33,10 +33,29 @@
   </a>
   <div class="p-card-body">
     <h3>{{ $product->tr('name') }}</h3>
-    <p>{{ $product->tr('description') ?: __($product->categoryLabel()) }}</p>
+    {{-- Two lines, and the rest behind «Ətraflı». The whole text stays in the
+         page, so search engines read all of it; only the eye is spared. --}}
+    @php $desc = $product->tr('description') ?: __($product->categoryLabel()); @endphp
+    <p class="pc-desc">{{ $desc }}</p>
+    @if(mb_strlen($desc) > 70)
+      <button type="button" class="pc-more" aria-expanded="false" data-more="{{ __('Ətraflı') }}" data-less="{{ __('Gizlət') }}">{{ __('Ətraflı') }}</button>
+    @endif
     <div class="p-card-foot">
       <span class="p-card-price">{{ $product->priceFrom() ? __(':price-dan', ['price' => \App\Support\Price::format($product->priceFrom())]) : __('Qiymət sorğu ilə') }}</span>
       <a href="{{ $link }}" class="p-card-link">{{ $product->category === \App\Support\MiniBox::CATEGORY ? __('Sifariş et') : ($product->isCustomizable() ? __('Fərdiləşdir') : __('Önizlə')) }} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </div>
+@once
+<script>
+/* «Ətraflı» under a card's words opens them in full, and closes them again. */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.pc-more');
+  if (!b) return;
+  var p = b.previousElementSibling, open = !p.classList.contains('open');
+  p.classList.toggle('open', open);
+  b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  b.textContent = open ? b.dataset.less : b.dataset.more;
+});
+</script>
+@endonce
