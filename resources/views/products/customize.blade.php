@@ -19,6 +19,9 @@
   // can really pay. A xonça box holds no bar from the shelf, so for one of
   // those the box is the whole price - and the offer Google reads must say
   // so too, or the shop advertises a figure nobody is charged.
+  /* A mini box is sold as it is: no bar to choose, no wrap, no letter, no
+     live photo. Those offers are left off its page. */
+  $mini = $product->category === \App\Support\MiniBox::CATEGORY;
   $chocFrom = $product->needsChocolate()
       ? $chocolates->pluck('price')->filter(fn ($p) => $p > 0)
       : collect();
@@ -948,7 +951,7 @@
           </div>
         @endif
 
-        @if($wrappings->isNotEmpty() && ! $bundle)
+        @if($wrappings->isNotEmpty() && ! $bundle && ! $mini)
           {{-- Gift wrap: swatches of paper, grouped by price. Picking one shows the box wrapped in it. --}}
           <div class="wrap-block" id="wrap-block">
             <label>{{ __('Hədiyyə qablaşdırması') }}</label>
@@ -994,7 +997,7 @@
           </div>
         @endif
 
-        @if(\App\Support\Letter::enabled() && (! $bundle || $bundle->letter_on))
+        @if(\App\Support\Letter::enabled() && (! $bundle || $bundle->letter_on) && ! $mini)
           {{-- A Polaroid letter inside the box: a photo, a few words, or both.
                Inside a package it is not a choice: it is in, and its fields
                are open from the start, because the words are still his. --}}
@@ -1028,7 +1031,7 @@
           </div>
         @endif
 
-        @if(\App\Support\LiveMaterials::enabled() && (! $bundle || $bundle->ar_on))
+        @if(\App\Support\LiveMaterials::enabled() && (! $bundle || $bundle->ar_on) && ! $mini)
           {{-- A live photo: the customer's video plays over the box when a phone's camera sees it.
                The box's own design becomes the picture the camera looks for, made ready on sending. --}}
           @php $arOn = $bundle ? true : (bool) old('ar_on'); @endphp
@@ -1102,16 +1105,16 @@
             @else
             <div><span>{{ __('Qutu') }}</span><span>{{ $product->price ? \App\Support\Price::format($product->price) : __('sorğu ilə') }}</span></div>
             @endif
-            @if($chocolates->isNotEmpty() && ! $bundle)
+            @if($chocolates->isNotEmpty() && ! $bundle && $product->needsChocolate())
               <div><span id="sum-choc-name" class="sum-name">{{ __('Şokolad') }}</span><span id="sum-choc">{{ __('seçilməyib') }}</span></div>
             @endif
-            @if(\App\Support\LiveMaterials::enabled() && ! $bundle)
+            @if(\App\Support\LiveMaterials::enabled() && ! $bundle && ! $mini)
               <div id="sum-ar-row" data-price="{{ \App\Support\LiveMaterials::price() }}" hidden><span>{{ __('Canlı şəkil (AR)') }}</span><span>{{ \App\Support\Price::format(\App\Support\LiveMaterials::price()) }}</span></div>
             @endif
-            @if(\App\Support\Letter::enabled() && ! $bundle)
+            @if(\App\Support\Letter::enabled() && ! $bundle && ! $mini)
               <div id="sum-letter-row" data-price="{{ \App\Support\Letter::price() }}" hidden><span>{{ __('Polaroid məktub') }}</span><span id="sum-letter">{{ \App\Support\Price::format(\App\Support\Letter::price()) }}</span></div>
             @endif
-            @if($wrappings->isNotEmpty() && ! $bundle)
+            @if($wrappings->isNotEmpty() && ! $bundle && ! $mini)
               <div id="sum-wrap-row" hidden><span id="sum-wrap-name" class="sum-name">{{ __('Qablaşdırma') }}</span><span id="sum-wrap">—</span></div>
             @endif
             @if(\App\Support\DeliveryTime::rushFee() > 0)
