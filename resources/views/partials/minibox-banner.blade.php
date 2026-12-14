@@ -31,7 +31,10 @@
     color:#fff; font-size:1rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; line-height:1;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 0 0 1px rgba(255,255,255,.25), 0 12px 28px -10px rgba(255,90,60,.75); }
   .mb-new svg{ width:1.05em; height:1.05em; flex:none; }
-  @media (max-width:640px){ .mb-new{ top:.8rem; right:.8rem; padding:.42rem .8rem .42rem .65rem; font-size:.72rem; gap:.35rem; } }
+  /* On a phone the pill and the small line beside it would touch: the line
+     stops short of the pill and wraps instead. */
+  @media (max-width:640px){ .mb-new{ top:.8rem; right:.8rem; padding:.42rem .8rem .42rem .65rem; font-size:.72rem; gap:.35rem; }
+    .mb-kicker{ max-width:calc(100% - 6rem); line-height:1.5; } }
   @media (min-width:900px){ .mb-new{ top:1.5rem; right:1.75rem; font-size:1.15rem; padding:.7rem 1.35rem .7rem 1.1rem; } }
   .mb-kicker{ font-size:.75rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#FFC772; }
   .mb-banner .mb-title{ color:#fff; margin:0; font-size:clamp(2.4rem, 6vw, 4rem); line-height:1; }

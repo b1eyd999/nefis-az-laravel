@@ -1433,7 +1433,7 @@
        screen's height, centred. */
     if (stageBox) {
       var tall = h / w > 1.5;
-      stageBox.style.maxWidth = tall ? 'calc(min(70vh, 38rem) * ' + w + ' / ' + h + ')' : '';
+      stageBox.style.maxWidth = tall ? 'calc(min(' + (window.innerWidth < 700 ? '58vh' : '70vh') + ', 38rem) * ' + w + ' / ' + h + ')' : '';
       stageBox.style.marginInline = tall ? 'auto' : '';
     }
   }
