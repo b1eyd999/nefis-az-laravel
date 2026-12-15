@@ -245,6 +245,12 @@
     header{ padding:calc(.8rem - .25rem * var(--sc)) 0; }
     header .brand{ margin-block:-1.4rem; }
   }
+  /* The narrowest phones: logo and four buttons need 346px at full size. */
+  @media (max-width:359px){
+    header .wrap{ padding-inline:1rem; gap:.5rem; }
+    header .header-actions{ gap:.35rem; }
+    header .brand img{ height:calc(5rem - .6rem * var(--sc)); }
+  }
   /* The mark is on every page, so it is the one place where a little
      movement earns its keep: it arrives with the page, a slow gleam crosses
      the letters now and then the way light runs over a wrapper when the box
