@@ -60,6 +60,7 @@
   .bl-cover img{ width:100%; height:auto; display:block; }
   .bl-chips{ display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; margin-top:1.5rem; }
   .bl-end{ text-align:center; }
+  .bl-end .lede{ margin-top:.75rem; }
   .bl-end .btn{ margin-top:1.75rem; }
   .p-card-media{ aspect-ratio:4/5; }
 @endsection

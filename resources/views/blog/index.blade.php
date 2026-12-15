@@ -38,6 +38,16 @@
   .bl-topic{ padding:.2rem .6rem; border-radius:999px; background:var(--cream-2); color:var(--gold-deep); font-weight:600; }
   .bl-card h2{ font-family:var(--sans); font-size:1.0625rem; font-weight:700; line-height:1.4; color:var(--cocoa); }
   .bl-card p{ font-size:.9rem; color:var(--cocoa-soft); line-height:1.6; }
+  /* On a phone an article without a photo does not need a whole empty
+     picture for its sign: a small tile beside the words is enough. */
+  @media (max-width:639px){
+    .bl-grid{ gap:.9rem; }
+    .bl-card.no-photo{ flex-direction:row; align-items:flex-start; padding:1.1rem; gap:.9rem; }
+    .bl-card.no-photo .bl-shot{ flex:none; width:3.25rem; height:3.25rem; aspect-ratio:auto; border-radius:.9rem;
+      background:var(--cream-2); }
+    .bl-card.no-photo .bl-shot span{ font-size:1.5rem; }
+    .bl-card.no-photo .bl-body{ flex:1; min-width:0; padding:0; }
+  }
 @endsection
 
 @section('content')
@@ -63,7 +73,7 @@
       @else
         <div class="bl-grid">
           @foreach($posts as $post)
-            <a class="bl-card reveal" href="{{ $post->url() }}">
+            <a class="bl-card reveal{{ $post->coverUrl() ? '' : ' no-photo' }}" href="{{ $post->url() }}">
               <div class="bl-shot">
                 @if($post->coverUrl())
                   <img src="{{ $post->coverUrl() }}" alt="{{ $post->title }}"
