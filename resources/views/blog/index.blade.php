@@ -42,9 +42,10 @@
      row, picture beside words, instead of leaving half of it empty. */
   @media (min-width:640px) and (max-width:979px){
     .bl-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
-    .bl-card:last-child:nth-child(odd){ grid-column:1 / -1; flex-direction:row; align-items:center; }
-    .bl-card:last-child:nth-child(odd) .bl-shot{ flex:none; width:calc(50% - .625rem); }
-    .bl-card:last-child:nth-child(odd) .bl-body{ flex:1; min-width:0; }
+    .bl-card:last-child:nth-child(odd){ grid-column:1 / -1; flex-direction:row; }
+    .bl-card:last-child:nth-child(odd) .bl-shot{ flex:none; width:calc(50% - .625rem); aspect-ratio:auto; min-height:11.75rem; }
+    .bl-card:last-child:nth-child(odd) .bl-shot img{ position:absolute; inset:0; }
+    .bl-card:last-child:nth-child(odd) .bl-body{ flex:1; min-width:0; justify-content:center; }
   }
   /* On a phone an article without a photo does not need a whole empty
      picture for its sign: a small tile beside the words is enough. */
