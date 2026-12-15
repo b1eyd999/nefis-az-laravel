@@ -19,7 +19,7 @@
       radial-gradient(60% 80% at 85% 30%, rgba(255,170,80,.35), transparent 70%),
       radial-gradient(50% 70% at 10% 100%, rgba(214,60,70,.35), transparent 70%),
       linear-gradient(135deg, #3B1F16 0%, #5A2A1E 45%, #7A2E25 100%);
-    display:grid; gap:1rem; padding:2rem 1.5rem 0; box-shadow:0 30px 60px -35px rgba(60,25,10,.7); }
+    display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; padding:2rem 1.5rem 0; box-shadow:0 30px 60px -35px rgba(60,25,10,.7); }
   .mb-banner::before{ content:''; position:absolute; inset:0; pointer-events:none; opacity:.08;
     background-image:radial-gradient(#fff 1px, transparent 1.2px); background-size:18px 18px; }
   .mb-banner-text{ position:relative; z-index:2; display:flex; flex-direction:column; gap:.8rem; align-items:flex-start; }
@@ -34,7 +34,9 @@
   /* On a phone the pill and the small line beside it would touch: the line
      stops short of the pill and wraps instead. */
   @media (max-width:640px){ .mb-new{ top:.8rem; right:.8rem; padding:.42rem .8rem .42rem .65rem; font-size:.72rem; gap:.35rem; }
-    .mb-kicker{ max-width:calc(100% - 6rem); line-height:1.5; } }
+    .mb-kicker{ max-width:calc(100% - 6rem); line-height:1.5; }
+    /* «Новинка» is a longer word than «Yeni». */
+    html[lang="ru"] .mb-kicker{ max-width:calc(100% - 7.75rem); } }
   @media (min-width:900px){ .mb-new{ top:1.5rem; right:1.75rem; font-size:1.15rem; padding:.7rem 1.35rem .7rem 1.1rem; } }
   .mb-kicker{ font-size:.75rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#FFC772; }
   .mb-banner .mb-title{ color:#fff; margin:0; font-size:clamp(2.4rem, 6vw, 4rem); line-height:1; }
@@ -76,7 +78,7 @@
     .mb-kicker{ font-size:.625rem; }
     .mb-banner .mb-title{ font-size:2rem; }
     .mb-banner p{ font-size:.875rem; line-height:1.5; }
-    .mb-chips{ flex-wrap:nowrap; gap:.35rem; }
+    .mb-chips{ gap:.35rem; }
     .mb-chips span{ padding:.3rem .6rem; font-size:.75rem; white-space:nowrap; }
     .mb-banner .btn{ margin-top:.15rem; padding:.55rem 1rem; font-size:.8125rem; }
     .mb-stage{ height:10.5rem; margin:0 -1.1rem; }
