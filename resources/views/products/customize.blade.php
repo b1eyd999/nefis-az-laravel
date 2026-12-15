@@ -70,7 +70,17 @@
           '@id' => lroute('products.customize', $product->slug) . '#product',
           'description' => $product->tr('description') ? (string) $product->tr('description') : $seoText,
           'sku' => 'nefis-' . $product->id,
-          'category' => __('Fərdi şokolad qutusu'),
+          /* Google's own code for «Candy & Chocolate» first, the shop's
+             words second. With the words alone Search Console reports an
+             invalid value in «category». */
+          'category' => [
+              [
+                  '@type' => 'CategoryCode',
+                  'inCodeSet' => 'https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt',
+                  'codeValue' => '4748',
+              ],
+              __('Fərdi şokolad qutusu'),
+          ],
           'brand' => ['@type' => 'Brand', 'name' => 'Nefis'],
           /* One Offer, not an AggregateOffer.
              A bar always goes inside, so the box alone is not a price anyone
