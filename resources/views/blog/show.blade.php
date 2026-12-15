@@ -52,6 +52,7 @@
 
 @section('page_style')
   .bl-head{ max-width:44rem; margin-inline:auto; }
+  .bl-head h1{ text-wrap:balance; }
   .bl-meta{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.4rem .7rem;
     margin-top:1.1rem; font-size:.875rem; color:var(--cocoa-faint); }
   .bl-topic{ padding:.2rem .65rem; border-radius:999px; background:var(--cream-2); color:var(--gold-deep); font-weight:600; }

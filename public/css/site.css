@@ -238,10 +238,10 @@
     header{ backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
   }
   header .wrap{ display:flex; align-items:center; justify-content:space-between; gap:1rem; }
-  /* On a phone the bar stays on screen all the way down, so it must be thin.
+  /* On a phone or a tablet the bar stays on screen all the way down, so it must be thin.
      The logo file carries empty space above and below the letters; the mark
      keeps its size and only that empty space is folded into the padding. */
-  @media (max-width:639px){
+  @media (max-width:979px){
     header{ padding:calc(.8rem - .25rem * var(--sc)) 0; }
     header .brand{ margin-block:-1.4rem; }
   }
@@ -1157,6 +1157,11 @@
   @media (max-width:799px){
     .footer-top{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem 1.25rem; }
     .footer-brand, .footer-top > .footer-col:last-child{ grid-column:1 / -1; }
+  }
+  /* A tablet has room for the contacts beside the logo. */
+  @media (min-width:600px) and (max-width:799px){
+    .footer-brand{ grid-column:1; }
+    .footer-top > .footer-col:last-child{ grid-column:2; grid-row:1; }
   }
   .footer-brand p{ margin-top:1rem; max-width:22rem; font-size:.9375rem; }
   .footer-social{ display:flex; gap:.75rem; margin-top:1.5rem; }
