@@ -11,7 +11,11 @@
        data-next="{{ $next ?? '' }}"
        data-words="{{ $words ?? 'continue_with' }}"
        data-lang="{{ \App\Support\Locale::current() }}">
-    <div class="g-door-button" id="g-door-button"></div>
+    <div class="g-door-panel">
+      <p class="g-door-title">{{ __('Google ilə bir toxunuşla') }}</p>
+      <p class="g-door-text">{{ __('Şifrə yazmaq lazım deyil') }}</p>
+      <div class="g-door-button" id="g-door-button"></div>
+    </div>
     <p class="g-door-or"><span>{{ __('və ya') }}</span></p>
   </div>
   <script defer src="{{ asset('js/google-signin.js') }}?v={{ \App\Support\Assets::version('js/google-signin.js') }}"></script>

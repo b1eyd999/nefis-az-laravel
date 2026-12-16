@@ -474,8 +474,24 @@
   }
   .auth-card .foot-link{ text-align:center; margin-top:1.5rem; font-size:.9375rem; color:var(--cocoa-soft); }
   .auth-card .foot-link a{ color:var(--gold-deep); font-weight:600; }
-  .g-door-button{ display:flex; justify-content:center; min-height:44px; }
-  .g-door-or{ display:flex; align-items:center; gap:.9rem; margin:1.1rem 0; font-size:.8125rem; color:var(--cocoa-soft); }
+  /* The quickest way in has to be the first thing seen: a warm panel, with
+     Google's own white button standing on it. */
+  .g-door-panel{ text-align:center; color:var(--on-band); padding:1.35rem 1.25rem 1.3rem;
+    border:1px solid var(--band-line); border-radius:1.35rem;
+    background:linear-gradient(135deg, var(--band) 0%, var(--band-mid) 55%, var(--band-2) 100%);
+    box-shadow:0 16px 34px -20px var(--flame-shadow); }
+  .g-door-title{ margin:0; font-size:1.25rem; font-weight:700; line-height:1.25; letter-spacing:-.01em; }
+  .g-door-text{ margin:.25rem 0 1rem; font-size:.9375rem; line-height:1.4; color:var(--on-band); }
+  /* Google draws the button in a frame of its own; told "light", the frame
+     stays see-through on the dark theme instead of getting white corners. */
+  .g-door-button{ display:flex; justify-content:center; min-height:44px; color-scheme:light;
+    filter:drop-shadow(0 8px 14px rgba(58,38,23,.28)); }
+  /* Google will not shorten its words, so on a phone the panel reaches a
+     little past the form to keep the button inside it. */
+  @media (max-width: 480px){
+    .g-door-panel{ margin-inline:-1.05rem; padding-inline:.35rem; }
+  }
+  .g-door-or{ display:flex; align-items:center; gap:.9rem; margin:1.35rem 0; font-size:.8125rem; color:var(--cocoa-soft); }
   .g-door-or::before, .g-door-or::after{ content:""; flex:1; border-top:1px solid var(--line); }
   .checkbox-row{ display:flex; align-items:center; gap:.6rem; margin-bottom:1.25rem; flex-wrap:wrap; }
   .checkbox-row input{ width:1.1rem; height:1.1rem; }
