@@ -109,6 +109,8 @@ class AccountWipe
             $user->forceFill([
                 'name' => '',
                 'email' => static::deadEmail($user),
+                // Or the same Google button would open the closed account.
+                'google_id' => null,
                 // Emptied rather than kept: while the number is here,
                 // signing in by it still finds this account, and he could
                 // never open a new one on his own number.

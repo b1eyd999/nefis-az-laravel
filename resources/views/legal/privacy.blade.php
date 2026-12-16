@@ -52,6 +52,7 @@
       <li>{{ __('Telegram — sifarişlər, söhbət və kuryer bildirişləri mağazanın botlarına düşür. Bunlar ayrı-ayrı botlardır.') }}</li>
       <li>{{ __('Yandex Disk — canlı şəklin videosu sahibin diskinə köçürülür.') }}</li>
       <li>{{ __('Google — xəritə açarı qoşulubsa xəritə və ünvan axtarışı Google-dan gedir; sayğac qoşulubsa ziyarət məlumatı Analytics-ə gedir; dizayn səhifəsində üzü kəsmək üçün model faylları Google və jsDelivr serverlərindən yüklənir.') }}</li>
+      <li>{{ __('Google ilə daxil olsanız, Google bizə yalnız adınızı, e-poçtunuzu və hesabınızın nömrəsini verir. Şifrənizi görmürük.') }}</li>
       <li>{{ __('WhatsApp — sizinlə oradan yazışsaq, mesaj Meta-nın xidmətindən keçir.') }}</li>
     </ul>
     <p>{{ __('Məlumatınızı satmırıq və reklam üçün üçüncü şəxslərə vermirik.') }}</p>

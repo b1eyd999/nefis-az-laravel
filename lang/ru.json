@@ -1163,5 +1163,10 @@
     "Hazır şəkilli kiçik şokolad": "Маленький шоколад с готовым рисунком",
     "Sifariş et": "Заказать",
     "hazır dizayn": "готовых дизайнов",
-    "Gizlət": "Свернуть"
+    "Gizlət": "Свернуть",
+    "və ya": "или",
+    "Google ilə daxil olmaq alınmadı. Yenidən yoxlayın və ya e-poçtla daxil olun.": "Не удалось войти через Google. Попробуйте ещё раз или войдите по эл. почте.",
+    "Bu e-poçtla artıq hesab var. Şifrənizlə daxil olun.": "С этой почтой уже есть аккаунт. Войдите по паролю.",
+    "Hesabınız Google ilə bağlandı. Köhnə şifrə artıq işləmir: Google ilə daxil olun və ya «Şifrəni unutmusunuz?» ilə yenisini seçin.": "Аккаунт связан с Google. Старый пароль больше не действует: входите через Google или задайте новый по ссылке «Забыли пароль?».",
+    "Google ilə daxil olsanız, Google bizə yalnız adınızı, e-poçtunuzu və hesabınızın nömrəsini verir. Şifrənizi görmürük.": "Если вы входите через Google, он передаёт нам только ваше имя, эл. почту и номер аккаунта. Пароль мы не видим."
 }

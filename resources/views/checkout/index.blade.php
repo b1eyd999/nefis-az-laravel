@@ -747,6 +747,7 @@
               <b>{{ __('Sifariş üçün məlumatlarınız') }}</b>
               <a href="{{ lroute('login') }}">{{ __('Hesabınız var? Daxil olun') }}</a>
             </div>
+            @include('partials.google-signin', ['next' => 'checkout'])
             <div class="field">
               <label for="guest_name">{{ __('Ad və soyad') }}</label>
               <input type="text" id="guest_name" name="guest_name" value="{{ old('guest_name') }}"

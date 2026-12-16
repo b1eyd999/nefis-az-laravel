@@ -70,16 +70,13 @@
           '@id' => lroute('products.customize', $product->slug) . '#product',
           'description' => $product->tr('description') ? (string) $product->tr('description') : $seoText,
           'sku' => 'nefis-' . $product->id,
-          /* Google's own code for «Candy & Chocolate» first, the shop's
-             words second. With the words alone Search Console reports an
-             invalid value in «category». */
+          /* Google's own code for «Candy & Chocolate», and nothing beside
+             it: the shop's words here, alone or with the code, are what
+             Search Console reports as an invalid value in «category». */
           'category' => [
-              [
-                  '@type' => 'CategoryCode',
-                  'inCodeSet' => 'https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt',
-                  'codeValue' => '4748',
-              ],
-              __('Fərdi şokolad qutusu'),
+              '@type' => 'CategoryCode',
+              'inCodeSet' => 'https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt',
+              'codeValue' => '4748',
           ],
           'brand' => ['@type' => 'Brand', 'name' => 'Nefis'],
           /* One Offer, not an AggregateOffer.

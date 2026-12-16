@@ -1163,5 +1163,10 @@
     "Hazır şəkilli kiçik şokolad": "Small chocolate with a ready picture",
     "Sifariş et": "Order",
     "hazır dizayn": "ready designs",
-    "Gizlət": "Less"
+    "Gizlət": "Less",
+    "və ya": "or",
+    "Google ilə daxil olmaq alınmadı. Yenidən yoxlayın və ya e-poçtla daxil olun.": "Google sign-in did not work. Try again or log in with your e-mail.",
+    "Bu e-poçtla artıq hesab var. Şifrənizlə daxil olun.": "There is already an account with this e-mail. Log in with your password.",
+    "Hesabınız Google ilə bağlandı. Köhnə şifrə artıq işləmir: Google ilə daxil olun və ya «Şifrəni unutmusunuz?» ilə yenisini seçin.": "Your account is now linked to Google. The old password no longer works: log in with Google, or set a new one with the forgotten-password link.",
+    "Google ilə daxil olsanız, Google bizə yalnız adınızı, e-poçtunuzu və hesabınızın nömrəsini verir. Şifrənizi görmürük.": "If you sign in with Google, it gives us only your name, e-mail and account number. We never see your password."
 }

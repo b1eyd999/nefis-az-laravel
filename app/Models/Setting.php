@@ -293,6 +293,9 @@ class Setting extends Model
     /** Google Analytics measurement id (G-XXXXXXX); empty means no counter on the site. */
     public const SEO_ANALYTICS = 'seo_google_analytics';
 
+    /** The «Sign in with Google» client ID; empty means no button. Not a secret. */
+    public const GOOGLE_CLIENT_ID = 'google_client_id';
+
     /**
      * The strip at the foot of the page asking whether Google Analytics may
      * run. Only shown when there is actually something to decide — see

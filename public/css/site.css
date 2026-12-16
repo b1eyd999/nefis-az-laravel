@@ -474,6 +474,9 @@
   }
   .auth-card .foot-link{ text-align:center; margin-top:1.5rem; font-size:.9375rem; color:var(--cocoa-soft); }
   .auth-card .foot-link a{ color:var(--gold-deep); font-weight:600; }
+  .g-door-button{ display:flex; justify-content:center; min-height:44px; }
+  .g-door-or{ display:flex; align-items:center; gap:.9rem; margin:1.1rem 0; font-size:.8125rem; color:var(--cocoa-soft); }
+  .g-door-or::before, .g-door-or::after{ content:""; flex:1; border-top:1px solid var(--line); }
   .checkbox-row{ display:flex; align-items:center; gap:.6rem; margin-bottom:1.25rem; flex-wrap:wrap; }
   .checkbox-row input{ width:1.1rem; height:1.1rem; }
   /* The tick and its words stay together; anything beside them (the "forgot

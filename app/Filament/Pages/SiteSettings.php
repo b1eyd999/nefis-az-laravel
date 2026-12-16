@@ -84,6 +84,7 @@ class SiteSettings extends Page implements HasActions, HasForms
             'seo_yandex' => Setting::get(Setting::SEO_YANDEX),
             'seo_bing' => Setting::get(Setting::SEO_BING),
             'seo_analytics' => Setting::get(Setting::SEO_ANALYTICS),
+            'google_client_id' => Setting::get(Setting::GOOGLE_CLIENT_ID),
             'contact_phone' => Setting::get(Setting::CONTACT_PHONE),
             'contact_phone_2' => Setting::get(Setting::CONTACT_PHONE_2),
             'contact_hours' => Setting::get(Setting::CONTACT_HOURS),
@@ -794,6 +795,17 @@ class SiteSettings extends Page implements HasActions, HasForms
                     ])
                     ->columns(2)
                     ->collapsible(),
+                Forms\Components\Section::make('Google ilə giriş')
+                    ->description('Müştəri şifrə yazmadan, Google hesabı ilə qeydiyyatdan keçir və daxil olur. Düymə giriş, qeydiyyat və sifariş səhifələrində görünür.')
+                    ->schema([
+                        Forms\Components\TextInput::make('google_client_id')
+                            ->label('Client ID')
+                            ->placeholder('1234567890-abc….apps.googleusercontent.com')
+                            ->helperText('Google Cloud → Google Auth Platform → Clients. Gizli açar (client secret) lazım deyil. Boş qalsa, düymə görünmür.')
+                            ->regex('/^\s*\d+-[a-z0-9]+\.apps\.googleusercontent\.com\s*$/')
+                            ->maxLength(200),
+                    ])
+                    ->collapsible(),
                 Forms\Components\Section::make('Axtarış sistemləri (SEO)')
                     ->description('Google Search Console, Yandex Webmaster və Bing Webmaster-də saytı təsdiqləmək üçün. Oradan "HTML tag" üsulunu seçin və verilən kodu (və ya bütün <meta …> sətrini) buraya yapışdırın. Sayt xəritəsi: ' . url('/sitemap.xml'))
                     ->schema([
@@ -911,6 +923,7 @@ class SiteSettings extends Page implements HasActions, HasForms
         Setting::put(Setting::SEO_YANDEX, Seo::cleanCode($data['seo_yandex'] ?? ''));
         Setting::put(Setting::SEO_BING, Seo::cleanCode($data['seo_bing'] ?? ''));
         Setting::put(Setting::SEO_ANALYTICS, Seo::measurementId($data['seo_analytics'] ?? ''));
+        Setting::put(Setting::GOOGLE_CLIENT_ID, \App\Support\GoogleSignIn::cleanId($data['google_client_id'] ?? ''));
         Setting::put(Setting::COOKIE_NOTICE, ! empty($data[Setting::COOKIE_NOTICE]));
         Setting::put(Setting::CONTACT_PHONE, Contact::clean($data['contact_phone'] ?? ''));
         Setting::put(Setting::CONTACT_PHONE_2, Contact::clean($data['contact_phone_2'] ?? ''));

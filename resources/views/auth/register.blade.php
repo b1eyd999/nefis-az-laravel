@@ -25,6 +25,8 @@
         </div>
       @endif
 
+      @include('partials.google-signin', ['words' => 'signup_with'])
+
       <form method="POST" action="{{ lroute('register') }}">
         @csrf
         <div class="field">

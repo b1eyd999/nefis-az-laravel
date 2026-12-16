@@ -9,6 +9,7 @@
 
 use App\Http\Controllers\AdjustmentController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\ProfileController;
 use App\Http\Controllers\CartController;
@@ -125,6 +126,9 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,10');
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
+    // One button for both: signs in, or opens the account first.
+    Route::post('/google-giris', [GoogleController::class, 'store'])
+        ->middleware('throttle:20,10')->name('google.store');
 
     // A forgotten password: ask by e-mail, then set a new one with the link.
     Route::get('/sifre-unutdum', [PasswordController::class, 'showRequest'])->name('password.request');
