@@ -733,6 +733,10 @@
       @endforeach
     </div>
 
+    @if(session('status'))
+      <div class="alert alert-success">{{ session('status') }}</div>
+    @endif
+
     <div class="auth-card">
       <form method="POST" action="{{ lroute('checkout.store') }}" id="checkout-form">
         @csrf

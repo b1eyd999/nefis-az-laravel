@@ -89,7 +89,11 @@ class GoogleController extends Controller
 
         $to = $request->input('next') === 'checkout'
             ? redirect(lroute('checkout.index'))
-            : redirect()->intended(lroute('home'));
+            : ($says && ! $new
+                // His old password has just stopped working: said on his own
+                // page, because the home page has nowhere to say it.
+                ? redirect(lroute('profile.index'))
+                : redirect()->intended(lroute('home')));
 
         return $says ? $to->with('status', $says) : $to;
     }
