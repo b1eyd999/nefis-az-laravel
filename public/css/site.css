@@ -306,6 +306,20 @@
     html[lang="ru"] .menu-btn{ display:flex; }
   }
   @media (max-width:1220px){ html[lang="ru"] nav.primary > a .ni-badge{ display:none; } }
+  /* The owner edits the menu and adds badges, so no width written here stays
+     right for long. The bar gets more room than the page under it, and a few
+     lines of script in the layout measure it and give up, in this order: the
+     air between the words, the badges, and last the words for the burger. */
+  @media (min-width:980px){
+    header .wrap{ max-width:84rem; }
+    nav.primary, .header-actions{ flex:none; }
+    [data-fit] nav.primary{ gap:1.15rem; font-size:.9rem; }
+    [data-fit] .header-actions{ gap:.5rem; }
+    [data-fit] .header-cta.btn{ padding-inline:1.15rem; }
+    [data-fit="2"] nav.primary > a .ni-badge, [data-fit="2"] nav.primary > .nav-top .ni-badge{ display:none; }
+    html [data-fit="3"] nav.primary{ display:none; }
+    html [data-fit="3"] .menu-btn{ display:flex; }
+  }
   /* A line the owner has not opened yet: the word is there, with its badge,
      and nothing happens when it is pressed. */
   nav.primary .nav-top.is-shut{ color:var(--cocoa-faint); cursor:default; }

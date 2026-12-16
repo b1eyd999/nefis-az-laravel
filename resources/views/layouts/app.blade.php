@@ -225,6 +225,33 @@
     </div>
   </div>
 </header>
+{{-- Here and not in a file: it has to run before the bar is first painted. --}}
+<script>
+(function () {
+  var bar = document.querySelector('#site-header > .wrap'), queued = false;
+  if (!bar) return;
+  function spills() {
+    var last = bar.getBoundingClientRect().left;
+    bar.querySelectorAll('.header-actions > *').forEach(function (el) {
+      if (el.offsetWidth) last = Math.max(last, el.getBoundingClientRect().right);
+    });
+    return last > bar.getBoundingClientRect().right - parseFloat(getComputedStyle(bar).paddingRight) + 1;
+  }
+  function fit() {
+    queued = false;
+    bar.removeAttribute('data-fit');
+    if (window.innerWidth < 980) return;
+    for (var step = 1; step <= 3 && spills(); step++) bar.setAttribute('data-fit', step);
+  }
+  function later() {
+    if (!queued) { queued = true; requestAnimationFrame(fit); }
+  }
+  fit();
+  window.addEventListener('resize', later);
+  window.addEventListener('load', later);
+  bar.querySelector('.brand img').addEventListener('load', later);
+})();
+</script>
 
 <div class="mobile-nav" id="mobile-nav">
   <button class="close-btn" id="menu-close" aria-label="{{ __('Bağla') }}">✕</button>
