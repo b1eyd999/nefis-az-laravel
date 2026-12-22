@@ -151,6 +151,8 @@ class ItemsRelationManager extends RelationManager
                     ->label('Qutu dizaynı')
                     // A letter bought on its own has no box: its photo stands in.
                     ->getStateUsing(fn ($record) => $record->product ? Media::url($record->product->catalogImage()) : $record->letterPhotoUrl())
+                    // A click opens the finished cover, ready to download.
+                    ->url(fn ($record) => $record->product ? route('cover.print', $record) : null, shouldOpenInNewTab: true)
                     ->square()
                     ->size(80)
                     ->visibleFrom('md'),

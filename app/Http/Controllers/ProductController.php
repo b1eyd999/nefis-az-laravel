@@ -165,6 +165,26 @@ class ProductController extends Controller
     }
 
     /**
+     * The design flat, as it is printed — no mockup scene around it. The
+     * workshop's cover sheet draws an order line onto this, from the same
+     * payload the customer's page drew the preview from, so the two cannot
+     * drift apart.
+     */
+    public function flatView(Product $product): array
+    {
+        $product->loadMissing(['layers', 'shapes', 'photoSlots', 'textSlots', 'angles.photoSlots', 'angles.textSlots']);
+
+        if ($product->layers->isNotEmpty() || $product->shapes->isNotEmpty()) {
+            // The last view is always the flat one, «Düz görünüş».
+            $views = $this->boxViews($product);
+
+            return end($views);
+        }
+
+        return $this->viewPayload($product);
+    }
+
+    /**
      * A box built in the editor is one flat design, shown in every scene the
      * owner built in the scene editor (or only those picked for it), then on
      * its own. Until any scene exists, the stand-ins in config/boxes.php fill in.

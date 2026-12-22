@@ -24,6 +24,14 @@
     </div>
   </div>
 
+  {{-- The finished cover: the design with this customer's photos and words on
+       it, drawn at full size on its own page and saved from there as a PNG. --}}
+  @if($line->product)
+    <a class="oi-btn" href="{{ route('cover.print', $line) }}" target="_blank" rel="noopener"
+       style="align-self:flex-start; text-decoration:none; font-size:.85rem; padding:.45rem .75rem;
+              border-color:#d97706; color:#d97706;">🖼 Hazır qapağı yüklə</a>
+  @endif
+
   {{-- What is actually put in the box, shown rather than named: the bar and
        the paper are picked off a shelf, and a name alone is slower to match
        than a picture. The names stay frozen on the line; these pictures are

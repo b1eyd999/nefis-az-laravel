@@ -4,6 +4,7 @@ use App\Http\Controllers\BoxEditorController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\CourierController;
 use App\Http\Controllers\CoverController;
+use App\Http\Controllers\CoverPrintController;
 use App\Http\Controllers\DesktopController;
 use App\Http\Controllers\EpointController;
 use App\Http\Controllers\FeedController;
@@ -280,6 +281,11 @@ Route::get('/admin-ulduz/{item}', [StarMapController::class, 'show'])
 // And one order line's location map, the same way.
 Route::get('/admin-lokasiya/{item}', [PlacePrintController::class, 'show'])
     ->middleware(['auth', 'staff'])->name('place.print');
+
+// One order line's finished box cover — the design with the customer's photos
+// and captions on it — drawn at full size for the workshop to download.
+Route::get('/admin-qapaq/{item}', [CoverPrintController::class, 'show'])
+    ->middleware(['auth', 'staff'])->name('cover.print');
 
 // A customer's own picture off an order line, handed over as a download
 // rather than shown — the workshop prints these, it does not look at them.
