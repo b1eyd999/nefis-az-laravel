@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @php
-  $labels = $pages->take(6)->pluck('menu_label')->implode(', ');
+  $labels = $pages->take(4)->pluck('menu_label')->implode(', ');
 @endphp
 
 @section('title', __('Hədiyyə fikirləri, ad günü, sevgiliyə, 8 Mart | Nefis'))

@@ -8,11 +8,11 @@
   // end. Cut on a space, and only as far as the tail leaves room for.
   $seoTail = ' ' . __('Şəklinizi və sözlərinizi əlavə edin, Bakıda çatdırılma.');
   $seoIntro = \App\Support\Seo::snippet($product->tr('description'), 155 - mb_strlen($seoTail));
-  $seoText = $seoIntro !== ''
+  $seoText = \App\Support\DesignSeo::miniText($product) ?? ($seoIntro !== ''
       ? $seoIntro . $seoTail
       : '«' . $product->tr('name') . '» ' . __('dizaynında fərdi şokolad qutusu: şəklinizi və sözlərinizi əlavə edin, önizləməni dərhal görün')
         . ($product->price ? ', ' . \App\Support\Price::format($product->priceFrom()) . '-dan' : '')
-        . '. ' . __('Ad günü və sevdiklərinizə hədiyyə, Bakıda çatdırılma.');
+        . '. ' . __('Ad günü və sevdiklərinizə hədiyyə, Bakıda çatdırılma.'));
 
   // What a box actually costs: the box plus the cheapest bar that has to go
   // in it. The offer says the same, so the marked-up price is one a customer
@@ -28,7 +28,7 @@
   $priceFrom = $product->price ? (float) $product->price + (float) ($chocFrom->min() ?? 0) : null;
   $priceTo = $product->price ? (float) $product->price + (float) ($chocFrom->max() ?? 0) : null;
 @endphp
-@section('title', $product->tr('name') . ', ' . __('şəkilli şokolad qutusu') . ' | Nefis')
+@section('title', \App\Support\DesignSeo::title($product) . ' | Nefis')
 @section('meta_description', $seoText)
 @if($seoImage)
   @section('og_image', $seoImage)
@@ -65,10 +65,10 @@
          no price is simply left out of the markup. */
       ($seoImage && $priceFrom) ? [
           '@type' => 'Product',
-          'name' => $product->tr('name') . ', ' . __('şəkilli şokolad qutusu'),
+          'name' => \App\Support\DesignSeo::title($product),
           'image' => [$seoImage],
           '@id' => lroute('products.customize', $product->slug) . '#product',
-          'description' => $product->tr('description') ? (string) $product->tr('description') : $seoText,
+          'description' => $product->tr('description') && ! $mini ? (string) $product->tr('description') : $seoText,
           'sku' => 'nefis-' . $product->id,
           /* Google's own code for «Candy & Chocolate», and nothing beside
              it: the shop's words here, alone or with the code, are what

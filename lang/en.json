@@ -22,7 +22,7 @@
     "Ad": "Name",
     "Ad Soyad": "Full name",
     "Ad günü və sevdiklərinizə hədiyyə, Bakıda çatdırılma.": "A gift for a birthday and for the people you love, delivered in Baku.",
-    "Ad günü, sevgiliyə, 8 Mart və hər münasibətə fərdi hədiyyə: öz şəkliniz və sözlərinizlə şokolad qutusu. Onlayn sifariş, Bakıda və bütün Azərbaycanda çatdırılma.": "A personal gift for a birthday, for the one you love, for 8 March and every other occasion: a chocolate box with your own photo and words. Order online, delivered in Baku and across Azerbaijan.",
+    "Ad günü, sevgiliyə, 8 Mart və hər münasibətə fərdi hədiyyə: öz şəkliniz və sözlərinizlə şokolad qutusu. Onlayn sifariş, Bakıda və bütün Azərbaycanda çatdırılma.": "A chocolate box with your own photo and words: a gift for New Year, a birthday or 8 March. Order online, delivered in Baku and across Azerbaijan.",
     "Ad günü, sevgiliyə, 8 Mart, körpəyə, kimə və nə üçün hədiyyə axtarırsınız?": "A birthday, the one you love, 8 March, a new baby, who is the gift for?",
     "Ad günü, sevgiliyə, anaya, körpəyə və ya bayrama, kimə hədiyyə axtardığınızı seçin, sizə uyğun dizaynları göstərək.": "A birthday, the one you love, a mother, a new baby or a holiday, tell us who the gift is for and we will show the designs that suit.",
     "Ad və soyad": "Full name",
@@ -1170,5 +1170,10 @@
     "Google ilə daxil olmaq alınmadı. Yenidən yoxlayın və ya e-poçtla daxil olun.": "Google sign-in did not work. Try again or log in with your e-mail.",
     "Bu e-poçtla artıq hesab var. Şifrənizlə daxil olun.": "There is already an account with this e-mail. Log in with your password.",
     "Hesabınız Google ilə bağlandı. Köhnə şifrə artıq işləmir: Google ilə daxil olun və ya «Şifrəni unutmusunuz?» ilə yenisini seçin.": "Your account is now linked to Google. The old password no longer works: log in with Google, or set a new one with the forgotten-password link.",
-    "Google ilə daxil olsanız, Google bizə yalnız adınızı, e-poçtunuzu və hesabınızın nömrəsini verir. Şifrənizi görmürük.": "If you sign in with Google, it gives us only your name, e-mail and account number. We never see your password."
+    "Google ilə daxil olsanız, Google bizə yalnız adınızı, e-poçtunuzu və hesabınızın nömrəsini verir. Şifrənizi görmürük.": "If you sign in with Google, it gives us only your name, e-mail and account number. We never see your password.",
+    "mini şokolad": "mini chocolate",
+    "xonça şokoladı": "xonça chocolate",
+    "Xonça şokoladı": "Xonça chocolates",
+    "hazır yazılı mini şokolad": "a mini chocolate with the words already on it",
+    "Zarafatlı kiçik hədiyyə, Bakıda və bölgələrə çatdırılma.": "A small joke of a gift, delivered in Baku and the regions."
 }

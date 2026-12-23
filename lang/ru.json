@@ -22,7 +22,7 @@
     "Ad": "Имя",
     "Ad Soyad": "Имя и фамилия",
     "Ad günü və sevdiklərinizə hədiyyə, Bakıda çatdırılma.": "Подарок на день рождения и близким, доставка по Баку.",
-    "Ad günü, sevgiliyə, 8 Mart və hər münasibətə fərdi hədiyyə: öz şəkliniz və sözlərinizlə şokolad qutusu. Onlayn sifariş, Bakıda və bütün Azərbaycanda çatdırılma.": "Подарок на день рождения, любимому человеку, на 8 Марта и к любому поводу: шоколадная коробка с вашим фото и надписью. Заказ онлайн, доставка по Баку и всему Азербайджану.",
+    "Ad günü, sevgiliyə, 8 Mart və hər münasibətə fərdi hədiyyə: öz şəkliniz və sözlərinizlə şokolad qutusu. Onlayn sifariş, Bakıda və bütün Azərbaycanda çatdırılma.": "Шоколадная коробка с вашим фото и надписью: подарок на Новый год, день рождения, 8 Марта. Заказ онлайн, доставка по Баку и всему Азербайджану.",
     "Ad günü, sevgiliyə, 8 Mart, körpəyə, kimə və nə üçün hədiyyə axtarırsınız?": "День рождения, любимому человеку, 8 Марта, малышу, кому и по какому поводу ищете подарок?",
     "Ad günü, sevgiliyə, anaya, körpəyə və ya bayrama, kimə hədiyyə axtardığınızı seçin, sizə uyğun dizaynları göstərək.": "День рождения, любимому человеку, маме, малышу или к празднику, выберите, кому ищете подарок, и мы покажем подходящие дизайны.",
     "Ad və soyad": "Имя и фамилия",
@@ -1170,5 +1170,10 @@
     "Google ilə daxil olmaq alınmadı. Yenidən yoxlayın və ya e-poçtla daxil olun.": "Не удалось войти через Google. Попробуйте ещё раз или войдите по эл. почте.",
     "Bu e-poçtla artıq hesab var. Şifrənizlə daxil olun.": "С этой почтой уже есть аккаунт. Войдите по паролю.",
     "Hesabınız Google ilə bağlandı. Köhnə şifrə artıq işləmir: Google ilə daxil olun və ya «Şifrəni unutmusunuz?» ilə yenisini seçin.": "Аккаунт связан с Google. Старый пароль больше не действует: входите через Google или задайте новый по ссылке «Забыли пароль?».",
-    "Google ilə daxil olsanız, Google bizə yalnız adınızı, e-poçtunuzu və hesabınızın nömrəsini verir. Şifrənizi görmürük.": "Если вы входите через Google, он передаёт нам только ваше имя, эл. почту и номер аккаунта. Пароль мы не видим."
+    "Google ilə daxil olsanız, Google bizə yalnız adınızı, e-poçtunuzu və hesabınızın nömrəsini verir. Şifrənizi görmürük.": "Если вы входите через Google, он передаёт нам только ваше имя, эл. почту и номер аккаунта. Пароль мы не видим.",
+    "mini şokolad": "мини-шоколадка",
+    "xonça şokoladı": "шоколад для хончи",
+    "Xonça şokoladı": "Шоколад для хончи",
+    "hazır yazılı mini şokolad": "мини-шоколадка с готовой надписью",
+    "Zarafatlı kiçik hədiyyə, Bakıda və bölgələrə çatdırılma.": "Маленький подарок с юмором, доставка по Баку и регионам."
 }

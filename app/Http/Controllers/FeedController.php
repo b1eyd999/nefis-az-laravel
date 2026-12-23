@@ -32,7 +32,7 @@ class FeedController extends Controller
 
             $items .= '  <item>' . "\n"
                 . $this->tag('g:id', 'design-' . $product->id)
-                . $this->tag('title', Str::limit($product->name . ', şəkilli şokolad qutusu', 145))
+                . $this->tag('title', Str::limit(\App\Support\DesignSeo::title($product), 145))
                 . $this->tag('description', Str::limit(strip_tags($description), 4900))
                 . $this->tag('link', Seo::canonical(route('products.customize', $product->slug)))
                 . ($image ? $this->tag('g:image_link', Seo::canonical($image)) : '')

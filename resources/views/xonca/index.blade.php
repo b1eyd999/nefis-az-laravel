@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __($page['title']) . ', ' . __('nişan və toy xonçası üçün') . ' | Nefis')
+@section('title', __('Xonça şokoladı') . ', ' . __('nişan və toy xonçası üçün') . ' | Nefis')
 {{-- 'meta_description' is the name the layout yields; 'description' went
      nowhere and the page fell back to the shop's own sentence. --}}
 @section('meta_description', \App\Support\Seo::snippet(__($page['lede'])))
