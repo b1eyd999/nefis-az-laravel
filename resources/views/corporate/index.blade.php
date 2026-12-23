@@ -54,7 +54,8 @@
 
   /* the two faces, side by side, at the size they are printed */
   .co-faces{ display:flex; gap:1.2rem; justify-content:center; align-items:flex-start; }
-  .co-face{ flex:0 1 13rem; }
+  /* margin:0 - a figure's own 40px either side squeezed the boxes to a stamp on a phone. */
+  .co-face{ flex:0 1 13rem; min-width:0; margin:0; }
   .co-face canvas{ display:block; width:100%; border-radius:.45rem;
     box-shadow:0 18px 40px -18px rgba(58,38,23,.55), 0 2px 6px rgba(58,38,23,.18); }
   .co-face figcaption{ margin-top:.5rem; text-align:center; font-size:.78rem; color:var(--cocoa-soft); }
