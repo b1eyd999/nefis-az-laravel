@@ -33,8 +33,8 @@
   .two{ display:grid; grid-template-columns:1fr 1fr; gap:.7rem; margin-top:1.1rem; }
   .choice{ font:inherit; font-weight:700; color:inherit; background:var(--paper); border:2px solid var(--line); border-radius:.9rem; min-height:3.6rem; padding:.5rem; cursor:pointer; }
   .wraps{ display:grid; grid-template-columns:repeat(3, 1fr); gap:.6rem; margin-top:1rem; }
-  .wrap{ font:inherit; color:inherit; text-align:left; background:var(--paper); border:2px solid var(--line); border-radius:.9rem; padding:.35rem; cursor:pointer; }
-  .wrap i{ display:block; aspect-ratio:1; border-radius:.6rem; background-size:cover; background-color:var(--cream-2); }
+  .wrap{ display:flex; flex-direction:column; justify-content:flex-start; font:inherit; color:inherit; text-align:left; background:var(--paper); border:2px solid var(--line); border-radius:.9rem; padding:.35rem; cursor:pointer; }
+  .wrap i{ display:block; width:100%; aspect-ratio:1; border-radius:.6rem; background-size:cover; background-color:var(--cream-2); }
   .wrap span{ display:block; font-size:.82rem; line-height:1.25; margin:.35rem .15rem .1rem; overflow-wrap:anywhere; }
   .wrap b{ font-size:.92rem; margin:0 .15rem; }
   .foot{ position:fixed; left:0; right:0; bottom:0; background:var(--paper); border-top:1px solid var(--line); padding:.7rem 1.1rem calc(.7rem + env(safe-area-inset-bottom)); }
