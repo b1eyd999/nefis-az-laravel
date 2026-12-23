@@ -24,6 +24,7 @@ use App\Http\Controllers\LivePhotoController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\QuickOrderController;
 use App\Http\Controllers\PwaController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\WrappingController;
@@ -38,6 +39,13 @@ Route::get('/dizaynlar', [ProductController::class, 'index'])->name('designs.ind
    worker invents, so it is the shop that is speaking even with no network. */
 Route::get('/oflayn', [PwaController::class, 'offline'])->name('offline');
 Route::get('/products/{product:slug}/customize', [ProductController::class, 'customize'])->name('products.customize');
+/* The short order the shop sends in WhatsApp: name, one of three boxes, a
+   photograph, the words, the paper. Money is settled in the chat. Many
+   phones share one address on a mobile network, so the limit is a loose one. */
+Route::get('/tez-sifaris', [QuickOrderController::class, 'show'])->name('quick.show');
+Route::post('/tez-sifaris', [QuickOrderController::class, 'store'])->middleware('throttle:40,60')->name('quick.store');
+Route::get('/tez-sifaris/hazir/{order}', [QuickOrderController::class, 'done'])->middleware('signed')->name('quick.done');
+
 Route::get('/qablasdirma', [WrappingController::class, 'index'])->name('wrappings.index');
 
 Route::get('/mektub', [LetterController::class, 'create'])->name('letters.create');

@@ -75,6 +75,12 @@ class ListOrders extends ListRecords
                     ->whereNull('payment_confirmed_at')->count())
                 ->badgeColor('warning'),
 
+            'whatsapp_link' => Tab::make('WhatsApp linki')
+                ->icon('heroicon-o-chat-bubble-left-right')
+                ->modifyQueryUsing(fn (Builder $query) => $query->where('source', Order::FROM_WHATSAPP_LINK))
+                ->badge(Order::where('source', Order::FROM_WHATSAPP_LINK)->where('status', 'pending')->count())
+                ->badgeColor('success'),
+
             'all' => Tab::make('Hamısı')
                 ->badge(Order::count()),
         ];

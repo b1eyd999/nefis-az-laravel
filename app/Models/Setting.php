@@ -131,6 +131,9 @@ class Setting extends Model
     /** JSON list of brand names shown first, in orange, in the customer's bar picker. */
     public const TOP_BRANDS = 'chocolate_top_brands';
 
+    /** The short order page sent in WhatsApp: open or not, its three boxes, its bar. */
+    public const QUICK_ORDER = 'quick_order';
+
     /** The whole corporate page — its words, lists, colours and pictures — as one JSON blob. */
     public const CORPORATE = 'corporate_page';
 

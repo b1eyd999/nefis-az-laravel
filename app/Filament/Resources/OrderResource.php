@@ -481,7 +481,9 @@ class OrderResource extends Resource
                     // seen in the list at once, on a phone as well.
                     ->description(fn (Order $r) => $r->isRush()
                         ? new HtmlString('#'.$r->id.' <span style="display:inline-block;margin-left:.35rem;padding:.05rem .5rem;border-radius:999px;background:#dc2626;color:#fff;font-size:.72rem;font-weight:700;white-space:nowrap">⚡ Təcili'.($r->rush_free && ! ((float) $r->rush_fee > 0) ? ' · pulsuz' : '').'</span>')
-                        : '#'.$r->id)
+                        : ($r->source === Order::FROM_WHATSAPP_LINK
+                            ? new HtmlString('#'.$r->id.' <span style="display:inline-block;margin-left:.35rem;padding:.05rem .5rem;border-radius:999px;background:#15803d;color:#fff;font-size:.72rem;font-weight:700;white-space:nowrap">WhatsApp linki</span>')
+                            : '#'.$r->id))
                     ->wrap(),   // two lines on a phone rather than pushing the status off the screen
                 // On a phone: customer, amount with the day, status — the rest from a tablet up.
                 Tables\Columns\TextColumn::make('contact_phone')

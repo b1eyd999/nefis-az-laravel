@@ -46,8 +46,13 @@ class Order extends Model
      */
     public const WAITING = ['pending', 'awaiting_payment', 'payment_check'];
 
+    /** Came through the short page the shop sends in WhatsApp. */
+    public const FROM_WHATSAPP_LINK = 'whatsapp_link';
+
     protected $fillable = [
         'user_id',
+        // Where the order was written, when it was not the ordinary checkout.
+        'source',
         'status',
         'contact_phone',
         'delivery_address',
