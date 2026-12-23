@@ -6,7 +6,14 @@
   // count, mid-word, and then the sentence below was glued on top — so every
   // design page offered a broken word and lost its delivery promise off the
   // end. Cut on a space, and only as far as the tail leaves room for.
-  $seoTail = ' ' . __('Şəklinizi və sözlərinizi əlavə edin, Bakıda çatdırılma.');
+  // And only what this design has room for: an Alyonka box takes a photo and
+  // no words, a star map takes neither a photo nor, sometimes, a word.
+  $seoPhoto = $product->photoSlots->contains(fn ($s) => $s->needsUpload());
+  $seoTail = ' ' . match (true) {
+      $seoPhoto && $product->textSlots->isNotEmpty() => __('Şəklinizi və sözlərinizi əlavə edin, Bakıda çatdırılma.'),
+      $seoPhoto => __('Şəklinizi əlavə edin, Bakıda çatdırılma.'),
+      default => __('Onlayn sifariş, Bakıda çatdırılma.'),
+  };
   $seoIntro = \App\Support\Seo::snippet($product->tr('description'), 155 - mb_strlen($seoTail));
   $seoText = \App\Support\DesignSeo::miniText($product) ?? ($seoIntro !== ''
       ? $seoIntro . $seoTail
