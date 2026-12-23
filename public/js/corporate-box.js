@@ -276,7 +276,7 @@ window.NefisCorporate = (function () {
 
       if (state.slogan) {
         c.font = '600 ' + (3.6 * m.type) + 'px ' + FONT;
-        wrap(c, state.slogan.toUpperCase(), state.face.w / 2,
+        wrap(c, state.slogan.toLocaleUpperCase(document.documentElement.lang || 'az'), state.face.w / 2,
           state.face.h - band, room, 4.6 * m.kv, 3);
       }
 

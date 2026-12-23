@@ -13,13 +13,21 @@
 @section('page_style')
   .co-hero{ display:grid; gap:2rem; align-items:center; }
   @media (min-width:900px){ .co-hero{ grid-template-columns:1.05fr .95fr; gap:3.5rem; } }
-  .co-sizes{ display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem; }
+  /* The reset leaves headings and paragraphs with no space of their own. */
+  .co-hero h1{ margin-top:.9rem; line-height:1.12; text-wrap:balance; }
+  .co-hero .lede{ margin-top:1.25rem; line-height:1.6; }
+  .co-page h2 + .lede{ margin-top:.75rem; line-height:1.6; }
+  .co-page .slot-hint{ font-size:.875rem; line-height:1.55; color:var(--cocoa-soft); }
+  /* The notice of recent orders lands on the drawn box here, and it is about
+     single boxes, not company orders. */
+  .sale-toast{ display:none !important; }
+  .co-sizes{ display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.6rem; }
   .co-size{ padding:.5rem 1rem; border-radius:999px; border:1px solid var(--line); background:var(--paper);
     font-size:.9rem; font-weight:600; color:var(--cocoa-soft); cursor:pointer;
     transition:border-color .2s, color .2s, background .2s; }
   .co-size:hover{ border-color:var(--gold); color:var(--cocoa); }
   .co-size.is-on{ border-color:var(--gold-deep); background:var(--cream-2); color:var(--cocoa); }
-  .co-facts{ display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.4rem; }
+  .co-facts{ display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.1rem; }
   .co-fact{ border:1px solid var(--line); border-radius:.9rem; padding:.55rem .85rem; background:var(--paper); }
   .co-fact b{ display:block; font-size:1.05rem; letter-spacing:-.02em; }
   /* display:block above would otherwise beat the browser's own [hidden]
@@ -54,7 +62,7 @@
   .co-try{ display:grid; gap:2rem; align-items:start; }
   @media (min-width:900px){ .co-try{ grid-template-columns:1fr 1fr; gap:3rem; } }
   .co-stage{ padding:2rem 1rem; border-radius:var(--radius);
-    background:radial-gradient(ellipse at 50% 35%, var(--cream-2), transparent 72%); }
+    background:radial-gradient(closest-side, var(--cream-2), transparent); }
   .co-controls{ display:flex; flex-direction:column; gap:1rem; }
   .co-file{ display:flex; align-items:center; justify-content:center; gap:.5rem; border:1.5px dashed var(--ring);
     border-radius:.9rem; padding:1rem; text-align:center; cursor:pointer; font-weight:600; margin:0; word-break:break-word; }
@@ -71,6 +79,8 @@
   .co-swatch-row{ padding-bottom:1.3rem; }
 
   .co-cards{ display:grid; gap:1rem; grid-template-columns:repeat(auto-fit, minmax(14rem, 1fr)); }
+  /* Six cards make two full rows of three, not four and a gap. */
+  @media (min-width:900px){ .co-cards-3{ grid-template-columns:repeat(3, 1fr); } }
   .co-card{ border:1px solid var(--line); border-radius:var(--radius); padding:1.1rem 1.2rem; background:var(--paper);
     transition:border-color .3s, transform .3s var(--ease); }
   .co-card:hover{ border-color:var(--gold); transform:translateY(-2px); }
@@ -92,7 +102,10 @@
   .co-scene figcaption{ margin-top:.5rem; font-size:.82rem; color:var(--cocoa-soft); }
   .co-gallery{ display:grid; gap:1rem; grid-template-columns:repeat(auto-fit, minmax(16rem, 1fr)); }
   .co-shot{ margin:0; }
-  .co-shot img{ display:block; width:100%; border-radius:var(--radius-sm); box-shadow:var(--shadow-sm); }
+  /* One shape for all, and a sliver taken off the left and top: uploaded
+     photographs cut out of a collage carry the neighbour's edge there. */
+  .co-shot-frame{ display:block; overflow:hidden; aspect-ratio:5 / 4; border-radius:var(--radius-sm); box-shadow:var(--shadow-sm); }
+  .co-shot-frame img{ display:block; width:100%; height:100%; object-fit:cover; transform:scale(1.035); transform-origin:100% 100%; }
   .co-shot figcaption{ margin-top:.5rem; font-size:.82rem; color:var(--cocoa-soft); }
 
   /* A company with a designer of its own: our template goes out, their
@@ -151,6 +164,7 @@
 @endphp
 
 @section('content')
+<div class="co-page">
 <section>
   <div class="wrap">
     <div class="co-hero">
@@ -317,6 +331,17 @@
         </figure>
       @endforeach
     </div>
+
+    @if(! empty($page['gallery']))
+      <div class="co-gallery" style="margin-top:1.2rem;">
+        @foreach($page['gallery'] as $shot)
+          <figure class="co-shot">
+            <span class="co-shot-frame"><img src="{{ \App\Support\Media::url($shot['image']) }}" alt="{{ $shot['caption'] ?? __($page['title']) }}" loading="lazy"></span>
+            @if(! empty($shot['caption']))<figcaption>{{ __($shot['caption']) }}</figcaption>@endif
+          </figure>
+        @endforeach
+      </div>
+    @endif
   </div>
 </section>
 
@@ -324,7 +349,7 @@
 <section>
   <div class="wrap">
     <h2>{{ __($page['whom_title']) }}</h2>
-    <div class="co-cards" style="margin-top:1.2rem;">
+    <div class="co-cards{{ count($page['whom']) % 3 === 0 ? ' co-cards-3' : '' }}" style="margin-top:1.2rem;">
       @foreach($page['whom'] as $who)
         <div class="co-card">
           @if(! empty($who['icon']))<span class="ico">{{ $who['icon'] }}</span>@endif
@@ -341,7 +366,7 @@
 <section>
   <div class="wrap">
     <h2>{{ __($page['perks_title']) }}</h2>
-    <div class="co-cards" style="margin-top:1.2rem;">
+    <div class="co-cards{{ count($page['perks']) % 3 === 0 ? ' co-cards-3' : '' }}" style="margin-top:1.2rem;">
       @foreach($page['perks'] as $perk)
         <div class="co-card">
           <b>{{ __($perk['title']) }}</b>
@@ -351,22 +376,6 @@
     </div>
   </div>
 </section>
-@endif
-
-@if(! empty($page['gallery']))
-  <section>
-    <div class="wrap">
-      <h2>{{ __($page['gallery_title']) }}</h2>
-      <div class="co-gallery" style="margin-top:1.2rem;">
-        @foreach($page['gallery'] as $shot)
-          <figure class="co-shot">
-            <img src="{{ \App\Support\Media::url($shot['image']) }}" alt="{{ $shot['caption'] ?? __($page['title']) }}" loading="lazy">
-            @if(! empty($shot['caption']))<figcaption>{{ __($shot['caption']) }}</figcaption>@endif
-          </figure>
-        @endforeach
-      </div>
-    </div>
-  </section>
 @endif
 
 <section id="muraciet">
@@ -460,6 +469,7 @@
     </form>
   </div>
 </section>
+</div>
 @endsection
 
 @section('page_script')
