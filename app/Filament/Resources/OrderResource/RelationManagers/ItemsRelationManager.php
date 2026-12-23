@@ -160,7 +160,11 @@ class ItemsRelationManager extends RelationManager
                 // them in, as on the design's page.
                 Tables\Columns\ViewColumn::make('fields')
                     ->label('Müştərinin göndərdiyi')
-                    ->view('filament.order-item-fields'),
+                    ->view('filament.order-item-fields')
+                    /* The cell holds links and buttons of its own. Left clickable,
+                       Filament wraps it in a button that opens «Sətri dəyiş» and
+                       cancels the click, so no link inside it ever worked. */
+                    ->disabledClick(),
                 Tables\Columns\TextColumn::make('chocolate_name')
                     ->label('Şokolad')
                     ->description(fn ($record) => $record->chocolate_price ? Price::format($record->chocolate_price) : null)
