@@ -66,6 +66,17 @@ class AdminPanelProvider extends PanelProvider
                     . '.fi-ta-cell .px-3,.fi-ta-header-cell .px-3{padding-left:.5rem;padding-right:.5rem}'
                     . '}</style>',
             )
+            // The orders' filters fold away behind a button on a phone, where
+            // open they cover a whole screen; a computer always shows them.
+            ->renderHook(
+                PanelsRenderHook::HEAD_END,
+                fn (): string => '<style>@media (min-width:768px){'
+                    . '.fi-ta-filters-above-content-ctn>.fi-ta-filters{display:grid!important}'
+                    . '.fi-ta-filters-above-content-ctn>span{display:none}'
+                    . '}@media (max-width:767px){'
+                    . '.fi-ta-filters-above-content-ctn>span,.fi-ta-filters-above-content-ctn>span .fi-btn{width:100%}'
+                    . '}</style>',
+            )
             // A way back to the shop: a button in the top bar and the same
             // line in the account menu, because the panel offers none.
             ->renderHook(

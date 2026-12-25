@@ -553,7 +553,8 @@ class OrderResource extends Resource
                             ->label('Hansı tarixə görə')
                             ->options(['delivery_date' => 'Çatdırılma günü', 'created_at' => 'Sifariş verilən gün'])
                             ->default('delivery_date')
-                            ->selectablePlaceholder(false),
+                            ->selectablePlaceholder(false)
+                            ->columnSpan(['default' => 2, 'sm' => 1]),
                         Forms\Components\DatePicker::make('from')
                             ->label('Tarixdən')
                             ->native(false)
@@ -570,8 +571,8 @@ class OrderResource extends Resource
                             ->closeOnDateSelection()
                             ->live(),
                     ])
-                    ->columns(['default' => 1, 'sm' => 3])
-                    ->columnSpan(['default' => 1, 'lg' => 3])
+                    ->columns(['default' => 2, 'sm' => 3])
+                    ->columnSpan(['default' => 2, 'lg' => 3])
                     ->query(function ($query, array $data) {
                         $column = ($data['by'] ?? null) === 'created_at' ? 'created_at' : 'delivery_date';
 
@@ -598,8 +599,14 @@ class OrderResource extends Resource
                     ->label('Yalnız təcili')
                     ->toggle()
                     ->query(fn ($query) => $query->where(fn ($q) => $q->where('rush_fee', '>', 0)->orWhere('rush_free', true))),
-            ], layout: Tables\Enums\FiltersLayout::AboveContent)
-            ->filtersFormColumns(['default' => 1, 'sm' => 2, 'lg' => 5])
+            ], layout: Tables\Enums\FiltersLayout::AboveContentCollapsible)
+            ->filtersFormColumns(['default' => 2, 'lg' => 5])
+            // Only a phone sees this button: there the open panel pushed the
+            // first order off the screen. A computer always shows the panel
+            // (the styles are in AdminPanelProvider).
+            ->filtersTriggerAction(fn (Tables\Actions\Action $action) => $action
+                ->button()
+                ->label('Tarixə görə tap'))
             ->actions([
                 // Behind one ⋮ button: two buttons side by side pushed the
                 // status off a phone screen, and more will be added in time.
