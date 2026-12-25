@@ -545,6 +545,52 @@ class OrderResource extends Resource
             ->modifyQueryUsing(fn ($query) => $query->with('items'))
             ->defaultSort('created_at', 'desc')
             ->filters([
+                // One day is the usual question, so picking the first date
+                // fills the second with the same day; a range is one more tap.
+                Tables\Filters\Filter::make('dates')
+                    ->form([
+                        Forms\Components\Select::make('by')
+                            ->label('Hansı tarixə görə')
+                            ->options(['delivery_date' => 'Çatdırılma günü', 'created_at' => 'Sifariş verilən gün'])
+                            ->default('delivery_date')
+                            ->selectablePlaceholder(false),
+                        Forms\Components\DatePicker::make('from')
+                            ->label('Tarixdən')
+                            ->native(false)
+                            ->displayFormat('d.m.Y')
+                            ->placeholder('Gün seçin')
+                            ->closeOnDateSelection()
+                            ->live()
+                            ->afterStateUpdated(fn ($state, Forms\Set $set) => $set('until', $state)),
+                        Forms\Components\DatePicker::make('until')
+                            ->label('Tarixədək')
+                            ->native(false)
+                            ->displayFormat('d.m.Y')
+                            ->placeholder('Gün seçin')
+                            ->closeOnDateSelection()
+                            ->live(),
+                    ])
+                    ->columns(['default' => 1, 'sm' => 3])
+                    ->columnSpan(['default' => 1, 'lg' => 3])
+                    ->query(function ($query, array $data) {
+                        $column = ($data['by'] ?? null) === 'created_at' ? 'created_at' : 'delivery_date';
+
+                        return $query
+                            ->when($data['from'] ?? null, fn ($q, $day) => $q->whereDate($column, '>=', Carbon::parse($day)->toDateString()))
+                            ->when($data['until'] ?? null, fn ($q, $day) => $q->whereDate($column, '<=', Carbon::parse($day)->toDateString()));
+                    })
+                    ->indicateUsing(function (array $data): ?string {
+                        $from = filled($data['from'] ?? null) ? Carbon::parse($data['from'])->format('d.m.Y') : null;
+                        $until = filled($data['until'] ?? null) ? Carbon::parse($data['until'])->format('d.m.Y') : null;
+
+                        if (! $from && ! $until) {
+                            return null;
+                        }
+
+                        $name = ($data['by'] ?? null) === 'created_at' ? 'Sifariş verilən gün' : 'Çatdırılma günü';
+
+                        return $name.': '.($from === $until ? $from : ($from ?? '…').' – '.($until ?? '…'));
+                    }),
                 Tables\Filters\SelectFilter::make('status')
                     ->label('Status')
                     ->options(self::STATUSES),
@@ -552,7 +598,8 @@ class OrderResource extends Resource
                     ->label('Yalnız təcili')
                     ->toggle()
                     ->query(fn ($query) => $query->where(fn ($q) => $q->where('rush_fee', '>', 0)->orWhere('rush_free', true))),
-            ])
+            ], layout: Tables\Enums\FiltersLayout::AboveContent)
+            ->filtersFormColumns(['default' => 1, 'sm' => 2, 'lg' => 5])
             ->actions([
                 // Behind one ⋮ button: two buttons side by side pushed the
                 // status off a phone screen, and more will be added in time.
