@@ -28,6 +28,15 @@ class GiftPage extends Model
         'korporativ-yeni-il', 'korporativnye-na-novyy-god', 'corporate-new-year-gifts',
     ];
 
+    /** From, to (month and day), and the pages that lead between them. */
+    private const SEASONS = [
+        ['0101', '0214', ['14-fevral', '14-fevralya', 'valentines-day']],
+        ['0215', '0308', ['8-mart', '8-marta', 'womens-day-8-march']],
+        ['0309', '0321', ['novruz', 'na-novruz', 'novruz-gift']],
+        ['0915', '1005', ['muellime', 'uchitelyu', 'teachers-day-gift']],
+        ['1115', '1231', self::NEW_YEAR],
+    ];
+
     /** How the slugs of the New Year designs begin. */
     private const NEW_YEAR_DESIGNS = ['kinder-yeni-il', 'alyonka-yn', 'alyonka-qar-qiz'];
 
@@ -74,23 +83,40 @@ class GiftPage extends Model
 
     /**
      * The pages of one language as the site lists them: the owner's order,
-     * except that from mid-November to the end of December the New Year ones
-     * lead. The front page and the footer show only the first few, so in his
-     * order the season's own page was linked from neither.
+     * except that the page of the coming holiday leads. The front page and
+     * the footer show only the first few, so in his order a season's own page
+     * was linked from neither just when people were searching for it.
      *
      * @return Collection<int, GiftPage>
      */
     public static function listed(string $locale): Collection
     {
         $pages = static::shown()->inLocale($locale)->get();
+        $season = self::season(now()->format('md'));
 
-        if (now()->format('md') < '1115') {
+        if ($season === []) {
             return $pages;
         }
 
-        $first = array_flip(self::NEW_YEAR);
+        $first = array_flip($season);
 
         return $pages->sortBy(fn (GiftPage $page) => $first[$page->slug] ?? PHP_INT_MAX)->values();
+    }
+
+    /**
+     * The slugs that lead on a day written «md»; none outside a season.
+     *
+     * @return array<int, string>
+     */
+    private static function season(string $day): array
+    {
+        foreach (self::SEASONS as [$from, $to, $slugs]) {
+            if ($day >= $from && $day <= $to) {
+                return $slugs;
+            }
+        }
+
+        return [];
     }
 
     public function url(): string
@@ -202,9 +228,13 @@ class GiftPage extends Model
         return array_values(array_filter((array) $this->faq, fn ($f) => is_array($f) && filled($f['q'] ?? null) && filled($f['a'] ?? null)));
     }
 
-    /** "13 dizayn" / "13 дизайнов", with the Russian ending the number asks for. */
+    /** "13 dizayn" / "13 designs" / "13 дизайнов", with the Russian ending the number asks for. */
     public function designCount(int $n): string
     {
+        if ($this->locale === 'en') {
+            return $n . ($n === 1 ? ' design' : ' designs');
+        }
+
         if ($this->locale !== 'ru') {
             return $n . ' dizayn';
         }
