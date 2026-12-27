@@ -1233,6 +1233,8 @@
   .footer-legal{ font-size:.8rem; color:var(--cocoa-faint); line-height:1.6; padding-top:1rem; }
 .footer-bottom{ display:flex; flex-direction:column; gap:.75rem; padding-top:1.75rem; font-size:.8125rem; }
   @media (min-width:600px){ .footer-bottom{ flex-direction:row; justify-content:space-between; } }
+  /* The round chat buttons float over this corner on a phone. */
+  @media (max-width:599px){ .footer-bottom{ padding-right:4.75rem; } }
 
   /* ---------- floating contact ---------- */
   /* Both corner buttons stand in one column, the chat on top. */
