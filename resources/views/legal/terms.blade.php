@@ -72,7 +72,7 @@
     <p>{{ __('Hazır fərdi qutu geri qaytarılmır — o yalnız sizin şəkliniz və sözlərinizlə mövcuddur. Pulun qaytarıldığı hallar «Ödəniş və qaytarma» səhifəsində yazılıb.') }}</p>
 
     <h2>{{ __('Müəllif hüququ') }}</h2>
-    <p>{{ __('Saytdakı bütün dizaynlar, onların şəkilləri, mətnlər və saytın özü Nefis Şokolad Evinə məxsusdur və müəllif hüququ ilə qorunur. Dizaynlar bizim öz işimizdir.') }}</p>
+    <p>{{ __('Saytdakı bütün dizaynlar, onların şəkilləri və mətnlər Nefis Şokolad Evinə, saytın özü isə onu yaradan ŞTAB Studio-ya məxsusdur. Hamısı müəllif hüququ ilə qorunur. Dizaynlar bizim öz işimizdir.') }}</p>
     <p>{{ __('Qutunu alırsınız — dizaynın hüququnu yox. Dizaynlarımızı surət çıxarmaq, satmaq, başqa məhsulda, çapda və ya reklamda istifadə etmək, habelə onların əsasında oxşar məhsul buraxmaq icazəsiz olmaz.') }}</p>
     <p>{{ __('Bu, xüsusilə başqa mağazalara və onlayn satıcılara aiddir: dizaynlarımızı götürüb öz məhsulu kimi satmaq, kataloqunda yerləşdirmək və ya üzərində kiçik dəyişiklik edib çıxarmaq olmaz. Belə halda hüquqlarımızı qanun yolu ilə müdafiə edirik.') }}</p>
     <p>{{ __('Aldığınız qutunun şəklini sosial şəbəkədə paylaşmaq, hədiyyə etmək və göstərmək tamamilə sərbəstdir — buna sevinirik. Söhbət dizaynın özünün ticarətdə istifadəsindən gedir.') }}</p>

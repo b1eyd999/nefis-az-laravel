@@ -25,6 +25,7 @@
 @endphp
 <title>{!! $seoTitle !!}</title>
 <meta name="description" content="{!! $seoDescription !!}">
+<meta name="author" content="{{ \App\Support\Seo::STUDIO }}">
 @hasSection('robots')
 <meta name="robots" content="@yield('robots')">
 @elseif(! \App\Support\Locale::isPublished())
@@ -414,6 +415,8 @@
     <div class="footer-bottom">
       <span>© {{ date('Y') }} Nefis Şokolad Evi. {{ __('Bütün hüquqlar qorunur.') }}
         {{ __('Dizaynlar müəllif hüququ ilə qorunur.') }}</span>
+      <span>{{ __('Saytın sahibi və yaradıcısı:') }}
+        <a href="{{ \App\Support\Seo::STUDIO_URL }}" target="_blank" rel="noopener" style="display:inline; font-weight:600; text-decoration:underline; text-underline-offset:3px; white-space:nowrap;">{{ \App\Support\Seo::STUDIO }}</a></span>
       <span>{{ __('Sevgi ilə hazırlanıb') }} 🤎</span>
     </div>
   </div>

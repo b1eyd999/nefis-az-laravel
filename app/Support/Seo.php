@@ -57,6 +57,11 @@ class Seo
     /** The shop's own name, said the same way wherever it is named. */
     public const SHOP = 'Nefis Şokolad Evi';
 
+    /** Who made this website and owns it; the shop on it is run by the seller named in the admin. */
+    public const STUDIO = 'ŞTAB Studio';
+
+    public const STUDIO_URL = 'https://darkframe.az/stab/';
+
     public static function organization(): array
     {
         $home = url('/');
@@ -95,6 +100,14 @@ class Seo
                 // One site, read in three languages; the block is shared by all of them.
                 'inLanguage' => \App\Support\Locale::published(),
                 'publisher' => ['@id' => $home . '#store'],
+                'creator' => ['@id' => self::STUDIO_URL . '#studio'],
+                'copyrightHolder' => ['@id' => self::STUDIO_URL . '#studio'],
+            ],
+            [
+                '@type' => 'Organization',
+                '@id' => self::STUDIO_URL . '#studio',
+                'name' => self::STUDIO,
+                'url' => self::STUDIO_URL,
             ],
         ]];
     }

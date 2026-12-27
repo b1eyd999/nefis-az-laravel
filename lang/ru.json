@@ -537,7 +537,6 @@
     "Say dəyişdirildi.": "Количество изменено.",
     "Say tam ədəd olmalıdır.": "Количество должно быть целым числом.",
     "Saytda hansı adla görünsün?": "Под каким именем показать на сайте?",
-    "Saytdakı bütün dizaynlar, onların şəkilləri, mətnlər və saytın özü Nefis Şokolad Evinə məxsusdur və müəllif hüququ ilə qorunur. Dizaynlar bizim öz işimizdir.": "Все дизайны на сайте, их изображения, тексты и сам сайт принадлежат Nefis Şokolad Evi и защищены авторским правом. Дизайны — наша собственная работа.",
     "Saytın işləməsi üçün lazım olan çərəzləri (səbətiniz, forma qorunması) hər halda istifadə edirik. Bundan əlavə, səhifələrin necə baxıldığını Google Analytics ilə saymaq istəyirik — bu, sizin seçiminizdir.": "Необходимые для работы сайта cookie (ваша корзина, защита форм) мы используем в любом случае. Кроме них мы хотели бы считать просмотры страниц через Google Analytics — это на ваше усмотрение.",
     "Sayı xonçanın ölçüsündən asılıdır": "Количество зависит от размера хончи",
     "Sayı yazın — qiyməti dərhal görün": "Напишите количество — цену увидите сразу",
@@ -1220,5 +1219,7 @@
     "Şəklinizi əlavə edin": "Добавьте ваше фото",
     "Əlavə qeyd (istəyə bağlı)": "Комментарий (необязательно)",
     "Ən çox sifariş olunan qutularımız.": "Наши самые заказываемые коробки.",
-    "Əvvəlcə özünüzü tanıdın": "Сначала представьтесь"
+    "Əvvəlcə özünüzü tanıdın": "Сначала представьтесь",
+    "Saytın sahibi və yaradıcısı:": "Владелец и разработчик сайта:",
+    "Saytdakı bütün dizaynlar, onların şəkilləri və mətnlər Nefis Şokolad Evinə, saytın özü isə onu yaradan ŞTAB Studio-ya məxsusdur. Hamısı müəllif hüququ ilə qorunur. Dizaynlar bizim öz işimizdir.": "Все дизайны на сайте, их изображения и тексты принадлежат Nefis Şokolad Evi, а сам сайт — создавшей его студии ŞTAB Studio. Всё это защищено авторским правом. Дизайны — наша собственная работа."
 }
