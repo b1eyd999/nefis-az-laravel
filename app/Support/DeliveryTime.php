@@ -93,4 +93,10 @@ class DeliveryTime
                 'day' => self::day(self::earliest()),
             ]);
     }
+
+    /** The same for the customer who comes for the box himself. */
+    public static function pickupNotice(bool $rush = false): string
+    {
+        return __('Sifarişi ən tez :day götürə bilərsiniz.', ['day' => self::day(self::earliest($rush))]);
+    }
 }

@@ -1227,5 +1227,8 @@
     "Sifariş hazır olanda sizə yazacağıq.": "We will write to you when the order is ready.",
     "Xəritədə aç": "Open on the map",
     "Təhvil məntəqəsi": "Pickup point",
-    "Açıqdır: :hours": "Open: :hours"
+    "Açıqdır: :hours": "Open: :hours",
+    "Götürəcəyiniz gün və vaxt": "The day and time you will collect it",
+    "Götürəcəyiniz gün": "The day you will collect it",
+    "Sifarişi ən tez :day götürə bilərsiniz.": "The earliest day you can collect the order: :day."
 }

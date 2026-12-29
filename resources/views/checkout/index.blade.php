@@ -159,6 +159,13 @@
   // not something to work out again as the customer clicks.
   var deliveryFree = {{ ($deliveryFree ?? false) ? 'true' : 'false' }};
   function fmt(v){ v = Math.round(v * 100) / 100; return (v % 1 === 0 ? v.toFixed(0) : v.toFixed(2)) + ' ₼'; }
+  /* Nobody brings anything to the pickup point: the day is the one he
+     comes on, and the words over the calendar say so. */
+  function whenWords(comes, ownHours){
+    var label = document.getElementById('when-label'), note = document.getElementById('when-note');
+    if (label) label.textContent = comes ? (ownHours ? label.dataset.pickupDay : label.dataset.pickup) : label.dataset.usual;
+    if (note) note.textContent = note.dataset[(comes ? 'pickup' : '') + (rushBox && rushBox.checked ? (comes ? 'Rush' : 'rush') : (comes ? 'Usual' : 'usual'))];
+  }
   function update(){
     var picked = radios.filter(function(r){ return r.checked; })[0];
     // With every delivery method switched off there are no radios at all, and
@@ -185,6 +192,7 @@
       parts.style.display = ownHours ? 'none' : '';
       parts.querySelectorAll('input').forEach(function(el){ el.disabled = ownHours; });
     }
+    whenWords(type === 'pickup', ownHours);
     var price = picked ? parseFloat(picked.dataset.price) || 0 : 0;
     // The basket is big enough and the shop carries it. Decided on the
     // server as well, from the same figure: this only shows the answer.
@@ -264,7 +272,6 @@
     var side = rushBox && rushBox.checked ? 'rush' : 'usual';
     var before = dayBox.getAttribute('min');
     var first = dayBox.dataset[side];
-    dayNote.textContent = dayNote.dataset[side];
     if (first === before) return;
     dayBox.setAttribute('min', first);
     if (dayBox.value === before || dayBox.value < first) dayBox.value = first;
@@ -938,9 +945,12 @@
           $slots = \App\Support\DeliveryTime::slots();
         @endphp
         <div class="field when">
-          <label for="delivery_date">{{ __('Çatdırılma tarixi və vaxtı') }}</label>
+          <label for="delivery_date" id="when-label" data-usual="{{ __('Çatdırılma tarixi və vaxtı') }}"
+                 data-pickup="{{ __('Götürəcəyiniz gün və vaxt') }}" data-pickup-day="{{ __('Götürəcəyiniz gün') }}">{{ __('Çatdırılma tarixi və vaxtı') }}</label>
           <p class="when-note" id="when-note" data-usual="{{ \App\Support\DeliveryTime::notice() }}"
-             data-rush="{{ \App\Support\DeliveryTime::notice(true) }}">{{ \App\Support\DeliveryTime::notice($rushOn) }}</p>
+             data-rush="{{ \App\Support\DeliveryTime::notice(true) }}"
+             data-pickup-usual="{{ \App\Support\DeliveryTime::pickupNotice() }}"
+             data-pickup-rush="{{ \App\Support\DeliveryTime::pickupNotice(true) }}">{{ \App\Support\DeliveryTime::notice($rushOn) }}</p>
           <input type="date" id="delivery_date" name="delivery_date" required
                  value="{{ old('delivery_date', $earliest->toDateString()) }}"
                  min="{{ $earliest->toDateString() }}"

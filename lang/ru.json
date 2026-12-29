@@ -1227,5 +1227,8 @@
     "Sifariş hazır olanda sizə yazacağıq.": "Когда заказ будет готов, мы вам напишем.",
     "Xəritədə aç": "Открыть на карте",
     "Təhvil məntəqəsi": "Точка выдачи",
-    "Açıqdır: :hours": "Открыто: :hours"
+    "Açıqdır: :hours": "Открыто: :hours",
+    "Götürəcəyiniz gün və vaxt": "День и время, когда заберёте",
+    "Götürəcəyiniz gün": "День, когда заберёте",
+    "Sifarişi ən tez :day götürə bilərsiniz.": "Самый ранний день, когда можно забрать заказ: :day."
 }
