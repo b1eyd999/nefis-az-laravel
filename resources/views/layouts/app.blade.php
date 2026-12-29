@@ -415,8 +415,11 @@
     <div class="footer-bottom">
       <span>© {{ date('Y') }} Nefis Şokolad Evi. {{ __('Bütün hüquqlar qorunur.') }}
         {{ __('Dizaynlar müəllif hüququ ilə qorunur.') }}</span>
-      <span>{{ __('Saytın sahibi və yaradıcısı:') }}
-        <a href="{{ \App\Support\Seo::STUDIO_URL }}" target="_blank" rel="noopener" style="display:inline; font-weight:600; text-decoration:underline; text-underline-offset:3px; white-space:nowrap;">{{ \App\Support\Seo::STUDIO }}</a></span>
+      {{-- The studio's own logo, on the dark it is drawn for: its white
+           letters would be lost on the footer's peach. --}}
+      <span class="footer-studio">{{ __('Saytın sahibi və yaradıcısı:') }}
+        <a href="{{ \App\Support\Seo::STUDIO_URL }}" target="_blank" rel="noopener"><img
+          src="{{ \App\Support\Assets::url('images/stab-studio.svg') }}" alt="{{ \App\Support\Seo::STUDIO }}" width="105" height="36" loading="lazy" decoding="async"></a></span>
       <span>{{ __('Sevgi ilə hazırlanıb') }} 🤎</span>
     </div>
   </div>

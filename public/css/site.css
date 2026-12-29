@@ -1232,7 +1232,12 @@
   .legal-note{ font-size:.85rem; color:var(--cocoa-faint); margin-top:2rem; }
   .footer-legal{ font-size:.8rem; color:var(--cocoa-faint); line-height:1.6; padding-top:1rem; }
 .footer-bottom{ display:flex; flex-direction:column; gap:.75rem; padding-top:1.75rem; font-size:.8125rem; }
-  @media (min-width:600px){ .footer-bottom{ flex-direction:row; justify-content:space-between; } }
+  @media (min-width:600px){ .footer-bottom{ flex-direction:row; justify-content:space-between; align-items:center; } }
+  .footer-studio{ display:flex; flex-wrap:wrap; align-items:center; gap:.6rem .75rem; }
+  .footer-studio a{ display:inline-flex; flex:none; padding:.5rem .8rem .5rem .5rem; border-radius:1rem; background:#0B0A0A;
+    transition:transform .2s; }
+  .footer-studio a:hover{ transform:translateY(-2px); }
+  .footer-studio img{ display:block; width:105px; height:36px; }
   /* The round chat buttons float over this corner on a phone. */
   @media (max-width:599px){ .footer-bottom{ padding-right:4.75rem; } }
 
