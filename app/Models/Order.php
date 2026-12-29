@@ -46,8 +46,8 @@ class Order extends Model
      */
     public const WAITING = ['pending', 'awaiting_payment', 'payment_check'];
 
-    /** Where an order may be called ready from: it is on, and not made yet. */
-    public const CAN_BE_READY = ['pending', 'confirmed'];
+    /** Not paid for yet, as far as the shop knows. */
+    public const UNPAID = ['awaiting_payment', 'payment_check'];
 
     /** Came through the short page the shop sends in WhatsApp. */
     public const FROM_WHATSAPP_LINK = 'whatsapp_link';
@@ -188,6 +188,30 @@ class Order extends Model
     public function courierLabel(): ?string
     {
         return $this->courier?->name ?: ($this->courier_name ?: null);
+    }
+
+    /**
+     * Whether an order picked in a batch may be moved there. Stricter than
+     * the order's own page, where one is looked at closely: «select all»
+     * must not reopen what is closed, call an unpaid box made, or ask for
+     * money that has already come.
+     */
+    public function mayMoveTogetherTo(string $status): bool
+    {
+        if ($status === $this->status || in_array($this->status, self::OFF_THE_BOOKS, true)) {
+            return false;
+        }
+        if (in_array($status, self::OFF_THE_BOOKS, true)) {
+            return true;
+        }
+        if ($this->status === 'completed') {
+            return false;
+        }
+        if (in_array($status, self::UNPAID, true)) {
+            return $this->payment_confirmed_at === null;
+        }
+
+        return ! in_array($this->status, self::UNPAID, true) || $status === 'pending';
     }
 
     public function statusLabel(): string
@@ -346,13 +370,17 @@ class Order extends Model
 
             // Wherever the status was changed from — the list, the order's own
             // page, the payment flow — the customer hears about it here.
-            CustomerNotice::email($order);
+            if (! CustomerNotice::$quiet) {
+                CustomerNotice::email($order);
+            }
 
             /* …and on WhatsApp, for the statuses the owner ticked. The same
                words as the letter, and keyed by the status, so confirming a
                payment — which stamps the hour and moves the status in one
                save — still reaches him once. */
-            \App\Support\Gonderish::status($order);
+            if (! CustomerNotice::$quiet) {
+                \App\Support\Gonderish::status($order);
+            }
 
             // Made and waiting: the courier gets the address and the phone.
             if ($order->status === 'ready' && $was !== 'ready') {

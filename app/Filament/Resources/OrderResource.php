@@ -387,15 +387,69 @@ class OrderResource extends Resource
             });
     }
 
+    /** «#175, #176…», for the windows that say what is about to change. */
+    private static function numbers(Collection $orders): string
+    {
+        $shown = $orders->sortBy('id')->take(20)->map(fn (Order $o) => '#'.$o->id)->implode(', ');
+
+        return $shown.($orders->count() > 20 ? ' və daha '.($orders->count() - 20) : '');
+    }
+
+    /** What a batch would change and what it would leave alone. */
+    private static function batchSummary(Collection $records, callable $may): string
+    {
+        $will = $records->filter($may);
+        $left = $records->count() - $will->count();
+
+        return ($will->isEmpty()
+                ? 'Seçilənlərin arasında uyğun sifariş yoxdur.'
+                : 'Dəyişəcək: '.$will->count().' sifariş ('.self::numbers($will).').')
+            .($left > 0 ? ' Dəyişməyəcək: '.$left.'.' : '');
+    }
+
     /**
-     * A batch comes off the table together, so it is marked ready together.
-     * Each order is saved on its own through the model: every customer hears
-     * about his box and the courier gets every address, as with one order.
-     * Unpaid, called-off, finished and already ready orders are left alone,
-     * so «select all» cannot undo anything.
+     * One thing done to every picked order that allows it. Each is read
+     * afresh and saved on its own through the model, so stock, letters and
+     * the courier's card work as with a single order, and one that fails
+     * does not stop the rest. $do says false when it did not work out.
      */
+    private static function batch(Collection $records, callable $may, callable $do): void
+    {
+        // A letter and a message for each; a long list needs the time.
+        set_time_limit(300);
+
+        $done = 0;
+        $left = 0;
+        $failed = [];
+        foreach ($records->sortBy('id') as $record) {
+            $record->refresh();
+            if (! $may($record)) {
+                $left++;
+
+                continue;
+            }
+            try {
+                $do($record) === false ? $failed[] = '#'.$record->id : $done++;
+            } catch (\Throwable $e) {
+                report($e);
+                $failed[] = '#'.$record->id;
+            }
+        }
+
+        Notification::make()
+            ->status($failed ? 'danger' : ($done ? 'success' : 'warning'))
+            ->title($done ? 'Dəyişdi: '.$done.' sifariş' : 'Heç bir sifariş dəyişmədi')
+            ->body(trim(($left > 0 ? 'Toxunulmadı: '.$left.'. ' : '')
+                .($failed ? 'Alınmadı, yoxlayın: '.implode(', ', $failed) : '')) ?: null)
+            ->persistent()
+            ->send();
+    }
+
+    /** The commonest one, a tap away: a batch comes off the table together. */
     private static function readyBulkAction(): Tables\Actions\BulkAction
     {
+        $may = fn (Order $o) => $o->mayMoveTogetherTo('ready');
+
         return Tables\Actions\BulkAction::make('mark_ready')
             ->label('Hazırdır')
             ->icon('heroicon-o-check-circle')
@@ -403,48 +457,140 @@ class OrderResource extends Resource
             ->visible(fn () => (bool) auth()->user()?->isStaff())
             ->requiresConfirmation()
             ->modalHeading('Seçilən sifarişlər hazırdır?')
-            ->modalDescription(function (Collection $records) {
-                $ready = $records->whereIn('status', Order::CAN_BE_READY)->sortBy('id');
-                $left = $records->count() - $ready->count();
-
-                return ($ready->isEmpty()
-                        ? 'Seçilənlərin arasında «Hazırdır» edilə bilən sifariş yoxdur.'
-                        : '«Hazırdır» olacaq: '.$ready->count().' sifariş ('.$ready->map(fn (Order $o) => '#'.$o->id)->implode(', ').'). '
-                            .'Müştərilərə və kuryerə adi bildirişlər gedəcək.')
-                    .($left > 0 ? ' Dəyişməyəcək: '.$left.' (ödənilməyib, artıq hazırdır, tamamlanıb və ya ləğv edilib).' : '');
-            })
+            ->modalDescription(fn (Collection $records) => self::batchSummary($records, $may)
+                .' Müştərilərə və kuryerə adi bildirişlər gedəcək.')
             ->modalSubmitActionLabel('Bəli, hazırdır')
-            ->action(function (Collection $records) {
-                // A letter and a message for each; a long list needs the time.
-                set_time_limit(300);
+            ->action(fn (Collection $records) => self::batch($records, $may,
+                fn (Order $o) => $o->forceFill(['status' => 'ready'])->save()))
+            ->deselectRecordsAfterCompletion();
+    }
 
-                $done = 0;
-                $failed = [];
-                foreach ($records->sortBy('id') as $record) {
-                    // As it stands now: it may have been paid or called off meanwhile.
-                    $record->refresh();
-                    if (! in_array($record->status, Order::CAN_BE_READY, true)) {
-                        continue;
-                    }
-                    try {
-                        $record->forceFill(['status' => 'ready'])->save();
-                        $done++;
-                    } catch (\Throwable $e) {
-                        report($e);
-                        $failed[] = '#'.$record->id;
-                    }
+    /** Any status for the whole batch, with or without telling the customers. */
+    private static function statusBulkAction(): Tables\Actions\BulkAction
+    {
+        return Tables\Actions\BulkAction::make('status_together')
+            ->label('Statusu dəyiş')
+            ->icon('heroicon-o-arrow-path')
+            ->color('primary')
+            ->visible(fn () => (bool) auth()->user()?->isStaff())
+            ->modalHeading('Seçilən sifarişlərin statusu')
+            ->modalSubmitActionLabel('Yadda saxla')
+            ->modalWidth('md')
+            ->form([
+                Forms\Components\Radio::make('status')
+                    ->label('Yeni status')
+                    ->options(self::STATUSES)
+                    ->live()
+                    ->required(),
+                Forms\Components\Toggle::make('tell')
+                    ->label('Müştərilərə bildiriş getsin')
+                    ->helperText('Köhnə sifarişləri bağlayırsınızsa, söndürün: məktub və WhatsApp mesajı getməyəcək.')
+                    ->default(true),
+                Forms\Components\Placeholder::make('what')
+                    ->label('Nə olacaq')
+                    ->visible(fn (Forms\Get $get) => filled($get('status')))
+                    ->content(fn (Forms\Get $get, $livewire) => self::batchSummary(
+                        $livewire->getSelectedTableRecords(),
+                        fn (Order $o) => $o->mayMoveTogetherTo((string) $get('status')),
+                    ).(in_array($get('status'), Order::OFF_THE_BOOKS, true) ? ' Materiallar anbara qayıdacaq.' : '')),
+            ])
+            ->action(function (Collection $records, array $data) {
+                $to = (string) $data['status'];
+                $tell = (bool) ($data['tell'] ?? true);
+
+                CustomerNotice::$quiet = ! $tell;
+                try {
+                    self::batch($records, fn (Order $o) => $o->mayMoveTogetherTo($to),
+                        fn (Order $o) => $o->forceFill(['status' => $to]
+                            // The thank-you with a code leaves a day later by
+                            // itself; quiet means that one as well.
+                            + (! $tell && $to === 'completed' ? ['thanked_at' => $o->thanked_at ?? now()] : []))->save());
+                } finally {
+                    CustomerNotice::$quiet = false;
                 }
-                $left = $records->count() - $done - count($failed);
-
-                Notification::make()
-                    ->status($failed ? 'danger' : ($done ? 'success' : 'warning'))
-                    ->title($done ? $done.' sifariş hazırdır' : 'Heç bir sifariş dəyişmədi')
-                    ->body(trim(($left > 0 ? 'Dəyişmədi: '.$left.' (ödənilməyib, artıq hazırdır, tamamlanıb və ya ləğv edilib). ' : '')
-                        .($failed ? 'Xəta oldu, yoxlayın: '.implode(', ', $failed) : '')) ?: null)
-                    ->persistent()
-                    ->send();
             })
             ->deselectRecordsAfterCompletion();
+    }
+
+    /** The money for these is in. */
+    private static function paidBulkAction(): Tables\Actions\BulkAction
+    {
+        $may = fn (Order $o) => in_array($o->status, Order::UNPAID, true);
+
+        return Tables\Actions\BulkAction::make('paid_together')
+            ->label('Ödənişi təsdiqlə')
+            ->icon('heroicon-o-check-badge')
+            ->color('success')
+            ->visible(fn () => (bool) auth()->user()?->isStaff())
+            ->requiresConfirmation()
+            ->modalHeading('Ödənişlər alınıb?')
+            ->modalDescription(fn (Collection $records) => self::batchSummary($records, $may)
+                .' Cəmi: '.Price::format($records->filter($may)->sum(fn (Order $o) => $o->total())).'.')
+            ->action(fn (Collection $records) => self::batch($records, $may,
+                fn (Order $o) => $o->forceFill(['status' => 'confirmed', 'payment_confirmed_at' => now()])->save()))
+            ->deselectRecordsAfterCompletion();
+    }
+
+    /** One courier for the whole round. */
+    private static function courierBulkAction(): Tables\Actions\BulkAction
+    {
+        return Tables\Actions\BulkAction::make('courier_together')
+            ->label('Kuryerə ver')
+            ->icon('heroicon-o-truck')
+            ->color('info')
+            ->visible(fn () => (bool) auth()->user()?->isStaff())
+            ->modalHeading('Seçilən sifarişlər kimə verilsin?')
+            ->modalDescription(fn (Collection $records) => self::batchSummary($records, fn (Order $o) => self::stillOut($o)))
+            ->modalSubmitActionLabel('Yadda saxla')
+            ->modalWidth('sm')
+            ->form([
+                Forms\Components\Select::make('courier_id')
+                    ->label('Kuryer')
+                    ->options(fn () => User::couriers()->pluck('name', 'id')->all())
+                    ->helperText(fn () => User::couriers()->isEmpty()
+                        ? 'Hələ kuryer yoxdur: adam saytda qeydiyyatdan keçsin, sonra «İstifadəçilər»də rolunu «Kuryer» edin.'
+                        : null)
+                    ->required()
+                    ->native(false),
+            ])
+            ->action(function (Collection $records, array $data) {
+                $courier = User::couriers()->firstWhere('id', (int) $data['courier_id']);
+                if (! $courier) {
+                    Notification::make()->danger()->title('Kuryer tapılmadı')->send();
+
+                    return;
+                }
+                // His already: no second letter about the same box.
+                self::batch($records, fn (Order $o) => self::stillOut($o) && (int) $o->courier_id !== (int) $courier->id,
+                    fn (Order $o) => Courier::assign($o, $courier));
+            })
+            ->deselectRecordsAfterCompletion();
+    }
+
+    /** The courier drove off with all of these; each customer is told once. */
+    private static function onTheWayBulkAction(): Tables\Actions\BulkAction
+    {
+        $may = fn (Order $o) => self::stillOut($o) && filled($o->courierLabel()) && ! $o->isOnTheWay();
+
+        return Tables\Actions\BulkAction::make('on_the_way_together')
+            ->label('Kuryer yoldadır')
+            ->icon('heroicon-o-paper-airplane')
+            ->color('warning')
+            ->visible(fn () => (bool) auth()->user()?->isStaff())
+            ->requiresConfirmation()
+            ->modalHeading('Müştərilərə bildirilsin?')
+            ->modalDescription(fn (Collection $records) => self::batchSummary($records, $may)
+                .' Kuryeri seçilməmiş və ya artıq xəbər verilmiş sifarişlərə toxunulmur.')
+            ->modalSubmitActionLabel('Göndər')
+            ->action(fn (Collection $records) => self::batch($records, $may,
+                fn (Order $o) => Courier::tellCustomer($o) === null))
+            ->deselectRecordsAfterCompletion();
+    }
+
+    /** Still to be handed over. */
+    private static function stillOut(Order $order): bool
+    {
+        return ! in_array($order->status, [...Order::OFF_THE_BOOKS, 'completed'], true);
     }
 
     /**
@@ -701,7 +847,11 @@ class OrderResource extends Resource
             ])
             ->bulkActions([
                 self::readyBulkAction(),
+                self::statusBulkAction(),
+                self::courierBulkAction(),
                 Tables\Actions\BulkActionGroup::make([
+                    self::paidBulkAction(),
+                    self::onTheWayBulkAction(),
                     Tables\Actions\DeleteBulkAction::make()
                         ->visible(fn () => (bool) auth()->user()?->isAdmin())
                         ->modalDescription('Silinən sifarişlərin materialları anbara qayıdır, kitablardan çıxır. Adətən silmək yox, ləğv etmək lazımdır.'),

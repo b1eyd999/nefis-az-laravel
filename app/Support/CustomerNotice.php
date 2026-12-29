@@ -37,6 +37,9 @@ class CustomerNotice
     /** Whether the last letter went out, for the screen the owner is looking at. */
     public static ?bool $sent = null;
 
+    /** Status changes made while this is on reach no customer: old orders being tidied up. */
+    public static bool $quiet = false;
+
     public static function emailOn(): bool
     {
         return Setting::get(Setting::NOTIFY_EMAIL) === '1';
