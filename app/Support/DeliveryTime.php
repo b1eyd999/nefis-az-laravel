@@ -28,10 +28,15 @@ class DeliveryTime
         return max(0, round((float) Setting::get(Setting::RUSH_FEE), 2));
     }
 
-    /** The first day the customer may choose. */
-    public static function earliest(): CarbonInterface
+    /** A rushed order is made within a day; never slower than the shop's own pace. */
+    public const RUSH_DAYS = 1;
+
+    /** The first day the customer may choose; sooner when he pays for the rush. */
+    public static function earliest(bool $rush = false): CarbonInterface
     {
-        return Carbon::today()->addDays(self::leadDays());
+        $days = $rush && self::rushFee() > 0 ? min(self::RUSH_DAYS, self::leadDays()) : self::leadDays();
+
+        return Carbon::today()->addDays($days);
     }
 
     /** How far ahead an order may be booked. */
@@ -71,9 +76,15 @@ class DeliveryTime
     }
 
     /** What the customer is told before choosing. */
-    public static function notice(): string
+    public static function notice(bool $rush = false): string
     {
         $days = self::leadDays();
+
+        if ($rush && $days > 0 && self::rushFee() > 0) {
+            return __('Təcili sifariş 1 gün ərzində hazır olur. Ən tez :day tarixinə çatdıra bilərik.', [
+                'day' => self::day(self::earliest(true)),
+            ]);
+        }
 
         return $days === 0
             ? __('Sifarişi seçdiyiniz gün çatdırırıq.')

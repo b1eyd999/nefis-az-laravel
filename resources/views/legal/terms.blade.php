@@ -53,7 +53,7 @@
 
     <h2>{{ __('Nə vaxt hazır olur') }}</h2>
     <p>{{ __('Hər qutu əl ilə hazırlanır, ona görə həmin gün təhvil verilmir. Hazırlanma müddəti :days gündür; ən erkən mümkün tarix son səhifədə yazılır və təqvimdə ondan əvvəlki gün seçilmir.', ['days' => \App\Support\DeliveryTime::leadDays()]) }}</p>
-    <p>{{ __('Günü və vaxt aralığını özünüz seçirsiniz. «Təcili hazırlansın» sifarişi növbədənkənar hazırlayır; daha erkən gün lazımdırsa, sifarişdən sonra bizə yazın.') }}</p>
+    <p>{{ __('Günü və vaxt aralığını özünüz seçirsiniz. «Təcili hazırlansın» seçsəniz, sifariş növbədənkənar, 1 gün ərzində hazırlanır və təqvimdə sabahkı gün də açılır.') }}</p>
 
     <h2>{{ __('Ödəniş') }}</h2>
     <p>{{ __('Hansı ödəniş üsullarının açıq olduğunu sifarişin ödəniş səhifəsində görürsünüz. Kartla ödəniş epoint.az-ın qorunan səhifəsində aparılır — kart məlumatları bizdə saxlanmır. Köçürmə ilə ödəyəndə qəbzi həmin səhifəyə yükləyirsiniz və biz onu yoxlayırıq.') }}</p>

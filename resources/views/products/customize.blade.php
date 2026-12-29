@@ -1104,7 +1104,7 @@
               <span class="rush-box" aria-hidden="true">⚡</span>
               <span class="rush-text">
                 <b>{{ __('Təcili hazırlansın') }}</b>
-                <small>{{ __('Bir neçə saat ərzində hazır olur, növbədənkənar.') }}</small>
+                <small>{{ __('1 gün ərzində hazır olur, növbədənkənar.') }}</small>
               </span>
               <span class="rush-fee">+{{ \App\Support\Price::format(\App\Support\DeliveryTime::rushFee()) }}</span>
             </label>

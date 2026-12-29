@@ -336,6 +336,18 @@
       button.focus();
     });
 
+    /* The page moved the range or the day itself, as the checkout does when
+       an order is rushed: read the field again. */
+    input.addEventListener('np:refresh', function () {
+      min = parse(input.getAttribute('min'));
+      max = parse(input.getAttribute('max'));
+      chosen = parse(input.value);
+      label();
+      if (! pop.hidden) {
+        draw();
+      }
+    });
+
     label();
   }
 

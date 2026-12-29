@@ -244,6 +244,27 @@
   radios.forEach(function(r){ r.addEventListener('change', update); });
   if (rushBox) rushBox.addEventListener('change', update);
   update();
+
+  /* A rushed order may be asked for sooner, so the calendar opens a nearer
+     first day with the tick and takes it back without it. Whoever stood on
+     the earliest day stays on the earliest; a later day he chose is kept. */
+  var dayBox = document.getElementById('delivery_date');
+  var dayNote = document.getElementById('when-note');
+  function rushDays() {
+    var side = rushBox && rushBox.checked ? 'rush' : 'usual';
+    var before = dayBox.getAttribute('min');
+    var first = dayBox.dataset[side];
+    dayNote.textContent = dayNote.dataset[side];
+    if (first === before) return;
+    dayBox.setAttribute('min', first);
+    if (dayBox.value === before || dayBox.value < first) dayBox.value = first;
+    dayBox.dispatchEvent(new Event('np:refresh'));
+  }
+  if (rushBox && dayBox && dayNote) {
+    rushBox.addEventListener('change', rushDays);
+    // Coming back to the page, the browser restores the tick by itself.
+    window.addEventListener('pageshow', function(){ rushDays(); update(); });
+  }
 })();
 </script>
 <script src="{{ asset('js/map-picker.js') }}?v={{ \App\Support\Assets::version('js/map-picker.js') }}"></script>
@@ -892,15 +913,20 @@
 
         {{-- When it should arrive. Nothing is ready before the shop has had its days. --}}
         @php
-          $earliest = \App\Support\DeliveryTime::earliest();
+          // What he ticked last, on this page or on the design's.
+          $rushOn = ($rushFee ?? 0) > 0 && (bool) (session()->hasOldInput() ? old('rush') : \App\Support\Cart::rush());
+          $earliest = \App\Support\DeliveryTime::earliest($rushOn);
           $slots = \App\Support\DeliveryTime::slots();
         @endphp
         <div class="field when">
           <label for="delivery_date">{{ __('Çatdırılma tarixi və vaxtı') }}</label>
-          <p class="when-note">{{ \App\Support\DeliveryTime::notice() }}</p>
+          <p class="when-note" id="when-note" data-usual="{{ \App\Support\DeliveryTime::notice() }}"
+             data-rush="{{ \App\Support\DeliveryTime::notice(true) }}">{{ \App\Support\DeliveryTime::notice($rushOn) }}</p>
           <input type="date" id="delivery_date" name="delivery_date" required
                  value="{{ old('delivery_date', $earliest->toDateString()) }}"
                  min="{{ $earliest->toDateString() }}"
+                 data-usual="{{ \App\Support\DeliveryTime::earliest()->toDateString() }}"
+                 data-rush="{{ \App\Support\DeliveryTime::earliest(true)->toDateString() }}"
                  max="{{ \App\Support\DeliveryTime::latest()->toDateString() }}">
           <div class="slots">
             @foreach($slots as $i => $slot)
@@ -914,13 +940,13 @@
         </div>
 
         @if(($rushFee ?? 0) > 0)
-          {{-- Before the others: hours instead of days, for the fee the owner asks. --}}
+          {{-- Before the others: one day instead of the usual few, for the fee the owner asks. --}}
           <label class="rush-pick">
-            <input type="checkbox" name="rush" value="1" @checked(old('rush', \App\Support\Cart::rush()))>
+            <input type="checkbox" name="rush" value="1" @checked($rushOn)>
             <span class="rush-box" aria-hidden="true">⚡</span>
             <span class="rush-text">
               <b>{{ __('Təcili hazırlansın') }}</b>
-              <small>{{ __('Bir neçə saat ərzində hazır olur, növbədənkənar.') }}</small>
+              <small>{{ __('1 gün ərzində hazır olur, növbədənkənar.') }}</small>
             </span>
             <span class="rush-fee">+{{ \App\Support\Price::format($rushFee) }}</span>
           </label>
@@ -962,7 +988,7 @@
             <div><span>{{ __('Çatdırılma') }}</span><span id="sum-delivery">{{ __('seçilməyib') }}</span></div>
           @endif
           @if(($rushFee ?? 0) > 0)
-            <div id="sum-rush-row" @unless(old('rush', \App\Support\Cart::rush())) hidden @endunless><span>{{ __('Təcili hazırlansın') }}</span><span>{{ \App\Support\Price::format($rushFee) }}</span></div>
+            <div id="sum-rush-row" @unless($rushOn) hidden @endunless><span>{{ __('Təcili hazırlansın') }}</span><span>{{ \App\Support\Price::format($rushFee) }}</span></div>
           @endif
           <div class="total"><span>{{ __('Cəmi') }}</span><span id="sum-grand">{{ $itemsTotal > 0 ? \App\Support\Price::format($itemsTotal) : '—' }}</span></div>
         </div>

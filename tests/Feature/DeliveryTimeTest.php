@@ -106,6 +106,21 @@ class DeliveryTimeTest extends TestCase
             ->assertSee('14:00–18:00');
     }
 
+    public function test_a_rushed_order_may_be_asked_for_tomorrow(): void
+    {
+        Setting::put(Setting::RUSH_FEE, 3);
+
+        $this->order(['delivery_date' => '2026-09-25'])->assertSessionHasErrors('delivery_date');
+        $this->order(['delivery_date' => '2026-09-24', 'rush' => '1'])->assertSessionHasErrors('delivery_date');
+
+        $this->order(['delivery_date' => '2026-09-25', 'rush' => '1'])->assertRedirect();
+        $this->assertSame('2026-09-25', Order::firstOrFail()->delivery_date->toDateString());
+
+        // With the rush not on offer, the tick buys nothing.
+        Setting::put(Setting::RUSH_FEE, 0);
+        $this->assertSame('2026-09-26', DeliveryTime::earliest(true)->toDateString());
+    }
+
     public function test_the_admin_carries_the_day_where_a_phone_can_see_it(): void
     {
         $this->order()->assertRedirect();

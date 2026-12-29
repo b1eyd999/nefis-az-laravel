@@ -606,7 +606,7 @@ class SiteSettings extends Page implements HasActions, HasForms
                         Forms\Components\TextInput::make('rush_fee')
                             ->label('Növbədənkənar hazırlamaq')
                             ->numeric()->minValue(0)->step(0.01)->suffix('₼')
-                            ->helperText('Dizayn səhifəsində müştəriyə yazılır: sifariş neçə günə hazırlanır və tezləşdirmək üçün nə qədər əlavə ödəniş lazımdır. 0 yazsanız, bu təklif görünmür.'),
+                            ->helperText('Dizayn səhifəsində müştəriyə yazılır: sifariş neçə günə hazırlanır və tezləşdirmək üçün nə qədər əlavə ödəniş lazımdır. Təcili sifariş 1 gün ərzində hazırlanır: müştəri sabahkı günü seçə bilir. 0 yazsanız, bu təklif görünmür.'),
                         Forms\Components\Textarea::make('delivery_slots')
                             ->label('Vaxt aralıqları')
                             ->rows(3)

@@ -50,7 +50,7 @@
     "Atılmayan reklam": "Advertising nobody throws away",
     "Axtardığınız səhifə silinib və ya ünvanı dəyişib. Aşağıdakılardan davam edə bilərsiniz.": "The page was removed or its address changed. You can carry on from here.",
     "Ağ-qara": "Black and white",
-    "Aşağıda «Təcili hazırlansın» seçsəniz (+:fee), qutunuz bir neçə saat ərzində hazır olur.": "Tick “Rush it” below (+:fee) and your box is ready within a few hours.",
+    "Aşağıda «Təcili hazırlansın» seçsəniz (+:fee), qutunuz 1 gün ərzində hazır olur.": "Tick “Rush it” below (+:fee) and your box is ready within 1 day.",
     "Aşağıdakı hesablardan birini seçin və məbləği köçürün.": "Choose one of the accounts below and transfer the amount.",
     "Aşağıdan dizayn seçin.": "Choose a design below.",
     "Bakı xaricinə çatdırılma varmı?": "Do you deliver outside Baku?",
@@ -74,7 +74,7 @@
     "Bir dizayndan ən çox :most ədəd sifariş etmək olar. Daha çoxu üçün bizə yazın.": "You can order at most :most of one design. Write to us if you need more.",
     "Bir göndərişdə 30 MB-a qədər fayl yükləmək olar. Videonu qısaldın və ya sıxın, sonra yenidən cəhd edin.": "One upload can carry up to 30 MB. Shorten or compress the video and try again.",
     "Bir neçə nəfər varsa, hamısı kameraya baxsın.": "If there are several people, everyone should look at the camera.",
-    "Bir neçə saat ərzində hazır olur, növbədənkənar.": "Ready within a few hours, ahead of the queue.",
+    "1 gün ərzində hazır olur, növbədənkənar.": "Ready within 1 day, ahead of the queue.",
     "Bir çox": "One more",
     "Bir şokolad artıq seçilib — istəsəniz dəyişin.": "A chocolate is already chosen — change it if you like.",
     "Bir ədədin qiyməti kiçikdir": "One of them costs little",
@@ -635,7 +635,7 @@
     "Tezliklə.": "Coming soon.",
     "Tünd göy": "Deep blue",
     "Təcili hazırlansın": "Rush it",
-    "Təcili lazımdırsa, «Təcili hazırlansın» seçimi var — növbədənkənar hazırlanır, haqqı bütün sifariş üçün bir dəfə alınır.": "If you need it quickly there is a rush option — made ahead of the queue, charged once for the whole order.",
+    "Təcili lazımdırsa, «Təcili hazırlansın» seçimi var: sifariş növbədənkənar, 1 gün ərzində hazırlanır, haqqı bütün sifariş üçün bir dəfə alınır.": "If you need it quickly there is a rush option: made ahead of the queue, within 1 day, charged once for the whole order.",
     "Tədbir və konfrans": "Events and conferences",
     "Təhlükəsiz ödəniş": "Secure payment",
     "Təhvil verildi": "Delivered",
@@ -953,7 +953,7 @@
     "Qapıya çatdırılma yalnız Bakı daxilindədir və yeri xəritədə özünüz seçirsiniz. Sifariş verilən andakı üsul və qiymət sifarişin içində saxlanılır: sonra qiyməti dəyişsək, sizin sifarişinizə təsir etmir.": "Delivery to the door is within Baku only, and you pick the spot on the map yourself. The method and the price at the moment of ordering are kept inside the order: if we change the price later, your order is not affected.",
     "Nə vaxt hazır olur": "When it will be ready",
     "Hər qutu əl ilə hazırlanır, ona görə həmin gün təhvil verilmir. Hazırlanma müddəti :days gündür; ən erkən mümkün tarix son səhifədə yazılır və təqvimdə ondan əvvəlki gün seçilmir.": "Every box is made by hand, so it is not handed over the same day. Making it takes :days days; the earliest possible date is written on the last page, and no earlier day can be picked in the calendar.",
-    "Günü və vaxt aralığını özünüz seçirsiniz. «Təcili hazırlansın» sifarişi növbədənkənar hazırlayır; daha erkən gün lazımdırsa, sifarişdən sonra bizə yazın.": "You choose the day and the time window yourself. «Rush» moves the order ahead of the queue; if you need an earlier day still, write to us after ordering.",
+    "Günü və vaxt aralığını özünüz seçirsiniz. «Təcili hazırlansın» seçsəniz, sifariş növbədənkənar, 1 gün ərzində hazırlanır və təqvimdə sabahkı gün də açılır.": "You choose the day and the time window yourself. With the rush option the order is made ahead of the queue, within 1 day, and tomorrow opens in the calendar.",
     "Hansı ödəniş üsullarının açıq olduğunu sifarişin ödəniş səhifəsində görürsünüz. Kartla ödəniş epoint.az-ın qorunan səhifəsində aparılır — kart məlumatları bizdə saxlanmır. Köçürmə ilə ödəyəndə qəbzi həmin səhifəyə yükləyirsiniz və biz onu yoxlayırıq.": "Which payment methods are open is shown on the order's payment page. Card payment is taken on epoint.az's secure page — card details are not kept by us. When paying by transfer you upload the receipt to that same page and we check it.",
     "Ödənişi başlamış sifariş bir müddət «yoxlanılır» kimi qalır — bu vaxt ikinci dəfə ödəməyin. Ödənişi olmayan və qəbzi göndərilməyən sifariş bir gündən sonra ləğv edilə bilər; sifarişi yenidən vermək olar.": "An order whose payment has begun stays «being checked» for a while — do not pay a second time during that. An order with no payment and no receipt may be cancelled after a day; the order can be placed again.",
     "Sifarişin gedişi": "How the order progresses",
@@ -1221,5 +1221,6 @@
     "Ən çox sifariş olunan qutularımız.": "Our most ordered boxes.",
     "Əvvəlcə özünüzü tanıdın": "First, tell us who you are",
     "Saytın sahibi və yaradıcısı:": "Website owned and made by",
-    "Saytdakı bütün dizaynlar, onların şəkilləri və mətnlər Nefis Şokolad Evinə, saytın özü isə onu yaradan ŞTAB Studio-ya məxsusdur. Hamısı müəllif hüququ ilə qorunur. Dizaynlar bizim öz işimizdir.": "All designs on this site, their pictures and the texts belong to Nefis Şokolad Evi, and the website itself belongs to ŞTAB Studio, which made it. All of it is protected by copyright. The designs are our own work."
+    "Saytdakı bütün dizaynlar, onların şəkilləri və mətnlər Nefis Şokolad Evinə, saytın özü isə onu yaradan ŞTAB Studio-ya məxsusdur. Hamısı müəllif hüququ ilə qorunur. Dizaynlar bizim öz işimizdir.": "All designs on this site, their pictures and the texts belong to Nefis Şokolad Evi, and the website itself belongs to ŞTAB Studio, which made it. All of it is protected by copyright. The designs are our own work.",
+    "Təcili sifariş 1 gün ərzində hazır olur. Ən tez :day tarixinə çatdıra bilərik.": "A rushed order is ready within 1 day. The earliest we can bring it is :day."
 }

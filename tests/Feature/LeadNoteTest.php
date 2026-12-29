@@ -64,7 +64,7 @@ class LeadNoteTest extends TestCase
 
         $this->get(route('products.customize', $this->box()->slug))->assertOk()
             ->assertSee('name="rush"', false)
-            ->assertSee('Bir neçə saat ərzində hazır olur, növbədənkənar.');
+            ->assertSee('1 gün ərzində hazır olur, növbədənkənar.');
     }
 
     public function test_the_customer_reads_it_in_his_own_language(): void

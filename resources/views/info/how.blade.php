@@ -41,7 +41,7 @@
     <p>{{ $lead > 0
         ? __('Qutular əl ilə hazırlanır: sifarişdən sonra ən azı :days gün lazımdır. Sifariş verərkən ən tez hansı günü seçə biləcəyinizi səhifə özü göstərir.', ['days' => $lead])
         : __('Sifariş verərkən ən tez hansı günü seçə biləcəyinizi səhifə özü göstərir.') }}</p>
-    <p>{{ __('Təcili lazımdırsa, «Təcili hazırlansın» seçimi var — növbədənkənar hazırlanır, haqqı bütün sifariş üçün bir dəfə alınır.') }}</p>
+    <p>{{ __('Təcili lazımdırsa, «Təcili hazırlansın» seçimi var: sifariş növbədənkənar, 1 gün ərzində hazırlanır, haqqı bütün sifariş üçün bir dəfə alınır.') }}</p>
 
     @if($ways->isNotEmpty())
       <h2>{{ __('Necə çatdırılır') }}</h2>

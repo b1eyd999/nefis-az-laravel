@@ -50,7 +50,7 @@
     "Atılmayan reklam": "Реклама, которую не выбрасывают",
     "Axtardığınız səhifə silinib və ya ünvanı dəyişib. Aşağıdakılardan davam edə bilərsiniz.": "Страница удалена или её адрес изменился. Можно продолжить отсюда.",
     "Ağ-qara": "Чёрно-белый",
-    "Aşağıda «Təcili hazırlansın» seçsəniz (+:fee), qutunuz bir neçə saat ərzində hazır olur.": "Если отметите ниже «Срочно» (+:fee), коробка будет готова в течение нескольких часов.",
+    "Aşağıda «Təcili hazırlansın» seçsəniz (+:fee), qutunuz 1 gün ərzində hazır olur.": "Если отметите ниже «Срочно» (+:fee), коробка будет готова в течение 1 дня.",
     "Aşağıdakı hesablardan birini seçin və məbləği köçürün.": "Выберите один из счетов ниже и переведите сумму.",
     "Aşağıdan dizayn seçin.": "Выберите дизайн ниже.",
     "Bakı xaricinə çatdırılma varmı?": "Доставляете ли вы за пределы Баку?",
@@ -74,7 +74,7 @@
     "Bir dizayndan ən çox :most ədəd sifariş etmək olar. Daha çoxu üçün bizə yazın.": "Одного дизайна можно заказать не больше :most штук. Если нужно больше — напишите нам.",
     "Bir göndərişdə 30 MB-a qədər fayl yükləmək olar. Videonu qısaldın və ya sıxın, sonra yenidən cəhd edin.": "За один раз можно отправить файлы до 30 МБ. Сократите или сожмите видео и попробуйте снова.",
     "Bir neçə nəfər varsa, hamısı kameraya baxsın.": "Если людей несколько, пусть все смотрят в камеру.",
-    "Bir neçə saat ərzində hazır olur, növbədənkənar.": "Будет готов в течение нескольких часов, вне очереди.",
+    "1 gün ərzində hazır olur, növbədənkənar.": "Будет готов в течение 1 дня, вне очереди.",
     "Bir çox": "На один больше",
     "Bir şokolad artıq seçilib — istəsəniz dəyişin.": "Шоколад уже выбран — при желании поменяйте.",
     "Bir ədədin qiyməti kiçikdir": "Цена за штуку небольшая",
@@ -635,7 +635,7 @@
     "Tezliklə.": "Скоро.",
     "Tünd göy": "Тёмно-синий",
     "Təcili hazırlansın": "Срочно",
-    "Təcili lazımdırsa, «Təcili hazırlansın» seçimi var — növbədənkənar hazırlanır, haqqı bütün sifariş üçün bir dəfə alınır.": "Если нужно срочно, есть опция «срочное изготовление» — делаем вне очереди, плата берётся один раз за весь заказ.",
+    "Təcili lazımdırsa, «Təcili hazırlansın» seçimi var: sifariş növbədənkənar, 1 gün ərzində hazırlanır, haqqı bütün sifariş üçün bir dəfə alınır.": "Если нужно срочно, есть опция «Срочно»: делаем вне очереди, в течение 1 дня, плата берётся один раз за весь заказ.",
     "Tədbir və konfrans": "Мероприятие и конференция",
     "Təhlükəsiz ödəniş": "Безопасная оплата",
     "Təhvil verildi": "Доставлено",
@@ -953,7 +953,7 @@
     "Qapıya çatdırılma yalnız Bakı daxilindədir və yeri xəritədə özünüz seçirsiniz. Sifariş verilən andakı üsul və qiymət sifarişin içində saxlanılır: sonra qiyməti dəyişsək, sizin sifarişinizə təsir etmir.": "Доставка до двери работает только в пределах Баку, и место вы выбираете на карте сами. Способ и цена на момент оформления сохраняются внутри заказа: если потом мы изменим цену, на ваш заказ это не повлияет.",
     "Nə vaxt hazır olur": "Когда будет готово",
     "Hər qutu əl ilə hazırlanır, ona görə həmin gün təhvil verilmir. Hazırlanma müddəti :days gündür; ən erkən mümkün tarix son səhifədə yazılır və təqvimdə ondan əvvəlki gün seçilmir.": "Каждая коробка делается вручную, поэтому в день заказа её не отдают. Срок изготовления — :days дн.; самая ранняя возможная дата указана на последней странице, и раньше неё в календаре день не выбирается.",
-    "Günü və vaxt aralığını özünüz seçirsiniz. «Təcili hazırlansın» sifarişi növbədənkənar hazırlayır; daha erkən gün lazımdırsa, sifarişdən sonra bizə yazın.": "День и интервал времени вы выбираете сами. «Срочно» переводит заказ вне очереди; если нужен ещё более ранний день, напишите нам после оформления.",
+    "Günü və vaxt aralığını özünüz seçirsiniz. «Təcili hazırlansın» seçsəniz, sifariş növbədənkənar, 1 gün ərzində hazırlanır və təqvimdə sabahkı gün də açılır.": "День и интервал времени вы выбираете сами. С опцией «Срочно» заказ делаем вне очереди, в течение 1 дня, и в календаре открывается завтрашний день.",
     "Hansı ödəniş üsullarının açıq olduğunu sifarişin ödəniş səhifəsində görürsünüz. Kartla ödəniş epoint.az-ın qorunan səhifəsində aparılır — kart məlumatları bizdə saxlanmır. Köçürmə ilə ödəyəndə qəbzi həmin səhifəyə yükləyirsiniz və biz onu yoxlayırıq.": "Какие способы оплаты доступны, вы видите на странице оплаты заказа. Оплата картой проходит на защищённой странице epoint.az — данные карты у нас не хранятся. При оплате переводом вы загружаете квитанцию на ту же страницу, и мы её проверяем.",
     "Ödənişi başlamış sifariş bir müddət «yoxlanılır» kimi qalır — bu vaxt ikinci dəfə ödəməyin. Ödənişi olmayan və qəbzi göndərilməyən sifariş bir gündən sonra ləğv edilə bilər; sifarişi yenidən vermək olar.": "Заказ, по которому оплата начата, какое-то время остаётся в статусе «проверяется» — в это время не платите второй раз. Заказ без оплаты и без присланной квитанции может быть отменён через сутки; заказ можно оформить заново.",
     "Sifarişin gedişi": "Ход заказа",
@@ -1221,5 +1221,6 @@
     "Ən çox sifariş olunan qutularımız.": "Наши самые заказываемые коробки.",
     "Əvvəlcə özünüzü tanıdın": "Сначала представьтесь",
     "Saytın sahibi və yaradıcısı:": "Владелец и разработчик сайта:",
-    "Saytdakı bütün dizaynlar, onların şəkilləri və mətnlər Nefis Şokolad Evinə, saytın özü isə onu yaradan ŞTAB Studio-ya məxsusdur. Hamısı müəllif hüququ ilə qorunur. Dizaynlar bizim öz işimizdir.": "Все дизайны на сайте, их изображения и тексты принадлежат Nefis Şokolad Evi, а сам сайт — создавшей его студии ŞTAB Studio. Всё это защищено авторским правом. Дизайны — наша собственная работа."
+    "Saytdakı bütün dizaynlar, onların şəkilləri və mətnlər Nefis Şokolad Evinə, saytın özü isə onu yaradan ŞTAB Studio-ya məxsusdur. Hamısı müəllif hüququ ilə qorunur. Dizaynlar bizim öz işimizdir.": "Все дизайны на сайте, их изображения и тексты принадлежат Nefis Şokolad Evi, а сам сайт — создавшей его студии ŞTAB Studio. Всё это защищено авторским правом. Дизайны — наша собственная работа.",
+    "Təcili sifariş 1 gün ərzində hazır olur. Ən tez :day tarixinə çatdıra bilərik.": "Срочный заказ будет готов в течение 1 дня. Самое раннее, когда можем привезти, — :day."
 }

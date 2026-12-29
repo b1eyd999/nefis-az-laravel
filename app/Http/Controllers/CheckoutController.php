@@ -292,7 +292,7 @@ class CheckoutController extends Controller
         $slots = DeliveryTime::slots();
 
         return [
-            'delivery_date' => $data['delivery_date'] ?? DeliveryTime::earliest()->toDateString(),
+            'delivery_date' => $data['delivery_date'] ?? DeliveryTime::earliest(! empty($data['rush']))->toDateString(),
             'delivery_slot' => $data['delivery_slot'] ?? $slots[0],
         ];
     }
@@ -334,10 +334,11 @@ class CheckoutController extends Controller
             'note' => ['nullable', 'string', 'max:500'],
             // Anything but a string here used to take the checkout down with it.
             'promo_code' => ['nullable', 'string', 'max:32'],
-            // Nothing is ready before the shop has had its days. The page always
+            // Nothing is ready before the shop has had its days, or its one day
+            // when the order is rushed. The page always
             // sends a day; without one the earliest possible is taken.
             'delivery_date' => ['nullable', 'date_format:Y-m-d',
-                'after_or_equal:' . DeliveryTime::earliest()->toDateString(),
+                'after_or_equal:' . DeliveryTime::earliest($request->boolean('rush'))->toDateString(),
                 'before_or_equal:' . DeliveryTime::latest()->toDateString()],
             'delivery_slot' => ['nullable', Rule::in(DeliveryTime::slots())],
             // Made before the others, for the fee the owner asks today.
