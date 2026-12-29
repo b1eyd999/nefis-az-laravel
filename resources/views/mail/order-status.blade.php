@@ -87,7 +87,7 @@
                             @if ($place = $order->pickup())
                                 <tr>
                                     <td style="color:#8a7a68;">{{ __('Təhvil məntəqəsi') }}</td>
-                                    <td align="right">{{ $place['address'] }}@if ($place['hours'])<br>{{ $place['hours'] }}@endif
+                                    <td align="right">{{ $place['address'] }}@if ($place['hours'])<br>{{ __('Açıqdır: :hours', ['hours' => $place['hours']]) }}@endif
                                         @if ($place['map'])<br><a href="{{ $place['map'] }}" style="color:#d97706;font-weight:600;">{{ __('Xəritədə aç') }}</a>@endif
                                     </td>
                                 </tr>

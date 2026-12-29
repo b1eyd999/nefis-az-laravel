@@ -1226,5 +1226,6 @@
     "Sifarişiniz hazırdır, təhvil məntəqəsindən götürə bilərsiniz.": "Your order is ready, you can collect it at the pickup point.",
     "Sifariş hazır olanda sizə yazacağıq.": "We will write to you when the order is ready.",
     "Xəritədə aç": "Open on the map",
-    "Təhvil məntəqəsi": "Pickup point"
+    "Təhvil məntəqəsi": "Pickup point",
+    "Açıqdır: :hours": "Open: :hours"
 }

@@ -144,7 +144,7 @@ class CustomerNotice
         if ($order->status === 'ready' && ($place = $order->pickup())) {
             $lines[] = '';
             foreach (array_filter([
-                '📍' => $place['address'], '🗺' => $place['map'], '🕒' => $place['hours'], '📞' => $place['phone'],
+                '📍' => $place['address'], '🗺' => $place['map'], '🕒' => $place['hours'] !== '' ? __('Açıqdır: :hours', ['hours' => $place['hours']]) : '', '📞' => $place['phone'],
             ]) as $icon => $value) {
                 $lines[] = $icon.' '.$value;
             }
