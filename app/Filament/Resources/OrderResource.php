@@ -20,6 +20,7 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\HtmlString;
 
 class OrderResource extends Resource
@@ -387,6 +388,66 @@ class OrderResource extends Resource
     }
 
     /**
+     * A batch comes off the table together, so it is marked ready together.
+     * Each order is saved on its own through the model: every customer hears
+     * about his box and the courier gets every address, as with one order.
+     * Unpaid, called-off, finished and already ready orders are left alone,
+     * so «select all» cannot undo anything.
+     */
+    private static function readyBulkAction(): Tables\Actions\BulkAction
+    {
+        return Tables\Actions\BulkAction::make('mark_ready')
+            ->label('Hazırdır')
+            ->icon('heroicon-o-check-circle')
+            ->color('success')
+            ->visible(fn () => (bool) auth()->user()?->isStaff())
+            ->requiresConfirmation()
+            ->modalHeading('Seçilən sifarişlər hazırdır?')
+            ->modalDescription(function (Collection $records) {
+                $ready = $records->whereIn('status', Order::CAN_BE_READY)->sortBy('id');
+                $left = $records->count() - $ready->count();
+
+                return ($ready->isEmpty()
+                        ? 'Seçilənlərin arasında «Hazırdır» edilə bilən sifariş yoxdur.'
+                        : '«Hazırdır» olacaq: '.$ready->count().' sifariş ('.$ready->map(fn (Order $o) => '#'.$o->id)->implode(', ').'). '
+                            .'Müştərilərə və kuryerə adi bildirişlər gedəcək.')
+                    .($left > 0 ? ' Dəyişməyəcək: '.$left.' (ödənilməyib, artıq hazırdır, tamamlanıb və ya ləğv edilib).' : '');
+            })
+            ->modalSubmitActionLabel('Bəli, hazırdır')
+            ->action(function (Collection $records) {
+                // A letter and a message for each; a long list needs the time.
+                set_time_limit(300);
+
+                $done = 0;
+                $failed = [];
+                foreach ($records->sortBy('id') as $record) {
+                    // As it stands now: it may have been paid or called off meanwhile.
+                    $record->refresh();
+                    if (! in_array($record->status, Order::CAN_BE_READY, true)) {
+                        continue;
+                    }
+                    try {
+                        $record->forceFill(['status' => 'ready'])->save();
+                        $done++;
+                    } catch (\Throwable $e) {
+                        report($e);
+                        $failed[] = '#'.$record->id;
+                    }
+                }
+                $left = $records->count() - $done - count($failed);
+
+                Notification::make()
+                    ->status($failed ? 'danger' : ($done ? 'success' : 'warning'))
+                    ->title($done ? $done.' sifariş hazırdır' : 'Heç bir sifariş dəyişmədi')
+                    ->body(trim(($left > 0 ? 'Dəyişmədi: '.$left.' (ödənilməyib, artıq hazırdır, tamamlanıb və ya ləğv edilib). ' : '')
+                        .($failed ? 'Xəta oldu, yoxlayın: '.implode(', ', $failed) : '')) ?: null)
+                    ->persistent()
+                    ->send();
+            })
+            ->deselectRecordsAfterCompletion();
+    }
+
+    /**
      * Handing the delivery to one of the shop's couriers. Until now a courier
      * took an order himself by tapping the Telegram group, which left the
      * owner no say in who carried what; this is the say.
@@ -639,6 +700,7 @@ class OrderResource extends Resource
                 ]),
             ])
             ->bulkActions([
+                self::readyBulkAction(),
                 Tables\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make()
                         ->visible(fn () => (bool) auth()->user()?->isAdmin())

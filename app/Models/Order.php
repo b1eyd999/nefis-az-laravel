@@ -46,6 +46,9 @@ class Order extends Model
      */
     public const WAITING = ['pending', 'awaiting_payment', 'payment_check'];
 
+    /** Where an order may be called ready from: it is on, and not made yet. */
+    public const CAN_BE_READY = ['pending', 'confirmed'];
+
     /** Came through the short page the shop sends in WhatsApp. */
     public const FROM_WHATSAPP_LINK = 'whatsapp_link';
 
