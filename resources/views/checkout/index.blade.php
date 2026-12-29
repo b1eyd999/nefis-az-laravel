@@ -175,6 +175,16 @@
       g.hidden = !on;
       g.querySelectorAll('input, select').forEach(function(el){ el.disabled = !on; el.required = on && !el.hasAttribute('data-optional'); });
     });
+    // The pickup point keeps its own hours, so the courier's parts of the
+    // day are not asked there: one of them is before it opens.
+    var place = document.querySelector('.dlv-fields[data-for="pickup"]');
+    var ownHours = type === 'pickup' && !!(place && place.dataset.hours);
+    var parts = document.querySelector('.slots');
+    if (parts) {
+      parts.hidden = ownHours;
+      parts.style.display = ownHours ? 'none' : '';
+      parts.querySelectorAll('input').forEach(function(el){ el.disabled = ownHours; });
+    }
     var price = picked ? parseFloat(picked.dataset.price) || 0 : 0;
     // The basket is big enough and the shop carries it. Decided on the
     // server as well, from the same figure: this only shows the answer.
@@ -874,7 +884,7 @@
           @php $pickup = $methods->firstWhere('type', \App\Models\DeliveryMethod::PICKUP)?->pickup(); @endphp
           @if($pickup)
             {{-- He comes for it himself: where, when and whom to ring. --}}
-            <div class="dlv-fields" data-for="pickup" hidden>
+            <div class="dlv-fields" data-for="pickup" data-hours="{{ $pickup['hours'] }}" hidden>
               @include('partials.pickup-place', ['place' => $pickup])
               <p class="map-hint">{{ __('Sifariş hazır olanda sizə yazacağıq.') }}</p>
             </div>

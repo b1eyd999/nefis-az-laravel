@@ -414,6 +414,10 @@ class CheckoutController extends Controller
         if ($method->type === DeliveryMethod::PICKUP) {
             $place = $method->pickup();
             $order = ['delivery_address' => $place['address'], 'delivery_lat' => $place['lat'], 'delivery_lng' => $place['lng']] + $order;
+            // Open when it is open, whatever part of the day was ticked.
+            if ($place['hours'] !== '') {
+                $order['delivery_slot'] = $place['hours'];
+            }
         }
         // Older screens show the address line; give them something to show.
         $order['delivery_address'] ??= (new Order($order))->deliverySummary();
