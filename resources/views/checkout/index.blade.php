@@ -871,6 +871,15 @@
             </div>
           </div>
 
+          @php $pickup = $methods->firstWhere('type', \App\Models\DeliveryMethod::PICKUP)?->pickup(); @endphp
+          @if($pickup)
+            {{-- He comes for it himself: where, when and whom to ring. --}}
+            <div class="dlv-fields" data-for="pickup" hidden>
+              @include('partials.pickup-place', ['place' => $pickup])
+              <p class="map-hint">{{ __('Sifariş hazır olanda sizə yazacağıq.') }}</p>
+            </div>
+          @endif
+
           @php $metro = $methods->firstWhere('type', \App\Models\DeliveryMethod::METRO); @endphp
           @if($metro)
             <div class="dlv-fields" data-for="metro" hidden>

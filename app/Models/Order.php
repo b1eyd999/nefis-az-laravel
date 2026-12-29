@@ -382,8 +382,9 @@ class Order extends Model
                 \App\Support\Gonderish::status($order);
             }
 
-            // Made and waiting: the courier gets the address and the phone.
-            if ($order->status === 'ready' && $was !== 'ready') {
+            // Made and waiting: the courier gets the address and the phone,
+            // unless the customer is coming for it himself.
+            if ($order->status === 'ready' && $was !== 'ready' && $order->delivery_type !== DeliveryMethod::PICKUP) {
                 Telegram::courier($order);
             }
         });
@@ -545,6 +546,18 @@ class Order extends Model
     public function rushLabel(): string
     {
         return (float) ($this->rush_fee ?? 0) > 0 ? \App\Support\Price::format((float) $this->rush_fee) : 'pulsuz';
+    }
+
+    /** The place he comes to for it, with the number to ring there; null when it is brought to him. */
+    public function pickup(): ?array
+    {
+        if ($this->delivery_type !== DeliveryMethod::PICKUP) {
+            return null;
+        }
+        $place = DeliveryMethod::where('type', DeliveryMethod::PICKUP)->first()?->pickup() ?? ['phone' => '', 'hours' => ''];
+
+        // The address and the point as they were when he ordered.
+        return ['address' => (string) $this->delivery_address, 'map' => $this->mapUrl()] + $place;
     }
 
     /** Where it goes, in one line: the address, the post office or the station. */

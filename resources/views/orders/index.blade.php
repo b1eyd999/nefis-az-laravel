@@ -115,6 +115,9 @@
                 &middot; {{ $order->deliveryCharged() > 0 ? \App\Support\Price::format($order->deliveryCharged()) : 'pulsuz' }}
               </p>
             @endif
+            @if($place = $order->pickup())
+              @include('partials.pickup-place', ['place' => $place])
+            @endif
             @if($order->isRush())
               <p style="font-size:.875rem; color:var(--flame-2); font-weight:600; margin-top:.35rem;">⚡ {{ __('Təcili hazırlansın') }} · {{ $order->rush_free && ! ($order->rush_fee > 0) ? __('pulsuz') : \App\Support\Price::format($order->rush_fee) }}</p>
             @endif

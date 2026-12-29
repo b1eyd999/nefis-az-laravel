@@ -1233,6 +1233,10 @@
   .footer-legal{ font-size:.8rem; color:var(--cocoa-faint); line-height:1.6; padding-top:1rem; }
 .footer-bottom{ display:flex; flex-direction:column; gap:.75rem; padding-top:1.75rem; font-size:.8125rem; }
   @media (min-width:600px){ .footer-bottom{ flex-direction:row; justify-content:space-between; align-items:center; } }
+  .pickup-place{ display:grid; gap:.4rem; margin:.25rem 0 .75rem; padding:.9rem 1rem; border-radius:1rem;
+    border:1px solid rgba(250,117,18,.3); font-size:.9375rem; line-height:1.5; }
+  .pickup-links{ display:flex; flex-wrap:wrap; gap:.4rem 1.25rem; }
+  .pickup-links a{ font-weight:600; color:var(--flame-2); text-decoration:underline; text-underline-offset:3px; }
   .footer-studio{ display:flex; flex-wrap:wrap; align-items:center; gap:.6rem .75rem; }
   .footer-studio a{ display:inline-flex; flex:none; padding:.5rem .8rem .5rem .5rem; border-radius:1rem; background:#0B0A0A;
     transition:transform .2s; }

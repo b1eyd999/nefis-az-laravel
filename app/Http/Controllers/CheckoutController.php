@@ -374,6 +374,8 @@ class CheckoutController extends Controller
             DeliveryMethod::METRO => [
                 'metro_station' => ['required', Rule::in($method->stations())],
             ],
+            // He comes for it himself; there is nothing to ask.
+            DeliveryMethod::PICKUP => [],
             default => [
                 'delivery_address' => ['required', 'string', 'min:5', 'max:255'],
                 // The point picked on the map: only inside Baku.
@@ -409,6 +411,10 @@ class CheckoutController extends Controller
             'delivery_lat' => $data['delivery_lat'] ?? null,
             'delivery_lng' => $data['delivery_lng'] ?? null,
         ];
+        if ($method->type === DeliveryMethod::PICKUP) {
+            $place = $method->pickup();
+            $order = ['delivery_address' => $place['address'], 'delivery_lat' => $place['lat'], 'delivery_lng' => $place['lng']] + $order;
+        }
         // Older screens show the address line; give them something to show.
         $order['delivery_address'] ??= (new Order($order))->deliverySummary();
 

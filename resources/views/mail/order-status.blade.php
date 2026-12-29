@@ -84,6 +84,20 @@
                                     <td align="right">{{ $order->delivery_name }}</td>
                                 </tr>
                             @endif
+                            @if ($place = $order->pickup())
+                                <tr>
+                                    <td style="color:#8a7a68;">{{ __('Təhvil məntəqəsi') }}</td>
+                                    <td align="right">{{ $place['address'] }}@if ($place['hours'])<br>{{ $place['hours'] }}@endif
+                                        @if ($place['map'])<br><a href="{{ $place['map'] }}" style="color:#d97706;font-weight:600;">{{ __('Xəritədə aç') }}</a>@endif
+                                    </td>
+                                </tr>
+                                @if ($place['phone'])
+                                    <tr>
+                                        <td style="color:#8a7a68;">{{ __('Əlaqə nömrəsi') }}</td>
+                                        <td align="right"><a href="tel:{{ preg_replace('/[^+\d]/', '', $place['phone']) }}" style="color:#d97706;font-weight:600;">{{ $place['phone'] }}</a></td>
+                                    </tr>
+                                @endif
+                            @endif
                             @if ($paid)
                                 <tr>
                                     <td style="color:#8a7a68;padding-top:10px;border-top:1px solid #f0eae1;">

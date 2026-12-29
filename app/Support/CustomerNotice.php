@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Mail\OrderChanged;
 use App\Mail\OrderMessage;
 use App\Mail\OrderStatus;
+use App\Models\DeliveryMethod;
 use App\Models\Order;
 use App\Models\OrderAdjustment;
 use App\Models\Setting;
@@ -47,6 +48,11 @@ class CustomerNotice
 
     public static function line(Order $order): string
     {
+        // Nobody is driving anywhere: he is told to come.
+        if ($order->status === 'ready' && $order->delivery_type === DeliveryMethod::PICKUP) {
+            return __('Sifarişiniz hazırdır, təhvil məntəqəsindən götürə bilərsiniz.');
+        }
+
         return isset(self::LINES[$order->status])
             ? __(self::LINES[$order->status])
             : __('Sifarişinizin statusu: :status.', ['status' => $order->statusLabel()]);
@@ -134,6 +140,15 @@ class CustomerNotice
         }
         if ($order->total() > 0) {
             $lines[] = __('Məbləğ: :sum', ['sum' => Price::format($order->total())]);
+        }
+        if ($order->status === 'ready' && ($place = $order->pickup())) {
+            $lines[] = '';
+            foreach (array_filter([
+                '📍' => $place['address'], '🗺' => $place['map'], '🕒' => $place['hours'], '📞' => $place['phone'],
+            ]) as $icon => $value) {
+                $lines[] = $icon.' '.$value;
+            }
+            $lines[] = '';
         }
         $lines[] = self::link($order);
 

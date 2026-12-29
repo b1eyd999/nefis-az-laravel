@@ -45,6 +45,7 @@ class DeliveryMethodResource extends Resource
                                 DeliveryMethod::DOOR => 'Qapıya — müştəridən ünvan və telefon soruşulur',
                                 DeliveryMethod::POST => 'Poçt — ad və soyad, telefon və poçt şöbəsinin indeksi soruşulur',
                                 DeliveryMethod::METRO => 'Metro — stansiya və telefon soruşulur',
+                                DeliveryMethod::PICKUP => 'Təhvil məntəqəsi — müştəri qutunu özü götürür, ünvan soruşulmur',
                                 default => '—',
                             })
                             ->columnSpanFull(),
@@ -59,6 +60,35 @@ class DeliveryMethodResource extends Resource
                             ->maxLength(255)
                             ->columnSpanFull(),
                         Forms\Components\Toggle::make('is_active')->label('Müştəriyə göstər'),
+                        // Where he comes and whom he rings. Shown at checkout, on his
+                        // orders page and in the message that the box is ready.
+                        Forms\Components\TextInput::make('options.address')
+                            ->label('Ünvan')
+                            ->placeholder('Küçə, bina, giriş, nişangah')
+                            ->required()->maxLength(255)
+                            ->visible(fn (?DeliveryMethod $record) => $record?->type === DeliveryMethod::PICKUP)
+                            ->columnSpanFull(),
+                        Forms\Components\TextInput::make('options.point')
+                            ->label('Koordinatlar')
+                            ->placeholder('40.37767, 49.89201')
+                            ->helperText('Google Maps-də yerin üstünə basıb saxlayın, çıxan iki rəqəmi bura köçürün.')
+                            ->required()
+                            ->rule(fn () => function (string $attribute, $value, \Closure $fail) {
+                                if (! DeliveryMethod::point((string) $value)) {
+                                    $fail('Koordinatlar belə yazılır: 40.37767, 49.89201');
+                                }
+                            })
+                            ->visible(fn (?DeliveryMethod $record) => $record?->type === DeliveryMethod::PICKUP),
+                        Forms\Components\TextInput::make('options.phone')
+                            ->label('Əlaqə nömrəsi')
+                            ->tel()->placeholder('+994 50 000 00 00')
+                            ->helperText('Sifariş hazır olanda müştəri bu nömrə ilə əlaqə saxlayır.')
+                            ->required()->maxLength(30)
+                            ->visible(fn (?DeliveryMethod $record) => $record?->type === DeliveryMethod::PICKUP),
+                        Forms\Components\TextInput::make('options.hours')
+                            ->label('İş saatları (istəyə bağlı)')
+                            ->placeholder('10:00–20:00')->maxLength(100)
+                            ->visible(fn (?DeliveryMethod $record) => $record?->type === DeliveryMethod::PICKUP),
                         Forms\Components\TextInput::make('options.radius_km')
                             ->label('Üstəlik məsafə həddi (istəyə bağlı)')
                             ->numeric()->minValue(1)->maxValue(60)->step(1)->suffix('km')
@@ -172,7 +202,9 @@ class DeliveryMethodResource extends Resource
                     ->type('number')
                     ->rules(['required', 'numeric', 'min:0'])
                     ->extraInputAttributes(['step' => '0.01', 'min' => '0', 'style' => 'max-width:7rem']),
-                Tables\Columns\ToggleColumn::make('is_active')->label('Göstər'),
+                Tables\Columns\ToggleColumn::make('is_active')->label('Göstər')
+                    // Not before there is an address, a point and a number to show.
+                    ->disabled(fn (DeliveryMethod $r) => $r->type === DeliveryMethod::PICKUP && ! $r->pickupIsSet()),
             ])
             ->defaultSort('sort_order')
             ->reorderable('sort_order')

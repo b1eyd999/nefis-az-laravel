@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Model;
  *   post   the recipient's name and surname, a phone number and the
  *          post office's index
  *   metro  the metro station and a phone number
+ *   pickup nothing more: the customer comes for it himself
  */
 class DeliveryMethod extends Model
 {
@@ -23,10 +24,13 @@ class DeliveryMethod extends Model
 
     public const METRO = 'metro';
 
+    public const PICKUP = 'pickup';
+
     public const TYPES = [
         self::DOOR => 'Qapıya (yalnız Bakı)',
         self::POST => 'Poçt',
         self::METRO => 'Metro',
+        self::PICKUP => 'Təhvil məntəqəsi',
     ];
 
     /** Baku's metro stations, as offered until the owner edits the list. */
@@ -230,6 +234,46 @@ class DeliveryMethod extends Model
     public function scopeShown(Builder $query): Builder
     {
         return $query->where('is_active', true)->orderBy('sort_order')->orderBy('id');
+    }
+
+    /** «40.37767, 49.89201», as copied out of Google Maps; null when it is not a point. */
+    public static function point(?string $text): ?array
+    {
+        if (! preg_match('/^\s*\(?(-?\d{1,2}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)\)?\s*$/', (string) $text, $m)) {
+            return null;
+        }
+        [$lat, $lng] = [(float) $m[1], (float) $m[2]];
+
+        // Azerbaijan, roughly: the two numbers swapped fall outside it.
+        return $lat > 38 && $lat < 42 && $lng > 44 && $lng < 51.5 ? [$lat, $lng] : null;
+    }
+
+    /**
+     * Where the customer comes for the box and whom he rings there.
+     *
+     * @return array{address: string, phone: string, hours: string, lat: ?float, lng: ?float, map: ?string}
+     */
+    public function pickup(): array
+    {
+        $o = (array) $this->options;
+        $point = self::point($o['point'] ?? null);
+
+        return [
+            'address' => trim((string) ($o['address'] ?? '')),
+            'phone' => trim((string) ($o['phone'] ?? '')),
+            'hours' => trim((string) ($o['hours'] ?? '')),
+            'lat' => $point[0] ?? null,
+            'lng' => $point[1] ?? null,
+            'map' => $point ? 'https://www.google.com/maps/search/?api=1&query='.$point[0].','.$point[1] : null,
+        ];
+    }
+
+    /** A place nobody can find, or ring, is not offered. */
+    public function pickupIsSet(): bool
+    {
+        $p = $this->pickup();
+
+        return $p['address'] !== '' && $p['phone'] !== '' && $p['map'] !== null;
     }
 
     /** The stations a metro delivery can go to. */
